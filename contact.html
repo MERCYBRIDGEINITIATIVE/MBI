@@ -3,72 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Mercy Bridge Initiative. Send us a message and our team will respond shortly.">
     <title>Contact Us | Mercy Bridge Initiative</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <style>
         .contact-wrapper {
-            display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
             background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop') center/cover;
-            padding: 60px 40px; border-radius: 20px; position: relative;
+            padding: 60px 40px;
+            border-radius: 20px;
+            position: relative;
         }
         .contact-wrapper::before {
-            content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
-            background: rgba(10, 92, 54, 0.85); border-radius: 20px;
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(10, 92, 54, 0.85);
+            border-radius: 20px;
         }
         .contact-info-panel, .contact-form-panel {
-            position: relative; z-index: 1; background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border);
-            padding: 40px; border-radius: 16px;
+            position: relative;
+            z-index: 1;
+            background: var(--glass-bg, rgba(255, 255, 255, 0.12));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.25));
+            padding: 40px;
+            border-radius: 16px;
         }
-        .contact-info-panel h3, .contact-form-panel h3 { margin-bottom: 25px; font-size: 1.5rem; }
-        
-        .info-item { display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-start; }
-        .info-item i { color: var(--accent-yellow); font-size: 1.2rem; margin-top: 5px; }
-        .info-item h4 { font-family: var(--font-body); font-size: 1rem; margin-bottom: 5px; }
-        .info-item p { color: var(--text-light); font-size: 0.9rem; }
+        .contact-info-panel h3, .contact-form-panel h3 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .info-item i {
+            color: var(--accent-yellow, #ffd700);
+            font-size: 1.2rem;
+            margin-top: 5px;
+            flex-shrink: 0;
+            width: 22px;
+            text-align: center;
+        }
+        .info-item h4 {
+            font-family: var(--font-body, 'Inter', sans-serif);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .info-item p {
+            color: var(--text-light, rgba(255,255,255,0.85));
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .info-item p a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .info-item p a:hover {
+            color: var(--accent-yellow, #ffd700);
+        }
 
         .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
-        .form-group input, .form-group textarea {
-            width: 100%; padding: 12px 15px; border: 1px solid #ccc; border-radius: 8px;
-            font-family: var(--font-body); background: rgba(255,255,255,0.9); transition: border 0.3s;
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #fff;
         }
-        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-green); }
-        .form-group textarea { height: 120px; resize: vertical; }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            font-family: var(--font-body, 'Inter', sans-serif);
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: #222;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-yellow, #ffd700);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
 
-        /* Success & Error banners */
+        /* ---------- Success & Error banners ---------- */
         .form-success, .form-error {
-            padding: 20px; border-radius: 10px; text-align: center; margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
             animation: fadeInUp 0.4s ease;
         }
         .form-success {
-            background: rgba(46, 204, 113, 0.15);
+            background: rgba(46, 204, 113, 0.2);
             border: 1px solid #2ecc71;
-            color: #1e8449;
+            color: #eafff2;
         }
         .form-error {
-            background: rgba(231, 76, 60, 0.15);
+            background: rgba(231, 76, 60, 0.2);
             border: 1px solid #e74c3c;
-            color: #a93226;
+            color: #ffe6e3;
         }
-        .form-success i, .form-error i { font-size: 2rem; margin-bottom: 10px; display: block; }
-        .form-success h4, .form-error h4 { margin-bottom: 5px; font-family: var(--font-body); }
-        .form-success p, .form-error p { font-size: 0.9rem; }
+        .form-success i, .form-error i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .form-success h4, .form-error h4 {
+            margin-bottom: 5px;
+            font-family: var(--font-body, 'Inter', sans-serif);
+            color: #fff;
+        }
+        .form-success p, .form-error p {
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.5;
+        }
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(10px); }
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* Loading spinner on button */
+        /* ---------- Loading spinner on button ---------- */
         .btn-loading { position: relative; pointer-events: none; opacity: 0.85; }
         .btn-loading .btn-text { visibility: hidden; }
         .btn-loading::after {
-            content: ''; position: absolute; top: 50%; left: 50%;
-            width: 20px; height: 20px; margin: -10px 0 0 -10px;
-            border: 3px solid rgba(255,255,255,0.4);
-            border-top-color: #fff; border-radius: 50%;
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 20px; height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
             animation: spin 0.7s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -81,21 +168,21 @@
 </head>
 <body>
 
-    <!-- Top Bar -->
+    <!-- ==================== TOP BAR ==================== -->
     <div class="top-bar">
         <div class="container">
             <div class="contact-info">
                 <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
             </div>
             <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </div>
     </div>
 
-    <!-- Navbar -->
+    <!-- ==================== NAVBAR ==================== -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand">
@@ -115,7 +202,7 @@
         </div>
     </nav>
 
-    <!-- Page Hero -->
+    <!-- ==================== PAGE HERO ==================== -->
     <header class="page-hero">
         <div class="container">
             <h1>Contact Us</h1>
@@ -123,15 +210,15 @@
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- ==================== MAIN CONTENT ==================== -->
     <section class="section" style="background: var(--bg-light);">
         <div class="container">
             <div class="contact-wrapper">
-                
+
                 <!-- Left Panel: Info -->
                 <div class="contact-info-panel">
-                    <h3>Our Contact Details</h3>
-                    
+                    <h3><i class="fas fa-address-book"></i> Our Contact Details</h3>
+
                     <div class="info-item">
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
@@ -139,20 +226,20 @@
                             <p>Bweyale, Kiryandongo District,<br>Along the Kampala to Gulu Highway, Uganda</p>
                         </div>
                     </div>
-                    
+
                     <div class="info-item">
                         <i class="fas fa-phone-alt"></i>
                         <div>
                             <h4>Phone</h4>
-                            <p>+256 774 294 002</p>
+                            <p><a href="tel:+256774294002">+256 774 294 002</a></p>
                         </div>
                     </div>
-                    
+
                     <div class="info-item">
                         <i class="fas fa-envelope"></i>
                         <div>
                             <h4>Email</h4>
-                            <p>info@mercybridgeinitiative.org</p>
+                            <p><a href="mailto:info@mercybridgeinitiative.org">info@mercybridgeinitiative.org</a></p>
                         </div>
                     </div>
 
@@ -160,51 +247,55 @@
                         <i class="fas fa-clock"></i>
                         <div>
                             <h4>Working Hours</h4>
-                            <p>Mon - Fri: 8:00 AM - 5:00 PM</p>
+                            <p>Mon – Fri: 8:00 AM – 5:00 PM</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Panel: Form -->
                 <div class="contact-form-panel">
-                    <h3>Send Us a Message</h3>
+                    <h3><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
 
                     <!-- Success Banner -->
-                    <div id="formSuccess" class="form-success" style="display:none;">
+                    <div id="formSuccess" class="form-success" style="display:none;" role="status" aria-live="polite">
                         <i class="fas fa-check-circle"></i>
                         <h4>Message Sent Successfully!</h4>
                         <p>Thank you for reaching out. We'll get back to you shortly at the email you provided.</p>
                     </div>
 
                     <!-- Error Banner -->
-                    <div id="formError" class="form-error" style="display:none;">
+                    <div id="formError" class="form-error" style="display:none;" role="alert" aria-live="assertive">
                         <i class="fas fa-exclamation-circle"></i>
-                        <h4>Something went wrong</h4>
-                        <p>Your message could not be sent. Please try again or email us directly at info@mercybridgeinitiative.org.</p>
+                        <h4>Message could not be sent</h4>
+                        <p id="formErrorText">Your message could not be sent. Please try again or email us directly at info@mercybridgeinitiative.org.</p>
                     </div>
 
+                    <!--
+                        NOTE: action="https://formsubmit.co/ajax/info@..." is used because
+                        we submit via fetch() (AJAX). Do NOT change to the non-AJAX URL.
+                    -->
                     <form id="contactForm"
-                          action="https://formsubmit.co/info@mercybridgeinitiative.org"
-                          method="POST">
-                        <!-- FormSubmit configuration -->
-                        <input type="hidden" name="_subject" value="New message from MBI website">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="hidden" name="_next" value="contact.html?sent=1">
-                        <!-- Honeypot (spam protection) -->
-                        <input type="text" name="_honey" style="display:none">
+                          action="https://formsubmit.co/ajax/info@mercybridgeinitiative.org"
+                          method="POST"
+                          novalidate>
+
+                        <!-- FormSubmit configuration (hidden) -->
+                        <input type="hidden" name="_replyto"    value="@email">
+                        <input type="hidden" name="_subject"    value="New message from MBI website">
+                        <input type="hidden" name="_template"   value="table">
+                        <input type="hidden" name="_blacklist"  value="crypto, loan, bitcoin, viagra, SEO services, casino">
 
                         <div class="form-group">
                             <label for="name">Your Name *</label>
-                            <input type="text" id="name" name="name" required placeholder="Matthew Crown" minlength="2">
+                            <input type="text" id="name" name="name" required placeholder="e.g. Matthew Crown" minlength="2" autocomplete="name">
                         </div>
                         <div class="form-group">
                             <label for="email">Your Email *</label>
-                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                            <input type="email" id="email" name="email" required placeholder="john@example.com" autocomplete="email">
                         </div>
                         <div class="form-group">
                             <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" placeholder="How can we help?">
+                            <input type="text" id="subject" name="subject" placeholder="How can we help?" autocomplete="off">
                         </div>
                         <div class="form-group">
                             <label for="message">Your Message *</label>
@@ -220,7 +311,7 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
@@ -231,54 +322,155 @@
 
     <script src="main.js"></script>
 
-    <!-- Contact form logic -->
+    <!-- ==================== CONTACT FORM LOGIC (AJAX) ==================== -->
     <script>
     (function () {
         'use strict';
 
-        const form      = document.getElementById('contactForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const successEl = document.getElementById('formSuccess');
-        const errorEl   = document.getElementById('formError');
+        /* ---------- CONFIG ---------- */
+        var FORM_ENDPOINT   = 'https://formsubmit.co/ajax/info@mercybridgeinitiative.org';
+        var FALLBACK_EMAIL  = 'info@mercybridgeinitiative.org';
 
-        // 1) Show success message after FormSubmit redirects back with ?sent=1
-        const params = new URLSearchParams(window.location.search);
+        /* ---------- DOM ---------- */
+        var form      = document.getElementById('contactForm');
+        var submitBtn = document.getElementById('submitBtn');
+        var successEl = document.getElementById('formSuccess');
+        var errorEl   = document.getElementById('formError');
+        var errorText = document.getElementById('formErrorText');
+
+        /* ---------- 1) Show success banner after a redirect (?sent=1) ---------- */
+        var params = new URLSearchParams(window.location.search);
         if (params.get('sent') === '1') {
             form.style.display = 'none';
             successEl.style.display = 'block';
             successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            // Clean the URL so refresh doesn't re-trigger
             window.history.replaceState({}, document.title, window.location.pathname);
         }
-
-        // 2) Handle submission: show spinner, then let browser submit to FormSubmit
-        form.addEventListener('submit', function (e) {
-            // HTML5 validation first (required, email, minlength)
-            if (!form.checkValidity()) {
-                return; // browser will show its own validation UI
-            }
-
-            errorEl.style.display = 'none';
-
-            // Show loading state on the button
-            submitBtn.classList.add('btn-loading');
-            submitBtn.disabled = true;
-
-            // FormSubmit posts to its endpoint, then redirects to _next.
-            // We DON'T call e.preventDefault() — let the native submit happen.
-            // But if the network fails, re-enable after 15s as a safety net.
-            setTimeout(function () {
-                submitBtn.classList.remove('btn-loading');
-                submitBtn.disabled = false;
-            }, 15000);
-        });
-
-        // 3) Detect FormSubmit error redirect (?error=...)
         if (params.get('error')) {
             form.style.display = 'none';
             errorEl.style.display = 'block';
             window.history.replaceState({}, document.title, window.location.pathname);
         }
+
+        /* ---------- 2) Client-side validation ---------- */
+        function validate() {
+            var name    = (document.getElementById('name').value || '').trim();
+            var email   = (document.getElementById('email').value || '').trim();
+            var message = (document.getElementById('message').value || '').trim();
+
+            if (name.length < 2) {
+                return 'Please enter your full name (at least 2 characters).';
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return 'Please enter a valid email address.';
+            }
+            if (message.length < 10) {
+                return 'Please write a message of at least 10 characters.';
+            }
+            return null;
+        }
+
+        /* ---------- 3) Show banners ---------- */
+        function showError(msg) {
+            errorText.textContent = msg;
+            errorEl.style.display = 'block';
+            successEl.style.display = 'none';
+            errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function showSuccess() {
+            form.reset();
+            form.style.display = 'none';
+            successEl.style.display = 'block';
+            successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /* ---------- 4) Submit via AJAX (never leaves the page) ---------- */
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var err = validate();
+            if (err) return showError(err);
+
+            errorEl.style.display = 'none';
+            submitBtn.classList.add('btn-loading');
+            submitBtn.disabled = true;
+
+            /* Build JSON payload — include FormSubmit config fields too */
+            var payload = {
+                name:      document.getElementById('name').value.trim(),
+                email:     document.getElementById('email').value.trim(),
+                subject:   document.getElementById('subject').value.trim() || 'Website Contact',
+                message:   document.getElementById('message').value.trim(),
+                _replyto:  '@email',
+                _subject:  'New message from MBI website',
+                _template: 'table',
+                _blacklist:'crypto, loan, bitcoin, viagra, SEO services, casino'
+            };
+
+            fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(function (res) {
+                return res.text().then(function (text) {
+                    var data = null;
+                    try { data = JSON.parse(text); } catch (_) { /* not JSON */ }
+                    return { ok: res.ok, status: res.status, data: data };
+                });
+            })
+            .then(function (result) {
+                if (result.ok) {
+                    showSuccess();
+                    return;
+                }
+
+                /* Non-200 response — show a helpful message */
+                var apiMsg = (result.data && (result.data.message || result.data.error)) || '';
+
+                if (/activat/i.test(apiMsg) || result.status === 500) {
+                    showError(
+                        'The contact form is not activated yet. Please email us directly at ' +
+                        FALLBACK_EMAIL + ' and we will respond shortly.'
+                    );
+                } else if (/spam|blocked/i.test(apiMsg)) {
+                    showError(
+                        'Your message was flagged as spam. Please try again or email ' +
+                        FALLBACK_EMAIL + '.'
+                    );
+                } else if (apiMsg) {
+                    showError(apiMsg);
+                } else {
+                    showError(
+                        'We could not send your message right now. Please try again in a moment, ' +
+                        'or email us directly at ' + FALLBACK_EMAIL + '.'
+                    );
+                }
+            })
+            .catch(function (err) {
+                console.error('FormSubmit network error:', err);
+                showError(
+                    'Network problem — could not reach the mail service. ' +
+                    'Please check your internet and try again, or email ' +
+                    FALLBACK_EMAIL + '.'
+                );
+            })
+            .finally(function () {
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.disabled = false;
+            });
+        });
+
+        /* ---------- 5) Auto-dismiss error when user starts typing ---------- */
+        form.addEventListener('input', function () {
+            if (errorEl.style.display === 'block') {
+                errorEl.style.display = 'none';
+            }
+        });
     })();
     </script>
 </body>
