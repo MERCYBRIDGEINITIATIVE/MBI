@@ -271,20 +271,21 @@
                     </div>
 
                     <!--
-                        The action points to the NON-AJAX FormSubmit endpoint.
-                        This is the fallback path if JS/AJAX fails.
-                        Normal submissions are handled by fetch() in the script below.
+                        Web3Forms integration.
+                        - access_key is the public key (safe to expose)
+                        - redirect is where the user lands after a successful native submit
+                        - Web3Forms automatically sets Reply-To to the sender's email
                     -->
                     <form id="contactForm"
-                          action="https://formsubmit.co/info@mercybridgeinitiative.org"
+                          action="https://api.web3forms.com/submit"
                           method="POST">
 
-                        <!-- FormSubmit configuration (hidden) -->
-                        <input type="hidden" name="_replyto"    value="@email">
-                        <input type="hidden" name="_subject"    value="New message from MBI website">
-                        <input type="hidden" name="_template"   value="table">
-                        <input type="hidden" name="_blacklist"  value="crypto, loan, bitcoin, viagra, SEO services, casino">
-                        <input type="hidden" name="_next"       value="https://www.mercybridgeinitiative.org/contact.html?sent=1">
+                        <input type="hidden" name="access_key" value="e9b2f323-61f0-477b-a1b4-505ebd2d871c">
+                        <input type="hidden" name="subject" value="New message from MBI website">
+                        <input type="hidden" name="from_name" value="Mercy Bridge Initiative">
+                        <input type="hidden" name="redirect" value="https://www.mercybridgeinitiative.org/contact.html?sent=1">
+                        <!-- Honeypot field: bots will fill this in, humans won't see it -->
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
 
                         <div class="form-group">
                             <label for="name">Your Name *</label>
@@ -323,15 +324,16 @@
 
     <script src="main.js"></script>
 
-    <!-- ==================== CONTACT FORM LOGIC ==================== -->
+    <!-- ==================== CONTACT FORM LOGIC (Web3Forms) ==================== -->
     <script>
     (function () {
         'use strict';
 
         /* ---------- CONFIG ---------- */
-        var AJAX_ENDPOINT   = 'https://formsubmit.co/ajax/info@mercybridgeinitiative.org';
-        var FALLBACK_EMAIL  = 'info@mercybridgeinitiative.org';
-        var TIMEOUT_MS      = 10000; // 10 seconds — then fall back to native submit
+        var AJAX_ENDPOINT  = 'https://api.web3forms.com/submit';
+        var ACCESS_KEY     = 'e9b2f323-61f0-477b-a1b4-505ebd2d871c';
+        var FALLBACK_EMAIL = 'info@mercybridgeinitiative.org';
+        var TIMEOUT_MS     = 10000;
 
         /* ---------- DOM ---------- */
         var form      = document.getElementById('contactForm');
@@ -346,11 +348,6 @@
             form.style.display = 'none';
             successEl.style.display = 'block';
             successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            window.history.replaceState({}, document.title, window.location.pathname);
-        }
-        if (params.get('error')) {
-            form.style.display = 'none';
-            errorEl.style.display = 'block';
             window.history.replaceState({}, document.title, window.location.pathname);
         }
 
@@ -384,34 +381,17 @@
             submitBtn.disabled = false;
         }
 
-        /* ---------- Native fallback (bypasses CORS entirely) ----------
-           Called when fetch() fails. Sets the form's target to _self and
-           submits natively — FormSubmit receives it, emails us, then
-           redirects to contact.html?sent=1 which our code handles.        */
+        /* ---------- Native fallback (bypasses CORS entirely) ---------- */
         var fallbackTriggered = false;
         function nativeSubmitFallback() {
             if (fallbackTriggered) return;
             fallbackTriggered = true;
-
-            // Ensure _next is set correctly
-            var nextField = form.querySelector('input[name="_next"]');
-            if (!nextField) {
-                nextField = document.createElement('input');
-                nextField.type = 'hidden';
-                nextField.name = '_next';
-                form.appendChild(nextField);
-            }
-            nextField.value = window.location.origin + window.location.pathname + '?sent=1';
-
-            // Let the browser submit natively (no fetch, no CORS)
             form.submit();
         }
 
-        /* ---------- Submit via AJAX, with timeout + native fallback ---------- */
+        /* ---------- Submit via AJAX with timeout + fallback ---------- */
         form.addEventListener('submit', function (e) {
-            // If already falling back, don't intercept
             if (fallbackTriggered) return;
-
             e.preventDefault();
 
             var err = validate();
@@ -422,14 +402,12 @@
             submitBtn.disabled = true;
 
             var payload = {
+                access_key: ACCESS_KEY,
                 name:       document.getElementById('name').value.trim(),
                 email:      document.getElementById('email').value.trim(),
                 subject:    document.getElementById('subject').value.trim() || 'Website Contact',
                 message:    document.getElementById('message').value.trim(),
-                _replyto:   '@email',
-                _subject:   'New message from MBI website',
-                _template:  'table',
-                _blacklist: 'crypto, loan, bitcoin, viagra, SEO services, casino'
+                from_name:  'Mercy Bridge Initiative'
             };
 
             var controller = new AbortController();
@@ -446,27 +424,36 @@
             })
             .then(function (res) {
                 clearTimeout(timeoutId);
-                return res.text().then(function (text) {
-                    var data = null;
-                    try { data = JSON.parse(text); } catch (_) {}
+                return res.json().then(function (data) {
                     return { ok: res.ok, status: res.status, data: data };
+                }).catch(function () {
+                    return { ok: res.ok, status: res.status, data: null };
                 });
             })
             .then(function (result) {
-                if (result.ok) {
+                if (result.ok && result.data && result.data.success !== false) {
                     stopLoading();
                     showSuccess();
                     return;
                 }
-
-                // Non-200 — try native fallback (most reliable)
-                clearTimeout(timeoutId);
-                console.warn('AJAX returned non-200, using native fallback. Status:', result.status);
+                var apiMsg = (result.data && result.data.message) || '';
+                if (/invalid|access.?key/i.test(apiMsg)) {
+                    stopLoading();
+                    showError('Configuration problem. Please email us directly at ' + FALLBACK_EMAIL + '.');
+                    return;
+                }
+                if (/spam|block/i.test(apiMsg)) {
+                    stopLoading();
+                    showError('Your message was flagged as spam. Please try again or email ' + FALLBACK_EMAIL + '.');
+                    return;
+                }
+                // Generic failure — try native fallback
+                console.warn('Web3Forms AJAX failed, using native fallback. Status:', result.status, 'Msg:', apiMsg);
                 nativeSubmitFallback();
             })
             .catch(function (err) {
                 clearTimeout(timeoutId);
-                console.warn('AJAX failed, using native fallback:', err && err.name);
+                console.warn('Web3Forms AJAX error, using native fallback:', err && err.name);
                 nativeSubmitFallback();
             });
         });
