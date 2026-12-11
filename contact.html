@@ -271,19 +271,20 @@
                     </div>
 
                     <!--
-                        NOTE: action="https://formsubmit.co/ajax/info@..." is used because
-                        we submit via fetch() (AJAX). Do NOT change to the non-AJAX URL.
+                        The action points to the NON-AJAX FormSubmit endpoint.
+                        This is the fallback path if JS/AJAX fails.
+                        Normal submissions are handled by fetch() in the script below.
                     -->
                     <form id="contactForm"
-                          action="https://formsubmit.co/ajax/info@mercybridgeinitiative.org"
-                          method="POST"
-                          novalidate>
+                          action="https://formsubmit.co/info@mercybridgeinitiative.org"
+                          method="POST">
 
                         <!-- FormSubmit configuration (hidden) -->
                         <input type="hidden" name="_replyto"    value="@email">
                         <input type="hidden" name="_subject"    value="New message from MBI website">
                         <input type="hidden" name="_template"   value="table">
                         <input type="hidden" name="_blacklist"  value="crypto, loan, bitcoin, viagra, SEO services, casino">
+                        <input type="hidden" name="_next"       value="https://www.mercybridgeinitiative.org/contact.html?sent=1">
 
                         <div class="form-group">
                             <label for="name">Your Name *</label>
@@ -322,14 +323,15 @@
 
     <script src="main.js"></script>
 
-    <!-- ==================== CONTACT FORM LOGIC (AJAX) ==================== -->
+    <!-- ==================== CONTACT FORM LOGIC ==================== -->
     <script>
     (function () {
         'use strict';
 
         /* ---------- CONFIG ---------- */
-        var FORM_ENDPOINT   = 'https://formsubmit.co/ajax/info@mercybridgeinitiative.org';
+        var AJAX_ENDPOINT   = 'https://formsubmit.co/ajax/info@mercybridgeinitiative.org';
         var FALLBACK_EMAIL  = 'info@mercybridgeinitiative.org';
+        var TIMEOUT_MS      = 10000; // 10 seconds — then fall back to native submit
 
         /* ---------- DOM ---------- */
         var form      = document.getElementById('contactForm');
@@ -338,7 +340,7 @@
         var errorEl   = document.getElementById('formError');
         var errorText = document.getElementById('formErrorText');
 
-        /* ---------- 1) Show success banner after a redirect (?sent=1) ---------- */
+        /* ---------- Redirect-based success (?sent=1) ---------- */
         var params = new URLSearchParams(window.location.search);
         if (params.get('sent') === '1') {
             form.style.display = 'none';
@@ -352,41 +354,64 @@
             window.history.replaceState({}, document.title, window.location.pathname);
         }
 
-        /* ---------- 2) Client-side validation ---------- */
+        /* ---------- Validation ---------- */
         function validate() {
             var name    = (document.getElementById('name').value || '').trim();
             var email   = (document.getElementById('email').value || '').trim();
             var message = (document.getElementById('message').value || '').trim();
 
-            if (name.length < 2) {
-                return 'Please enter your full name (at least 2 characters).';
-            }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                return 'Please enter a valid email address.';
-            }
-            if (message.length < 10) {
-                return 'Please write a message of at least 10 characters.';
-            }
+            if (name.length < 2) return 'Please enter your full name (at least 2 characters).';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Please enter a valid email address.';
+            if (message.length < 10) return 'Please write a message of at least 10 characters.';
             return null;
         }
 
-        /* ---------- 3) Show banners ---------- */
+        /* ---------- Banners ---------- */
         function showError(msg) {
             errorText.textContent = msg;
             errorEl.style.display = 'block';
             successEl.style.display = 'none';
             errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-
         function showSuccess() {
             form.reset();
             form.style.display = 'none';
             successEl.style.display = 'block';
             successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+        function stopLoading() {
+            submitBtn.classList.remove('btn-loading');
+            submitBtn.disabled = false;
+        }
 
-        /* ---------- 4) Submit via AJAX (never leaves the page) ---------- */
+        /* ---------- Native fallback (bypasses CORS entirely) ----------
+           Called when fetch() fails. Sets the form's target to _self and
+           submits natively — FormSubmit receives it, emails us, then
+           redirects to contact.html?sent=1 which our code handles.        */
+        var fallbackTriggered = false;
+        function nativeSubmitFallback() {
+            if (fallbackTriggered) return;
+            fallbackTriggered = true;
+
+            // Ensure _next is set correctly
+            var nextField = form.querySelector('input[name="_next"]');
+            if (!nextField) {
+                nextField = document.createElement('input');
+                nextField.type = 'hidden';
+                nextField.name = '_next';
+                form.appendChild(nextField);
+            }
+            nextField.value = window.location.origin + window.location.pathname + '?sent=1';
+
+            // Let the browser submit natively (no fetch, no CORS)
+            form.submit();
+        }
+
+        /* ---------- Submit via AJAX, with timeout + native fallback ---------- */
         form.addEventListener('submit', function (e) {
+            // If already falling back, don't intercept
+            if (fallbackTriggered) return;
+
             e.preventDefault();
 
             var err = validate();
@@ -396,76 +421,57 @@
             submitBtn.classList.add('btn-loading');
             submitBtn.disabled = true;
 
-            /* Build JSON payload — include FormSubmit config fields too */
             var payload = {
-                name:      document.getElementById('name').value.trim(),
-                email:     document.getElementById('email').value.trim(),
-                subject:   document.getElementById('subject').value.trim() || 'Website Contact',
-                message:   document.getElementById('message').value.trim(),
-                _replyto:  '@email',
-                _subject:  'New message from MBI website',
-                _template: 'table',
-                _blacklist:'crypto, loan, bitcoin, viagra, SEO services, casino'
+                name:       document.getElementById('name').value.trim(),
+                email:      document.getElementById('email').value.trim(),
+                subject:    document.getElementById('subject').value.trim() || 'Website Contact',
+                message:    document.getElementById('message').value.trim(),
+                _replyto:   '@email',
+                _subject:   'New message from MBI website',
+                _template:  'table',
+                _blacklist: 'crypto, loan, bitcoin, viagra, SEO services, casino'
             };
 
-            fetch(FORM_ENDPOINT, {
+            var controller = new AbortController();
+            var timeoutId  = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+
+            fetch(AJAX_ENDPOINT, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(payload),
+                signal: controller.signal
             })
             .then(function (res) {
+                clearTimeout(timeoutId);
                 return res.text().then(function (text) {
                     var data = null;
-                    try { data = JSON.parse(text); } catch (_) { /* not JSON */ }
+                    try { data = JSON.parse(text); } catch (_) {}
                     return { ok: res.ok, status: res.status, data: data };
                 });
             })
             .then(function (result) {
                 if (result.ok) {
+                    stopLoading();
                     showSuccess();
                     return;
                 }
 
-                /* Non-200 response — show a helpful message */
-                var apiMsg = (result.data && (result.data.message || result.data.error)) || '';
-
-                if (/activat/i.test(apiMsg) || result.status === 500) {
-                    showError(
-                        'The contact form is not activated yet. Please email us directly at ' +
-                        FALLBACK_EMAIL + ' and we will respond shortly.'
-                    );
-                } else if (/spam|blocked/i.test(apiMsg)) {
-                    showError(
-                        'Your message was flagged as spam. Please try again or email ' +
-                        FALLBACK_EMAIL + '.'
-                    );
-                } else if (apiMsg) {
-                    showError(apiMsg);
-                } else {
-                    showError(
-                        'We could not send your message right now. Please try again in a moment, ' +
-                        'or email us directly at ' + FALLBACK_EMAIL + '.'
-                    );
-                }
+                // Non-200 — try native fallback (most reliable)
+                clearTimeout(timeoutId);
+                console.warn('AJAX returned non-200, using native fallback. Status:', result.status);
+                nativeSubmitFallback();
             })
             .catch(function (err) {
-                console.error('FormSubmit network error:', err);
-                showError(
-                    'Network problem — could not reach the mail service. ' +
-                    'Please check your internet and try again, or email ' +
-                    FALLBACK_EMAIL + '.'
-                );
-            })
-            .finally(function () {
-                submitBtn.classList.remove('btn-loading');
-                submitBtn.disabled = false;
+                clearTimeout(timeoutId);
+                console.warn('AJAX failed, using native fallback:', err && err.name);
+                nativeSubmitFallback();
             });
         });
 
-        /* ---------- 5) Auto-dismiss error when user starts typing ---------- */
+        /* ---------- Auto-dismiss error when user types ---------- */
         form.addEventListener('input', function () {
             if (errorEl.style.display === 'block') {
                 errorEl.style.display = 'none';
