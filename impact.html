@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Impact | Mercy Bridge Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .impact-hero {
+            background: linear-gradient(rgba(7, 63, 37, 0.9), rgba(7, 63, 37, 0.9)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop') center/cover;
+            padding: 80px 0; color: var(--white); text-align: center;
+        }
+        .impact-hero h1 { color: var(--white); font-size: 3rem; margin-bottom: 15px; }
+        .impact-hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+        .theory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+        .theory-card {
+            background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+            padding: 30px; border-radius: 16px;
+        }
+        .theory-card h4 { color: var(--primary-green); margin-bottom: 10px; font-size: 1.2rem; }
+        .theory-card p { color: var(--text-light); font-size: 0.95rem; }
+
+        @media (max-width: 768px) {
+            .theory-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html" class="active">Our Impact</a>
+                <a href="get-involved.html">Get Involved</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <header class="impact-hero">
+        <div class="container">
+            <h1>Our Impact</h1>
+            <p>Real change in the lives of people and communities. We measure transformation, not popularity.</p>
+        </div>
+    </header>
+
+    <!-- Theory of Change (Exact Text from Chapter 4.1) -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Theory of Change</h2>
+                <p style="color: var(--text-light); max-width: 800px; margin: 10px auto; font-style: italic;">
+                    "MBI believes that when vulnerable people are protected and supported at the moment of need, and then equipped with education, skills, health and community connections, they can move from dependency towards dignity. MBI's contribution is to be a trustworthy bridge: honest, well governed, locally rooted and prayerful."
+                </p>
+            </div>
+
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <h4>If MBI is a trusted, well-governed institution</h4>
+                    <p>Then donors, churches and the community will give, partner and take part.</p>
+                </div>
+                <div class="theory-card">
+                    <h4>If resources are used transparently and by committee</h4>
+                    <p>Then they reach the people most in need and are protected from loss and favoritism.</p>
+                </div>
+                <div class="theory-card">
+                    <h4>If vulnerable children, women, families and communities are supported</h4>
+                    <p>Then children stay in school and are protected, women gain economic independence, and communities become healthier.</p>
+                </div>
+                <div class="theory-card">
+                    <h4>If MBI maintains its Christian identity with integrity</h4>
+                    <p>Then it remains a credible, compassionate bridge that outlives its founders and leaves a lasting legacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Measuring Impact (Exact Text from Chapter 5 & 3.6) -->
+    <section class="section" style="background: var(--white);">
+        <div class="container" style="text-align: center;">
+            <div class="section-header">
+                <h2>How We Measure Impact</h2>
+            </div>
+            <p style="max-width: 800px; margin: 0 auto 30px auto; color: var(--text-light);">
+                "Before any flagship programme is confirmed, MBI will carry out a simple, honest needs assessment. It will not be expensive, but it will be rigorous and ethical... baselines before projects begin and measurement of change, not just activities."
+            </p>
+            <a href="resources.html" class="btn btn-green">Read Our Future Impact Reports <i class="fas fa-file-alt"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

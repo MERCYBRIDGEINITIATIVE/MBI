@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | Mercy Bridge Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .resource-list { display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto; }
+        .resource-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--white); padding: 25px 30px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--primary-green);
+            transition: transform 0.2s;
+        }
+        .resource-item:hover { transform: translateX(5px); }
+        .resource-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .resource-info p { color: var(--text-light); font-size: 0.9rem; }
+        .resource-download {
+            background: rgba(10, 92, 54, 0.1); color: var(--primary-green);
+            padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 8px; transition: all 0.3s;
+        }
+        .resource-download:hover { background: var(--primary-green); color: var(--white); }
+        @media (max-width: 768px) {
+            .resource-item { flex-direction: column; align-items: flex-start; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <a href="get-involved.html">Get Involved</a>
+                <a href="resources.html" class="active">Resources</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <header class="page-hero">
+        <div class="container">
+            <h1>Resources</h1>
+            <p>Key documents, reports and learning materials about MBI.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Browse Resources</h2>
+                <p style="color: var(--text-light); margin-top: 10px;">Transparency is a core value. Access our foundational documents here.</p>
+            </div>
+
+            <div class="resource-list">
+                <!-- Doc 1 -->
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h3>Strategic Plan 2027 – 2031</h3>
+                        <p>The complete five-year roadmap, including the 90-day action plan and theory of change.</p>
+                    </div>
+                    <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> Download PDF</a>
+                </div>
+
+                <!-- Doc 2 -->
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h3>Annual Reports</h3>
+                        <p>Financial summaries and impact reviews. (Available after the first operational year).</p>
+                    </div>
+                    <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> Download PDF</a>
+                </div>
+
+                <!-- Doc 3 -->
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h3>Policies & Guidelines</h3>
+                        <p>Governance framework, Beneficiary Selection Policy, and Integrity Safeguards.</p>
+                    </div>
+                    <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> View Documents</a>
+                </div>
+
+                <!-- Doc 4 -->
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h3>Research & Publications</h3>
+                        <p>Community needs assessment reports for Kiryandongo District (Coming 2027).</p>
+                    </div>
+                    <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> View Documents</a>
+                </div>
+
+                <!-- Doc 5 -->
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h3>Partnership Documents</h3>
+                        <p>MoU templates, partnership guidelines, and donor readiness checklists.</p>
+                    </div>
+                    <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> Download PDF</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

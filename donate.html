@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Support Mercy Bridge Initiative. Donate securely in UGX, USD or GBP via Mobile Money, card or bank transfer.">
+    <title>Donate | Mercy Bridge Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --mbi-green: #0a5c36;
+            --mbi-green-dark: #084a2b;
+            --mbi-yellow: #ffd700;
+            --mbi-cream: #f8f9f5;
+        }
+
+        /* ---------- HERO ---------- */
+        .donate-hero {
+            background: linear-gradient(rgba(10, 92, 54, 0.88), rgba(8, 74, 43, 0.92)),
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop') center/cover;
+            color: #fff;
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+        .donate-hero .badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid var(--mbi-yellow);
+            color: var(--mbi-yellow);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .donate-hero h1 {
+            font-family: var(--font-heading, 'Merriweather', serif);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .donate-hero p {
+            font-size: 1.12rem;
+            max-width: 680px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* ---------- WHY GIVE ---------- */
+        .why-give { padding: 80px 0; background: var(--mbi-cream); }
+        .why-give h2 {
+            text-align: center;
+            font-family: var(--font-heading, 'Merriweather', serif);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--mbi-green);
+        }
+        .why-give .subtitle {
+            text-align: center;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+        .impact-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px 22px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--mbi-yellow);
+        }
+        .impact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+        .impact-card i {
+            font-size: 2.2rem;
+            color: var(--mbi-green);
+            margin-bottom: 15px;
+        }
+        .impact-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        .impact-card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* ---------- DONATION PANEL ---------- */
+        .donate-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--mbi-green) 0%, var(--mbi-green-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .donate-section::before {
+            content: '';
+            position: absolute;
+            top: -150px; right: -150px;
+            width: 450px; height: 450px;
+            background: radial-gradient(circle, rgba(255,215,0,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .donate-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 35px;
+            position: relative;
+            z-index: 1;
+        }
+        .donate-info, .donate-form-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 38px;
+            border-radius: 20px;
+            color: #fff;
+        }
+        .donate-info h3, .donate-form-panel h3 {
+            font-family: var(--font-heading, 'Merriweather', serif);
+            font-size: 1.55rem;
+            margin-bottom: 20px;
+            color: var(--mbi-yellow);
+        }
+        .donate-info > p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        .method-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .method-item:last-child { border-bottom: none; }
+        .method-item i {
+            color: var(--mbi-yellow);
+            font-size: 1.3rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+            width: 24px;
+            text-align: center;
+        }
+        .method-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+        .method-item p {
+            font-size: 0.82rem;
+            opacity: 0.85;
+            margin: 0;
+        }
+
+        /* Form controls */
+        .donate-form-panel .form-group { margin-bottom: 18px; }
+        .donate-form-panel label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 500;
+            font-size: 0.87rem;
+            color: #fff;
+        }
+        .donate-form-panel .helper {
+            font-size: 0.78rem;
+            opacity: 0.75;
+            margin-top: 5px;
+            display: block;
+        }
+        .donate-form-panel input[type="text"],
+        .donate-form-panel input[type="email"],
+        .donate-form-panel input[type="tel"],
+        .donate-form-panel input[type="number"],
+        .donate-form-panel select,
+        .donate-form-panel textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            font-family: 'Inter', sans-serif;
+            color: #222;
+            font-size: 0.92rem;
+            transition: border 0.25s, box-shadow 0.25s;
+        }
+        .donate-form-panel input:focus,
+        .donate-form-panel select:focus,
+        .donate-form-panel textarea:focus {
+            outline: none;
+            border-color: var(--mbi-yellow);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+        .donate-form-panel textarea { height: 85px; resize: vertical; }
+
+        /* Currency + amount row */
+        .currency-amount-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 10px;
+            align-items: end;
+        }
+        .currency-select {
+            font-weight: 600;
+            font-size: 1rem !important;
+            padding: 12px 10px !important;
+        }
+
+        /* Preset amount chips */
+        .amount-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .amount-chips button {
+            flex: 1 1 auto;
+            min-width: 70px;
+            padding: 9px 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .amount-chips button:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--mbi-yellow);
+        }
+        .amount-chips button.active {
+            background: var(--mbi-yellow);
+            color: var(--mbi-green);
+            border-color: var(--mbi-yellow);
+        }
+
+        /* Frequency toggle */
+        .frequency-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .frequency-toggle input[type="radio"] { display: none; }
+        .frequency-toggle label {
+            text-align: center;
+            padding: 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0;
+            transition: all 0.2s;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .frequency-toggle input[type="radio"]:checked + label {
+            background: var(--mbi-yellow);
+            color: var(--mbi-green);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* Buttons */
+        .btn-pay {
+            width: 100%;
+            padding: 16px;
+            background: var(--mbi-yellow);
+            color: var(--mbi-green);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.35);
+        }
+        .btn-pay:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .btn-secondary-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            text-decoration: none;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-secondary-link:hover {
+            color: var(--mbi-yellow);
+            text-decoration: underline;
+        }
+
+        /* Feedback banners */
+        .form-banner {
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.4s ease;
+        }
+        .form-banner i { font-size: 1.9rem; margin-bottom: 8px; display: block; }
+        .form-banner h4 { margin: 0 0 5px; font-family: 'Inter', sans-serif; font-size: 1.1rem; }
+        .form-banner p { font-size: 0.88rem; margin: 0; opacity: 0.95; }
+        .form-banner.success {
+            background: rgba(46, 204, 113, 0.22);
+            border: 1px solid #2ecc71;
+            color: #eafff2;
+        }
+        .form-banner.error {
+            background: rgba(231, 76, 60, 0.22);
+            border: 1px solid #e74c3c;
+            color: #ffe6e3;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loading spinner */
+        .btn-loading { position: relative; pointer-events: none; }
+        .btn-loading .btn-text { visibility: hidden; }
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 22px; height: 22px;
+            margin: -11px 0 0 -11px;
+            border: 3px solid rgba(10, 92, 54, 0.3);
+            border-top-color: var(--mbi-green);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Trust badges */
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            opacity: 0.8;
+        }
+        .trust-row span {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .trust-row i { color: var(--mbi-yellow); }
+
+        /* ---------- FINAL CTA ---------- */
+        .final-cta {
+            padding: 70px 20px;
+            text-align: center;
+            background: #fff;
+        }
+        .final-cta h2 {
+            font-family: var(--font-heading, 'Merriweather', serif);
+            font-size: 2rem;
+            color: var(--mbi-green);
+            margin-bottom: 12px;
+        }
+        .final-cta p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .final-cta a {
+            display: inline-block;
+            padding: 13px 30px;
+            background: var(--mbi-green);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .final-cta a:hover { background: var(--mbi-green-dark); }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+            .donate-grid { grid-template-columns: 1fr; }
+            .donate-info, .donate-form-panel { padding: 28px; }
+        }
+        @media (max-width: 540px) {
+            .form-row-2 { grid-template-columns: 1fr; }
+            .currency-amount-row { grid-template-columns: 100px 1fr; }
+            .donate-hero { padding: 70px 18px 60px; }
+            .donate-hero p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn active">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="donate-hero">
+        <div class="container">
+            <div class="badge"><i class="fas fa-shield-alt"></i> Secure Donation</div>
+            <h1>Your Generosity Changes Lives</h1>
+            <p>Support our mission with a one-time or monthly gift. Give in UGX, USD or GBP — via Mobile Money, card, or bank transfer.</p>
+        </div>
+    </header>
+
+    <!-- Why Give -->
+    <section class="why-give">
+        <div class="container">
+            <h2>Your Donation Makes a Difference</h2>
+            <p class="subtitle">Every shilling, dollar, and pound directly funds our programs on the ground.</p>
+
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Education</h3>
+                    <p>School fees, supplies, and uniforms for children who would otherwise drop out.</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-bowl-food"></i>
+                    <h3>Food & Nutrition</h3>
+                    <p>Daily meals and nutritional support for vulnerable families and orphans.</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h3>Health & Wellness</h3>
+                    <p>Medical outreach, hygiene kits, and awareness campaigns in rural communities.</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Livelihoods</h3>
+                    <p>Skills training and seed capital for widows, youth, and single mothers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section class="donate-section">
+        <div class="container">
+            <div class="donate-grid">
+
+                <!-- Info panel -->
+                <aside class="donate-info">
+                    <h3><i class="fas fa-heart"></i> Ways to Give</h3>
+                    <p>Choose the method that works best for you. All payments are processed securely by Flutterwave.</p>
+
+                    <div class="method-item">
+                        <i class="fas fa-mobile-screen-button"></i>
+                        <div>
+                            <h4>Mobile Money (Uganda)</h4>
+                            <p>MTN MoMo & Airtel Money — instant, in UGX.</p>
+                        </div>
+                    </div>
+                    <div class="method-item">
+                        <i class="fas fa-credit-card"></i>
+                        <div>
+                            <h4>Card Payment</h4>
+                            <p>Visa, Mastercard, Verve — in UGX, USD or GBP.</p>
+                        </div>
+                    </div>
+                    <div class="method-item">
+                        <i class="fas fa-building-columns"></i>
+                        <div>
+                            <h4>Bank Transfer</h4>
+                            <p>Local and international wire options.</p>
+                        </div>
+                    </div>
+                    <div class="method-item">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <div>
+                            <h4>In-Kind Donations</h4>
+                            <p>Clothing, books, food, and school supplies are welcome.</p>
+                        </div>
+                    </div>
+
+                    <div class="trust-row">
+                        <span><i class="fas fa-lock"></i> 256-bit SSL</span>
+                        <span><i class="fas fa-shield-halved"></i> PCI-DSS</span>
+                        <span><i class="fas fa-check-circle"></i> Flutterwave</span>
+                    </div>
+                </aside>
+
+                <!-- Form panel -->
+                <div class="donate-form-panel">
+                    <h3>Make a Donation</h3>
+
+                    <!-- Success -->
+                    <div id="successBanner" class="form-banner success" style="display:none;">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Thank You for Your Generosity!</h4>
+                        <p id="successText">Your donation was received. A receipt has been sent to your email.</p>
+                    </div>
+
+                    <!-- Error -->
+                    <div id="errorBanner" class="form-banner error" style="display:none;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h4>Payment Not Completed</h4>
+                        <p id="errorText">Something went wrong. Please try again or email info@mercybridgeinitiative.org.</p>
+                    </div>
+
+                    <form id="donationForm" novalidate>
+
+                        <!-- Currency + Amount -->
+                        <div class="form-group">
+                            <label for="amountInput">Donation Amount *</label>
+                            <div class="currency-amount-row">
+                                <select id="currencySelect" class="currency-select" aria-label="Currency">
+                                    <option value="UGX" selected>UGX</option>
+                                    <option value="USD">USD</option>
+                                    <option value="GBP">GBP</option>
+                                </select>
+                                <input type="number" id="amountInput" name="amount" required min="1" step="any" placeholder="Enter amount">
+                            </div>
+                            <div class="amount-chips" id="amountChips" aria-label="Quick amounts"></div>
+                            <span class="helper" id="amountHelper">Minimum: UGX 1,000</span>
+                        </div>
+
+                        <!-- Frequency -->
+                        <div class="form-group">
+                            <label>Frequency</label>
+                            <div class="frequency-toggle">
+                                <input type="radio" id="freqOnce" name="frequency" value="one-time" checked>
+                                <label for="freqOnce"><i class="fas fa-bolt"></i> One-Time</label>
+
+                                <input type="radio" id="freqMonthly" name="frequency" value="monthly">
+                                <label for="freqMonthly"><i class="fas fa-calendar"></i> Monthly</label>
+                            </div>
+                        </div>
+
+                        <!-- Donor info -->
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="donorName">Full Name *</label>
+                                <input type="text" id="donorName" required placeholder="Your full name" minlength="2">
+                            </div>
+                            <div class="form-group">
+                                <label for="donorEmail">Email *</label>
+                                <input type="email" id="donorEmail" required placeholder="you@example.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="donorPhone">Phone / WhatsApp *</label>
+                                <input type="tel" id="donorPhone" required placeholder="+256 7XX XXX XXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="donorCountry">Country / City</label>
+                                <input type="text" id="donorCountry" placeholder="e.g. Kampala, Uganda">
+                            </div>
+                        </div>
+
+                        <!-- Optional message -->
+                        <div class="form-group">
+                            <label for="donorMessage">Message (optional)</label>
+                            <textarea id="donorMessage" placeholder="Designate your gift, or ask a question..."></textarea>
+                        </div>
+
+                        <!-- Pay button -->
+                        <button type="submit" id="payBtn" class="btn-pay">
+                            <span class="btn-text"><i class="fas fa-lock"></i> Donate Securely</span>
+                        </button>
+
+                        <!-- Fallback -->
+                        <button type="button" id="contactFallback" class="btn-secondary-link">
+                            Prefer to be contacted first? Send an expression of interest →
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Have Questions About Giving?</h2>
+            <p>Our team is happy to help you find the best way to support the mission.</p>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flutterwave Inline SDK -->
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+
+    <script src="main.js"></script>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =========================================================
+           CONFIG — REPLACE THESE WITH YOUR OWN VALUES
+           ========================================================= */
+        const CONFIG = {
+            FLW_PUBLIC_KEY: 'FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxxxxx-X', // ← your Flutterwave public key
+            FALLBACK_EMAIL: 'info@mercybridgeinitiative.org',
+            FORM_ENDPOINT: 'https://formsubmit.co/info@mercybridgeinitiative.org',
+            ORG_NAME: 'Mercy Bridge Initiative'
+        };
+
+        /* Preset chips per currency */
+        const PRESETS = {
+            UGX: [5000, 20000, 50000, 100000, 250000],
+            USD: [5, 20, 50, 100, 250],
+            GBP: [5, 20, 50, 100, 250]
+        };
+        const MINIMUMS = { UGX: 1000, USD: 1, GBP: 1 };
+        const RATES_NOTE = { UGX: 'UGX', USD: 'USD', GBP: 'GBP' };
+
+        /* ---------- DOM ---------- */
+        const form         = document.getElementById('donationForm');
+        const amountInput  = document.getElementById('amountInput');
+        const currencySel  = document.getElementById('currencySelect');
+        const chipsWrap    = document.getElementById('amountChips');
+        const helper       = document.getElementById('amountHelper');
+        const payBtn       = document.getElementById('payBtn');
+        const successBanner= document.getElementById('successBanner');
+        const errorBanner  = document.getElementById('errorBanner');
+        const successText  = document.getElementById('successText');
+        const errorText    = document.getElementById('errorText');
+        const fallbackBtn  = document.getElementById('contactFallback');
+
+        let activeChip = null;
+
+        /* ---------- 1. Render amount chips for current currency ---------- */
+        function renderChips() {
+            const cur = currencySel.value;
+            chipsWrap.innerHTML = '';
+            activeChip = null;
+
+            PRESETS[cur].forEach(function (val) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = val.toLocaleString();
+                btn.dataset.amount = val;
+                btn.addEventListener('click', function () {
+                    amountInput.value = val;
+                    chipsWrap.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeChip = btn;
+                });
+                chipsWrap.appendChild(btn);
+            });
+
+            helper.textContent = 'Minimum: ' + cur + ' ' + MINIMUMS[cur].toLocaleString();
+            amountInput.min = MINIMUMS[cur];
+            amountInput.step = cur === 'UGX' ? 100 : 0.01;
+        }
+
+        currencySel.addEventListener('change', function () {
+            amountInput.value = '';
+            renderChips();
+        });
+
+        // Clear active chip if user types a different amount
+        amountInput.addEventListener('input', function () {
+            if (activeChip && Number(activeChip.dataset.amount) !== Number(amountInput.value)) {
+                activeChip.classList.remove('active');
+                activeChip = null;
+            }
+        });
+
+        renderChips();
+
+        /* ---------- 2. Validate form ---------- */
+        function validate() {
+            const cur = currencySel.value;
+            const amount = parseFloat(amountInput.value);
+            const name = document.getElementById('donorName').value.trim();
+            const email = document.getElementById('donorEmail').value.trim();
+            const phone = document.getElementById('donorPhone').value.trim();
+
+            if (!amount || amount < MINIMUMS[cur]) {
+                return 'Please enter a valid amount (minimum ' + cur + ' ' + MINIMUMS[cur].toLocaleString() + ').';
+            }
+            if (name.length < 2) return 'Please enter your full name.';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Please enter a valid email address.';
+            if (phone.length < 7) return 'Please enter a valid phone number.';
+            return null;
+        }
+
+        /* ---------- 3. Show banners ---------- */
+        function showError(msg) {
+            errorText.textContent = msg || 'Something went wrong. Please try again.';
+            errorBanner.style.display = 'block';
+            successBanner.style.display = 'none';
+            errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function showSuccess(msg) {
+            successText.textContent = msg || 'Your donation was received. Thank you!';
+            successBanner.style.display = 'block';
+            errorBanner.style.display = 'none';
+            form.style.display = 'none';
+            successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /* ---------- 4. Submit → Flutterwave checkout ---------- */
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const err = validate();
+            if (err) return showError(err);
+
+            const currency = currencySel.value;
+            const amount   = parseFloat(amountInput.value);
+            const name     = document.getElementById('donorName').value.trim();
+            const email    = document.getElementById('donorEmail').value.trim();
+            const phone    = document.getElementById('donorPhone').value.trim();
+            const country  = document.getElementById('donorCountry').value.trim();
+            const message  = document.getElementById('donorMessage').value.trim();
+            const freq     = document.querySelector('input[name="frequency"]:checked').value;
+
+            // Build a unique transaction reference
+            const txRef = 'MBI-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+
+            // Show loading
+            payBtn.classList.add('btn-loading');
+            payBtn.disabled = true;
+            errorBanner.style.display = 'none';
+
+            // If Flutterwave key is not set, skip to fallback
+            if (CONFIG.FLW_PUBLIC_KEY.indexOf('xxxx') !== -1) {
+                payBtn.classList.remove('btn-loading');
+                payBtn.disabled = false;
+                showError('Payment is not yet configured. Please use the "expression of interest" link below, or email ' + CONFIG.FALLBACK_EMAIL + '.');
+                return;
+            }
+
+            // Open Flutterwave checkout
+            try {
+                FlutterwaveCheckout({
+                    public_key: CONFIG.FLW_PUBLIC_KEY,
+                    tx_ref: txRef,
+                    amount: amount,
+                    currency: currency,
+                    country: 'UG',
+                    payment_options: 'card,mobilemoneyuganda,banktransfer,ussd',
+                    redirect_url: window.location.origin + window.location.pathname + '?flw=1',
+                    customer: {
+                        email: email,
+                        phone_number: phone,
+                        name: name
+                    },
+                    customizations: {
+                        title: CONFIG.ORG_NAME,
+                        description: (freq === 'monthly' ? 'Monthly' : 'One-time') + ' donation',
+                        logo: 'Mercy Bridge Initiative Logo.JPG'
+                    },
+                    meta: {
+                        frequency: freq,
+                        message: message,
+                        country_city: country
+                    },
+                    callback: function (response) {
+                        // Called when payment succeeds (before redirect)
+                        console.log('Flutterwave callback:', response);
+                        handleFlwSuccess(response, { name, email, phone, country, message, freq, amount, currency, txRef });
+                    },
+                    onclose: function () {
+                        payBtn.classList.remove('btn-loading');
+                        payBtn.disabled = false;
+                    }
+                });
+            } catch (err) {
+                console.error(err);
+                payBtn.classList.remove('btn-loading');
+                payBtn.disabled = false;
+                showError('Unable to open payment window. Please try again.');
+            }
+        });
+
+        /* ---------- 5. Handle Flutterwave success ---------- */
+        function handleFlwSuccess(flwResponse, donor) {
+            // Send receipt + notification to MBI inbox via FormSubmit
+            const payload = {
+                _subject: 'New Donation Received — ' + donor.currency + ' ' + donor.amount + ' (' + donor.freq + ')',
+                _template: 'table',
+                _captcha: 'false',
+                _autoresponse: 'Thank you for donating to Mercy Bridge Initiative! We received your gift of ' +
+                               donor.currency + ' ' + donor.amount + '. A team member will reach out shortly. God bless you!',
+                donor_name: donor.name,
+                donor_email: donor.email,
+                donor_phone: donor.phone,
+                donor_location: donor.country || '—',
+                amount: donor.currency + ' ' + donor.amount,
+                frequency: donor.freq,
+                message: donor.message || '—',
+                tx_ref: donor.txRef,
+                flw_status: flwResponse.status || 'successful',
+                flw_tx_id: flwResponse.transaction_id || flwResponse.txId || '—'
+            };
+
+            fetch(CONFIG.FORM_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(function (e) { console.warn('Receipt email failed:', e); });
+
+            showSuccess('Thank you, ' + donor.name + '! Your gift of ' + donor.currency + ' ' +
+                        donor.amount + ' was received. A confirmation email is on its way.');
+        }
+
+        /* ---------- 6. On redirect back from Flutterwave (?flw=1) ---------- */
+        (function handleFlwReturn() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('flw') !== '1') return;
+
+            const status = params.get('status');
+            const txRef  = params.get('tx_ref');
+
+            // Clean URL immediately
+            window.history.replaceState({}, document.title, window.location.pathname);
+
+            if (status === 'successful' || status === 'completed') {
+                showSuccess('Payment confirmed! Thank you for supporting Mercy Bridge Initiative. Reference: ' + (txRef || '—'));
+            } else if (status === 'cancelled') {
+                showError('Payment was cancelled. You can try again below.');
+                payBtn.classList.remove('btn-loading');
+                payBtn.disabled = false;
+            } else if (status) {
+                showError('Payment status: ' + status + '. Please contact ' + CONFIG.FALLBACK_EMAIL + ' if you believe this is an error.');
+                payBtn.classList.remove('btn-loading');
+                payBtn.disabled = false;
+            }
+        })();
+
+        /* ---------- 7. Fallback: send expression of interest to MBI inbox ---------- */
+        fallbackBtn.addEventListener('click', function () {
+            const err = validate();
+            if (err) return showError(err);
+
+            const currency = currencySel.value;
+            const amount   = parseFloat(amountInput.value);
+            const name     = document.getElementById('donorName').value.trim();
+            const email    = document.getElementById('donorEmail').value.trim();
+            const phone    = document.getElementById('donorPhone').value.trim();
+            const country  = document.getElementById('donorCountry').value.trim();
+            const message  = document.getElementById('donorMessage').value.trim();
+            const freq     = document.querySelector('input[name="frequency"]:checked').value;
+
+            fallbackBtn.disabled = true;
+            fallbackBtn.textContent = 'Sending your interest...';
+
+            const payload = {
+                _subject: 'Donation Expression of Interest — ' + currency + ' ' + amount,
+                _template: 'table',
+                _captcha: 'false',
+                _autoresponse: 'Thank you for your interest in supporting Mercy Bridge Initiative. A team member will contact you within 24-48 hours with payment instructions.',
+                donor_name: name,
+                donor_email: email,
+                donor_phone: phone,
+                donor_location: country || '—',
+                amount: currency + ' ' + amount,
+                frequency: freq,
+                message: message || '—'
+            };
+
+            fetch(CONFIG.FORM_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(function (r) {
+                if (r.ok) {
+                    showSuccess('Thank you, ' + name + '! Your donation interest has been received. Our team will contact you shortly at ' + email + '.');
+                } else {
+                    throw new Error('Network response not ok');
+                }
+            }).catch(function () {
+                fallbackBtn.disabled = false;
+                fallbackBtn.textContent = 'Prefer to be contacted first? Send an expression of interest →';
+                showError('Could not send your interest. Please email ' + CONFIG.FALLBACK_EMAIL + ' directly.');
+            });
+        });
+
+    })();
+    </script>
+</body>
+</html>

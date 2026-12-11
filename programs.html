@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the five program pillars of Mercy Bridge Initiative — child welfare, women's empowerment, health, refugee support, and community transformation.">
+    <title>Our Programs | Mercy Bridge Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ==================== ROOT FALLBACKS ==================== */
+        :root {
+            --mbi-green: #0a5c36;
+            --mbi-green-dark: #084a2b;
+            --mbi-yellow: #ffd700;
+            --mbi-red: #d32f2f;
+            --mbi-cream: #f8f9f5;
+            --mbi-ink: #222;
+            --mbi-muted: #5b6470;
+        }
+
+        /* ==================== HERO ==================== */
+        .programs-hero {
+            background: linear-gradient(rgba(10, 92, 54, 0.88), rgba(8, 74, 43, 0.92)),
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop') center/cover;
+            color: #fff;
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+        .programs-hero .badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid var(--mbi-yellow);
+            color: var(--mbi-yellow);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            letter-spacing: 0.6px;
+        }
+        .programs-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .programs-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* ==================== INTRO ==================== */
+        .programs-intro {
+            padding: 70px 20px 30px;
+            background: var(--mbi-cream);
+            text-align: center;
+        }
+        .programs-intro h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--mbi-green);
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            margin-bottom: 15px;
+        }
+        .programs-intro p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: var(--mbi-muted);
+            font-size: 1.02rem;
+            line-height: 1.75;
+        }
+
+        /* ==================== PROGRAM LIST ==================== */
+        .programs-section {
+            padding: 40px 20px 80px;
+            background: var(--mbi-cream);
+        }
+        .programs-wrap { max-width: 1080px; margin: 0 auto; }
+
+        /* Card: text left, compact image right */
+        .program-block {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 32px;
+            align-items: center;
+            background: #fff;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            margin-bottom: 28px;
+            border-left: 6px solid var(--mbi-green);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        .program-block.visible { opacity: 1; transform: translateY(0); }
+        .program-block:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.10);
+        }
+
+        .program-content h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--mbi-green);
+            line-height: 1.3;
+        }
+        .program-content > p {
+            color: var(--mbi-muted);
+            margin-bottom: 14px;
+            line-height: 1.7;
+            font-size: 0.97rem;
+        }
+
+        /* Impact line */
+        .impact-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: rgba(255, 215, 0, 0.12);
+            border-left: 3px solid var(--mbi-yellow);
+            padding: 11px 14px;
+            border-radius: 8px;
+            margin: 14px 0;
+            font-size: 0.9rem;
+            color: #5a4700;
+            font-weight: 500;
+        }
+        .impact-line i { color: #b58d18; font-size: 0.95rem; margin-top: 3px; flex-shrink: 0; }
+
+        /* Highlights */
+        .program-highlights {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 14px 0 18px;
+        }
+        .program-highlights span {
+            background: var(--mbi-cream);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--mbi-ink);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .program-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--mbi-green);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: background 0.25s, transform 0.2s;
+        }
+        .program-cta:hover { background: var(--mbi-green-dark); transform: translateX(3px); }
+        .program-cta i { font-size: 0.75rem; }
+
+        /* ==================== COMPACT ILLUSTRATION AREA ==================== */
+        .program-visual {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(10, 92, 54, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .program-block:hover .program-visual {
+            transform: scale(1.02);
+        }
+
+        /* SVG illustrations fill the box cleanly */
+        .program-visual svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* When you add a real photo later, this styles it perfectly */
+        .program-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Small floating icon chip in the corner */
+        .visual-chip {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: var(--mbi-green);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* ==================== GIFT BANNER ==================== */
+        .gift-banner {
+            max-width: 1080px;
+            margin: 20px auto 0;
+            background: linear-gradient(135deg, var(--mbi-green), var(--mbi-green-dark));
+            color: #fff;
+            border-radius: 18px;
+            padding: 40px 35px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 25px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(10, 92, 54, 0.25);
+        }
+        .gift-banner h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--mbi-yellow);
+        }
+        .gift-banner p { font-size: 0.95rem; line-height: 1.65; opacity: 0.95; margin: 0; }
+        .gift-banner .btn-donate-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 14px 26px;
+            background: var(--mbi-yellow);
+            color: var(--mbi-green);
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+        .gift-banner .btn-donate-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.35);
+        }
+
+        /* ==================== FINAL CTA ==================== */
+        .final-cta { padding: 80px 20px; text-align: center; background: #fff; }
+        .final-cta h2 {
+            font-family: 'Merriweather', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2rem);
+            color: var(--mbi-green);
+            margin-bottom: 12px;
+        }
+        .final-cta p { max-width: 580px; margin: 0 auto 26px; color: var(--mbi-muted); line-height: 1.7; }
+        .final-cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .final-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.25s;
+        }
+        .final-cta a.primary { background: var(--mbi-green); color: #fff; }
+        .final-cta a.primary:hover { background: var(--mbi-green-dark); }
+        .final-cta a.secondary {
+            background: transparent;
+            color: var(--mbi-green);
+            border: 2px solid var(--mbi-green);
+        }
+        .final-cta a.secondary:hover { background: var(--mbi-green); color: #fff; }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 900px) {
+            .program-block {
+                grid-template-columns: 1fr;
+                padding: 26px;
+            }
+            .program-visual {
+                height: 160px;
+                order: -1; /* image on top on mobile */
+                margin-bottom: 4px;
+            }
+        }
+        @media (max-width: 600px) {
+            .program-visual { height: 140px; }
+            .gift-banner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 32px 22px;
+            }
+            .gift-banner .btn-donate-cta { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html" class="active">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <a href="get-involved.html">Get Involved</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <header class="programs-hero">
+        <div class="container">
+            <div class="badge"><i class="fas fa-hands-holding-heart"></i> Real People. Real Change.</div>
+            <h1>Our Programs</h1>
+            <p>Five integrated pillars working together to restore dignity, opportunity and hope across Kiryandongo and beyond.</p>
+        </div>
+    </header>
+
+    <!-- ==================== INTRO ==================== -->
+    <section class="programs-intro">
+        <div class="container">
+            <h2>Where Your Kindness Goes</h2>
+            <p>
+                Every program we run is built around a simple belief: people thrive when they're cared for, equipped, and given a fair chance.
+                Here's how MBI turns generosity into lasting change on the ground.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== PROGRAM LIST ==================== -->
+    <section class="programs-section">
+        <div class="programs-wrap">
+
+            <!-- ============ PILLAR 1 — EDUCATION ============ -->
+            <div class="program-block">
+                <div class="program-content">
+                    <h3>1. Child Welfare, Protection &amp; Education</h3>
+                    <p>
+                        Every child deserves a safe home, a full stomach, and a seat in a classroom. We walk alongside vulnerable children and their guardians,
+                        making sure kids stay in school, stay protected, and grow up knowing they matter.
+                    </p>
+                    <div class="impact-line">
+                        <i class="fas fa-heart"></i>
+                        <span>Your gift of <strong>UGX 50,000</strong> helps keep a child in school for a full term.</span>
+                    </div>
+                    <div class="program-highlights">
+                        <span>Child Protection</span>
+                        <span>School Support</span>
+                        <span>Mentorship</span>
+                        <span>Vulnerable Children</span>
+                    </div>
+                    <a href="donate.html" class="program-cta">Support this program <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- 📷 ILLUSTRATION — replace <svg> with <img> when you have a real photo -->
+                <div class="program-visual">
+                    <span class="visual-chip"><i class="fas fa-graduation-cap"></i></span>
+                    <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of children learning in a classroom">
+                        <defs>
+                            <linearGradient id="eduBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#0a5c36"/>
+                                <stop offset="100%" stop-color="#0e7a48"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#eduBg)"/>
+                        <!-- sun -->
+                        <circle cx="330" cy="50" r="26" fill="#ffd700" opacity="0.9"/>
+                        <!-- chalkboard -->
+                        <rect x="40" y="55" width="150" height="95" rx="6" fill="#1a3d2a" stroke="#ffd700" stroke-width="3"/>
+                        <line x1="60" y1="80" x2="170" y2="80" stroke="#fff" stroke-width="2" opacity="0.7"/>
+                        <line x1="60" y1="100" x2="150" y2="100" stroke="#fff" stroke-width="2" opacity="0.7"/>
+                        <line x1="60" y1="120" x2="165" y2="120" stroke="#fff" stroke-width="2" opacity="0.7"/>
+                        <!-- child 1 -->
+                        <circle cx="225" cy="105" r="14" fill="#f5c518"/>
+                        <rect x="213" y="122" width="24" height="40" rx="6" fill="#ffd700"/>
+                        <!-- child 2 -->
+                        <circle cx="270" cy="110" r="13" fill="#e8a04b"/>
+                        <rect x="259" y="126" width="22" height="36" rx="6" fill="#ff8c42"/>
+                        <!-- child 3 -->
+                        <circle cx="312" cy="112" r="12" fill="#f5c518"/>
+                        <rect x="302" y="127" width="20" height="34" rx="6" fill="#ffd700"/>
+                        <!-- desk -->
+                        <rect x="200" y="165" width="150" height="10" rx="3" fill="#c98b3b"/>
+                        <rect x="210" y="175" width="6" height="25" fill="#a06f2e"/>
+                        <rect x="334" y="175" width="6" height="25" fill="#a06f2e"/>
+                        <!-- ground -->
+                        <rect y="200" width="400" height="20" fill="#0d6b3f"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ============ PILLAR 2 — WOMEN ============ -->
+            <div class="program-block" style="border-left-color: var(--mbi-red);">
+                <div class="program-content">
+                    <h3>2. Women, Widows &amp; Family Economic Empowerment</h3>
+                    <p>
+                        When a mother earns, a whole family rises. We help women and widows build real livelihoods through skills training, small-business support,
+                        and savings groups — so they can feed, educate and protect their children with dignity.
+                    </p>
+                    <div class="impact-line">
+                        <i class="fas fa-heart"></i>
+                        <span>Your gift of <strong>$50</strong> helps a widow start a small business that feeds her family.</span>
+                    </div>
+                    <div class="program-highlights">
+                        <span>Skills Training</span>
+                        <span>Livelihoods</span>
+                        <span>Savings Groups</span>
+                        <span>Widow Support</span>
+                    </div>
+                    <a href="donate.html" class="program-cta">Support this program <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-visual">
+                    <span class="visual-chip" style="color: var(--mbi-red);"><i class="fas fa-female"></i></span>
+                    <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of women trading and running small businesses">
+                        <defs>
+                            <linearGradient id="womenBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#8b1a1a"/>
+                                <stop offset="100%" stop-color="#b52a2a"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#womenBg)"/>
+                        <!-- market stall roof -->
+                        <polygon points="40,70 360,70 340,50 60,50" fill="#ffd700"/>
+                        <rect x="40" y="70" width="320" height="8" fill="#c9a000"/>
+                        <!-- stall poles -->
+                        <rect x="50" y="78" width="6" height="100" fill="#c98b3b"/>
+                        <rect x="344" y="78" width="6" height="100" fill="#c98b3b"/>
+                        <!-- produce on table -->
+                        <rect x="60" y="140" width="300" height="12" rx="3" fill="#8b5a2b"/>
+                        <circle cx="90" cy="130" r="10" fill="#ff8c42"/>
+                        <circle cx="120" cy="130" r="10" fill="#ffd700"/>
+                        <circle cx="150" cy="130" r="10" fill="#e74c3c"/>
+                        <circle cx="180" cy="130" r="10" fill="#2ecc71"/>
+                        <circle cx="210" cy="130" r="10" fill="#ff8c42"/>
+                        <circle cx="240" cy="130" r="10" fill="#ffd700"/>
+                        <circle cx="270" cy="130" r="10" fill="#e74c3c"/>
+                        <circle cx="300" cy="130" r="10" fill="#2ecc71"/>
+                        <circle cx="330" cy="130" r="10" fill="#ffd700"/>
+                        <!-- two women figures -->
+                        <circle cx="140" cy="175" r="16" fill="#f5c518"/>
+                        <rect x="126" y="192" width="28" height="28" rx="6" fill="#ffd700"/>
+                        <circle cx="270" cy="175" r="16" fill="#e8a04b"/>
+                        <rect x="256" y="192" width="28" height="28" rx="6" fill="#ff8c42"/>
+                        <!-- ground -->
+                        <rect y="200" width="400" height="20" fill="#6d1414"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ============ PILLAR 3 — HEALTH ============ -->
+            <div class="program-block" style="border-left-color: var(--mbi-yellow);">
+                <div class="program-content">
+                    <h3>3. Community Health &amp; Humanitarian Relief</h3>
+                    <p>
+                        When sickness or crisis hits, families shouldn't have to choose between food and medicine. We run health education, hygiene outreach,
+                        and emergency relief — meeting urgent needs while building long-term health resilience.
+                    </p>
+                    <div class="impact-line">
+                        <i class="fas fa-heart"></i>
+                        <span>Your gift of <strong>£20</strong> helps provide a family hygiene kit and health outreach visit.</span>
+                    </div>
+                    <div class="program-highlights">
+                        <span>Emergency Relief</span>
+                        <span>Health Education</span>
+                        <span>Hygiene Kits</span>
+                        <span>Community Wellness</span>
+                    </div>
+                    <a href="donate.html" class="program-cta">Support this program <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-visual">
+                    <span class="visual-chip" style="color: #b58d18;"><i class="fas fa-heartbeat"></i></span>
+                    <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of community health outreach with a medical cross">
+                        <defs>
+                            <linearGradient id="healthBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#b58d18"/>
+                                <stop offset="100%" stop-color="#d4a92a"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#healthBg)"/>
+                        <!-- big medical cross -->
+                        <rect x="150" y="55" width="100" height="100" rx="14" fill="#ffffff" opacity="0.95"/>
+                        <rect x="185" y="75" width="30" height="60" fill="#d32f2f"/>
+                        <rect x="170" y="90" width="60" height="30" fill="#d32f2f"/>
+                        <!-- hands holding the cross -->
+                        <path d="M100,175 Q140,140 175,165 L195,160 Q160,200 110,200 Z" fill="#e8a04b"/>
+                        <path d="M300,175 Q260,140 225,165 L205,160 Q240,200 290,200 Z" fill="#e8a04b"/>
+                        <!-- stethoscope hint -->
+                        <circle cx="90" cy="70" r="14" fill="none" stroke="#fff" stroke-width="4" opacity="0.7"/>
+                        <path d="M90,84 Q90,120 130,120 Q160,120 160,95" fill="none" stroke="#fff" stroke-width="4" opacity="0.7"/>
+                        <circle cx="160" cy="95" r="7" fill="#fff" opacity="0.8"/>
+                        <!-- small hearts -->
+                        <path d="M330,55 q-10,-14 -20,0 q-10,14 10,24 q20,-10 10,-24 z" fill="#fff" opacity="0.5"/>
+                        <path d="M50,140 q-8,-11 -16,0 q-8,11 8,19 q16,-8 8,-19 z" fill="#fff" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ============ PILLAR 4 — REFUGEES ============ -->
+            <div class="program-block">
+                <div class="program-content">
+                    <h3>4. Refugee Support, Disability Inclusion &amp; Community Development</h3>
+                    <p>
+                        Displacement and disability should never mean exclusion. We walk with refugees and people living with disabilities — helping them settle,
+                        belong, contribute and thrive in the communities that host them.
+                    </p>
+                    <div class="impact-line">
+                        <i class="fas fa-heart"></i>
+                        <span>Your gift of <strong>UGX 100,000</strong> helps a refugee family access essential household supplies.</span>
+                    </div>
+                    <div class="program-highlights">
+                        <span>Refugee Support</span>
+                        <span>Disability Inclusion</span>
+                        <span>Community Integration</span>
+                        <span>Household Support</span>
+                    </div>
+                    <a href="donate.html" class="program-cta">Support this program <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-visual">
+                    <span class="visual-chip"><i class="fas fa-users"></i></span>
+                    <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of people holding hands in a circle of unity">
+                        <defs>
+                            <linearGradient id="refugeeBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#0a5c36"/>
+                                <stop offset="100%" stop-color="#0e7a48"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#refugeeBg)"/>
+                        <!-- unity circle -->
+                        <circle cx="200" cy="115" r="75" fill="none" stroke="#ffd700" stroke-width="3" stroke-dasharray="6 6" opacity="0.7"/>
+                        <!-- central heart -->
+                        <path d="M200,120 q-22,-28 -44,0 q-22,28 44,60 q66,-32 44,-60 q-22,-28 -44,0 z" fill="#ffd700"/>
+                        <!-- figures around the circle -->
+                        <!-- top -->
+                        <circle cx="200" cy="35" r="11" fill="#f5c518"/>
+                        <rect x="192" y="48" width="16" height="22" rx="5" fill="#ffd700"/>
+                        <!-- right-top -->
+                        <circle cx="265" cy="60" r="11" fill="#e8a04b"/>
+                        <rect x="257" y="73" width="16" height="22" rx="5" fill="#ff8c42"/>
+                        <!-- right -->
+                        <circle cx="285" cy="120" r="11" fill="#f5c518"/>
+                        <rect x="277" y="133" width="16" height="22" rx="5" fill="#ffd700"/>
+                        <!-- right-bottom -->
+                        <circle cx="265" cy="180" r="11" fill="#e8a04b"/>
+                        <rect x="257" y="193" width="16" height="22" rx="5" fill="#ff8c42"/>
+                        <!-- left-bottom -->
+                        <circle cx="135" cy="180" r="11" fill="#f5c518"/>
+                        <rect x="127" y="193" width="16" height="22" rx="5" fill="#ffd700"/>
+                        <!-- left -->
+                        <circle cx="115" cy="120" r="11" fill="#e8a04b"/>
+                        <rect x="107" y="133" width="16" height="22" rx="5" fill="#ff8c42"/>
+                        <!-- left-top -->
+                        <circle cx="135" cy="60" r="11" fill="#f5c518"/>
+                        <rect x="127" y="73" width="16" height="22" rx="5" fill="#ffd700"/>
+                        <!-- center child (smaller) -->
+                        <circle cx="200" cy="155" r="9" fill="#ffd700"/>
+                        <rect x="193" y="166" width="14" height="18" rx="4" fill="#ffd700"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ============ PILLAR 5 — MINISTRY ============ -->
+            <div class="program-block" style="border-left-color: var(--mbi-red);">
+                <div class="program-content">
+                    <h3>5. Christian Ministry, Spiritual Care &amp; Community Transformation</h3>
+                    <p>
+                        Faith is at the heart of who we are — but it's never forced. We offer voluntary spiritual care, prayer, and fellowship to those who want it,
+                        while making sure every person we serve is treated with equal love and respect regardless of belief.
+                    </p>
+                    <div class="impact-line">
+                        <i class="fas fa-heart"></i>
+                        <span>Every gift helps us show God's love in practical, respectful, life-giving ways.</span>
+                    </div>
+                    <div class="program-highlights">
+                        <span>Spiritual Care</span>
+                        <span>Voluntary Fellowship</span>
+                        <span>Community Transformation</span>
+                    </div>
+                    <a href="donate.html" class="program-cta">Support this program <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="program-visual">
+                    <span class="visual-chip" style="color: var(--mbi-red);"><i class="fas fa-bible"></i></span>
+                    <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of an open Bible with a cross and rays of light">
+                        <defs>
+                            <linearGradient id="ministryBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#8b1a1a"/>
+                                <stop offset="100%" stop-color="#b52a2a"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#ministryBg)"/>
+                        <!-- rays of light -->
+                        <g opacity="0.25" fill="#ffd700">
+                            <polygon points="200,30 180,0 220,0"/>
+                            <polygon points="200,30 120,0 150,0"/>
+                            <polygon points="200,30 280,0 250,0"/>
+                            <polygon points="200,30 60,30 80,10"/>
+                            <polygon points="200,30 340,30 320,10"/>
+                        </g>
+                        <!-- open bible -->
+                        <path d="M90,140 Q200,110 310,140 L310,190 Q200,160 90,190 Z" fill="#fff8e7"/>
+                        <line x1="200" y1="125" x2="200" y2="175" stroke="#c9a000" stroke-width="2"/>
+                        <!-- pages lines -->
+                        <g stroke="#c9a000" stroke-width="1.5" opacity="0.5">
+                            <line x1="110" y1="150" x2="190" y2="145"/>
+                            <line x1="110" y1="158" x2="190" y2="153"/>
+                            <line x1="110" y1="166" x2="190" y2="161"/>
+                            <line x1="210" y1="145" x2="290" y2="150"/>
+                            <line x1="210" y1="153" x2="290" y2="158"/>
+                            <line x1="210" y1="161" x2="290" y2="166"/>
+                        </g>
+                        <!-- cross above -->
+                        <rect x="194" y="50" width="12" height="60" rx="2" fill="#ffd700"/>
+                        <rect x="178" y="66" width="44" height="12" rx="2" fill="#ffd700"/>
+                        <!-- glow -->
+                        <circle cx="200" cy="80" r="34" fill="#ffd700" opacity="0.15"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ============ GIFT BANNER ============ -->
+            <div class="gift-banner">
+                <div>
+                    <h3><i class="fas fa-hand-holding-heart"></i> Not sure where to give?</h3>
+                    <p>
+                        Let us direct your gift to where it's needed most right now — and we'll send you a personal update on the difference it made.
+                        Every gift, in every amount, changes a real life.
+                    </p>
+                </div>
+                <a href="donate.html" class="btn-donate-cta">
+                    <i class="fas fa-heart"></i> Donate Now
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FINAL CTA ==================== -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Want to Walk With Us?</h2>
+            <p>
+                Whether you give, volunteer, pray or partner — there's a place for you in this work.
+                Reach out and let's talk about how we can make a difference together.
+            </p>
+            <div class="final-cta-actions">
+                <a href="donate.html" class="primary"><i class="fas fa-hand-holding-heart"></i> Donate</a>
+                <a href="contact.html" class="secondary"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <!-- ==================== SCROLL REVEAL ==================== -->
+    <script>
+    (function () {
+        'use strict';
+        const blocks = document.querySelectorAll('.program-block');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            blocks.forEach(function (block) { observer.observe(block); });
+        } else {
+            blocks.forEach(function (block) { block.classList.add('visible'); });
+        }
+    })();
+    </script>
+</body>
+</html>

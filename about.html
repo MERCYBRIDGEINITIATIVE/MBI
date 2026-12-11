@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Mercy Bridge Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .about-text h2 { font-size: 2rem; margin-bottom: 20px; }
+        .about-text p { margin-bottom: 15px; color: var(--text-light); }
+        
+        .glass-card-container { display: flex; flex-direction: column; gap: 20px; }
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+            padding: 30px; border-radius: 16px; border-left: 5px solid var(--primary-green);
+        }
+        .glass-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 1.3rem; }
+        .glass-card h3 i { color: var(--accent-yellow); }
+        
+        .values-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .values-list span {
+            background: var(--primary-green); color: var(--white);
+            padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+        }
+
+        .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 40px; }
+        .principle-item {
+            background: var(--white); padding: 20px; border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 3px solid var(--accent-yellow);
+        }
+        .principle-item strong { color: var(--primary-green); display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <a href="get-involved.html">Get Involved</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <header class="page-hero">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>Who We Are, What We Believe and Why We Serve</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2>Our Identity</h2>
+                <p><strong>"MBI exists to be a bridge of mercy between those who have and those who are in need."</strong></p>
+                <p>Mercy Bridge Initiative (MBI) Limited is a Christ-centered humanitarian and community development organization. We are a company limited by guarantee without share capital, incorporated in Uganda, meaning no individual owns MBI or takes its assets for personal benefit.</p>
+                <p>This sentence is the heart of MBI's identity. A bridge connects two sides: those with resources, compassion and skill, and those in need. MBI does not own either side; it is the bridge. It carries help from givers to the needy with honesty and care, and it builds roads from dependency towards dignity.</p>
+                <a href="programs.html" class="btn btn-green" style="margin-top: 20px;">Read Our Programs <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="glass-card-container">
+                <div class="glass-card">
+                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                    <p>A world where every person lives with dignity, experiences compassion and has hope for a better future.</p>
+                </div>
+                <div class="glass-card">
+                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <p>To serve vulnerable people through compassion-driven humanitarian assistance, community development and sustainable empowerment, beginning in our region of Uganda and expanding responsibly as capacity and partnerships grow.</p>
+                </div>
+                <div class="glass-card">
+                    <h3><i class="fas fa-gem"></i> Core Values</h3>
+                    <div class="values-list">
+                        <span>Faith</span>
+                        <span>Integrity</span>
+                        <span>Compassion</span>
+                        <span>Dignity</span>
+                        <span>Transformation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Non-Negotiable Principles -->
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Ten Non-Negotiable Principles</h2>
+                <p style="color: var(--text-light); margin-top: 10px;">The institutional commitments that guide our governance and operations.</p>
+            </div>
+            <div class="principles-grid">
+                <div class="principle-item"><strong>1. Mission before personalities</strong> No individual is bigger than MBI.</div>
+                <div class="principle-item"><strong>2. Integrity before money</strong> No funding justifies compromising our values.</div>
+                <div class="principle-item"><strong>3. Impact before publicity</strong> We measure transformation, not popularity.</div>
+                <div class="principle-item"><strong>4. Sustainability before expansion</strong> We grow only when capacity allows.</div>
+                <div class="principle-item"><strong>5. Accountability before trust</strong> We earn trust through transparency.</div>
+                <div class="principle-item"><strong>6. Community before convenience</strong> Beneficiaries take part in decisions that affect them.</div>
+                <div class="principle-item"><strong>7. Faith before recognition</strong> We preserve our Christian foundation.</div>
+                <div class="principle-item"><strong>8. Dignity before dependency</strong> We empower people instead of creating dependency.</div>
+                <div class="principle-item"><strong>9. Partnership before competition</strong> We collaborate with organizations pursuing similar objectives.</div>
+                <div class="principle-item"><strong>10. Institution before founders</strong> We prepare MBI to outlive its founders.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Involved | Mercy Bridge Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .involve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .involve-card {
+            background: var(--white); border-radius: 16px; padding: 40px 30px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s;
+            border-top: 5px solid var(--primary-green);
+        }
+        .involve-card:hover { transform: translateY(-10px); }
+        .involve-card i { font-size: 3rem; color: var(--accent-yellow); margin-bottom: 20px; }
+        .involve-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .involve-card p { color: var(--text-light); margin-bottom: 25px; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <a href="get-involved.html" class="active">Get Involved</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <header class="page-hero" style="background: var(--accent-yellow); border-bottom: 5px solid var(--primary-green);">
+        <div class="container">
+            <h1 style="color: var(--primary-green-dark);">Get Involved</h1>
+            <p style="color: var(--primary-green-dark);">Be part of the change. There are many ways to support MBI.</p>
+        </div>
+    </header>
+
+    <!-- Ways to get involved -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="involve-grid">
+                
+                <!-- Donate -->
+                <div class="involve-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Donate</h3>
+                    <p>Support our work with a financial gift. Every contribution helps us build reserves and sustain long-term programmes.</p>
+                    <a href="donate.html" class="btn btn-primary">Donate Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Volunteer -->
+                <div class="involve-card" style="border-top-color: var(--accent-red);">
+                    <i class="fas fa-users" style="color: var(--accent-red);"></i>
+                    <h3>Volunteer</h3>
+                    <p>Offer your time, skills and experience. We value professional volunteers like teachers, nurses, accountants, and lawyers.</p>
+                    <a href="contact.html" class="btn btn-green">Apply to Volunteer <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Partner -->
+                <div class="involve-card" style="border-top-color: #b58d18;">
+                    <i class="fas fa-handshake" style="color: #b58d18;"></i>
+                    <h3>Partner with Us</h3>
+                    <p>Work with us to create greater impact. We seek corporate partners, churches, and institutional donors.</p>
+                    <a href="contact.html" class="btn btn-primary" style="background: #b58d18; color: white;">Partner with MBI <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Sponsor -->
+                <div class="involve-card" style="border-top-color: var(--primary-green);">
+                    <i class="fas fa-child" style="color: var(--primary-green);"></i>
+                    <h3>Sponsor a Child</h3>
+                    <p>Sponsor a child's education and future. Join our "Mercy Partners" sponsorship programme.</p>
+                    <a href="contact.html" class="btn btn-green">Sponsor a Child <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Commitment to Transparency -->
+    <section class="section" style="background: var(--primary-green); color: var(--white); text-align: center;">
+        <div class="container">
+            <h2 style="color: var(--white); margin-bottom: 20px;">Our Commitment to You</h2>
+            <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; opacity: 0.9;">
+                MBI is built as an institution, not simply as a charity. We have strict conflict-of-interest rules, committee-based spending, and a goal to build a reserve fund covering 3 to 12 months of operating costs. We earn your trust through transparency and accountability.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
