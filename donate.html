@@ -3,11 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Support Mercy Bridge Initiative. Donate securely in UGX, USD or GBP via Mobile Money, card or bank transfer.">
-    <title>Donate | Mercy Bridge Initiative</title>
+
+    <!-- ============ PRIMARY SEO ============ -->
+    <title>Donate to Mercy Bridge Initiative | Support Children & Families in Uganda</title>
+    <meta name="description" content="Donate securely to Mercy Bridge Initiative in Uganda. Give in UGX, USD or GBP via Mobile Money (MTN/Airtel), Visa, Mastercard, or bank transfer. Support children's education, women's empowerment, community health, and refugee programs.">
+    <meta name="keywords" content="donate Uganda, donate to charity Uganda, sponsor a child Uganda, Uganda NGO donation, mobile money donation Uganda, MTN MoMo donation, Airtel Money donation, donate to children Uganda, women empowerment donation, refugee support donation">
+    <meta name="author" content="Mercy Bridge Initiative">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://www.mercybridgeinitiative.org/donate.html">
+
+    <!-- ============ OPEN GRAPH ============ -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mercy Bridge Initiative">
+    <meta property="og:title" content="Donate to Mercy Bridge Initiative — Support Children & Families in Uganda">
+    <meta property="og:description" content="Your gift in UGX, USD or GBP changes real lives in Uganda. Support children's education, women's empowerment, community health, and refugee programs. Secure payments via Mobile Money, card, or bank transfer.">
+    <meta property="og:url" content="https://www.mercybridgeinitiative.org/donate.html">
+    <meta property="og:image" content="https://www.mercybridgeinitiative.org/images/og-donate.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Donate to Mercy Bridge Initiative — supporting communities in Uganda">
+    <meta property="og:locale" content="en_US">
+
+    <!-- ============ TWITTER CARD ============ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Donate to Mercy Bridge Initiative — Uganda NGO">
+    <meta name="twitter:description" content="Support children, women, and refugees in Uganda. Give securely in UGX, USD or GBP via Mobile Money or card.">
+    <meta name="twitter:image" content="https://www.mercybridgeinitiative.org/images/og-donate.jpg">
+
+    <!-- ============ THEME & FAVICON ============ -->
+    <meta name="theme-color" content="#0a5c36">
+    <link rel="icon" type="image/jpeg" href="Mercy Bridge Initiative Logo.JPG">
+    <link rel="apple-touch-icon" href="Mercy Bridge Initiative Logo.JPG">
+
+    <!-- ============ FONTS & ICONS ============ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+
+    <!-- ============ STRUCTURED DATA (DonateAction + NGO) ============ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": "https://www.mercybridgeinitiative.org/donate.html",
+      "name": "Donate to Mercy Bridge Initiative",
+      "description": "Donate securely to Mercy Bridge Initiative in Uganda. Support children's education, women's empowerment, community health, and refugee programs. Give in UGX, USD or GBP via Mobile Money, card, or bank transfer.",
+      "potentialAction": {
+        "@type": "DonateAction",
+        "name": "Donate to Mercy Bridge Initiative",
+        "target": "https://www.mercybridgeinitiative.org/donate.html",
+        "recipient": {
+          "@type": "NGO",
+          "name": "Mercy Bridge Initiative",
+          "url": "https://www.mercybridgeinitiative.org",
+          "logo": "https://www.mercybridgeinitiative.org/Mercy%20Bridge%20Initiative%20Logo.JPG",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Bweyale, along Kampala–Gulu Highway",
+            "addressLocality": "Bweyale",
+            "addressRegion": "Kiryandongo District",
+            "addressCountry": "UG"
+          },
+          "telephone": "+256774294002",
+          "email": "info@mercybridgeinitiative.org"
+        }
+      }
+    }
+    </script>
+
+    <!-- ============ GOOGLE SEARCH CONSOLE VERIFICATION ============ -->
+    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE"> -->
+
     <style>
         :root {
             --mbi-green: #0a5c36;
@@ -16,7 +84,7 @@
             --mbi-cream: #f8f9f5;
         }
 
-        /* ---------- HERO ---------- */
+        /* HERO */
         .donate-hero {
             background: linear-gradient(rgba(10, 92, 54, 0.88), rgba(8, 74, 43, 0.92)),
                         url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop') center/cover;
@@ -50,7 +118,7 @@
             line-height: 1.7;
         }
 
-        /* ---------- WHY GIVE ---------- */
+        /* WHY GIVE */
         .why-give { padding: 80px 0; background: var(--mbi-cream); }
         .why-give h2 {
             text-align: center;
@@ -101,7 +169,7 @@
             line-height: 1.5;
         }
 
-        /* ---------- DONATION PANEL ---------- */
+        /* DONATION PANEL */
         .donate-section {
             padding: 80px 0;
             background: linear-gradient(135deg, var(--mbi-green) 0%, var(--mbi-green-dark) 100%);
@@ -211,7 +279,6 @@
         }
         .donate-form-panel textarea { height: 85px; resize: vertical; }
 
-        /* Currency + amount row */
         .currency-amount-row {
             display: grid;
             grid-template-columns: 120px 1fr;
@@ -224,7 +291,6 @@
             padding: 12px 10px !important;
         }
 
-        /* Preset amount chips */
         .amount-chips {
             display: flex;
             flex-wrap: wrap;
@@ -255,7 +321,6 @@
             border-color: var(--mbi-yellow);
         }
 
-        /* Frequency toggle */
         .frequency-toggle {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -288,7 +353,6 @@
             gap: 14px;
         }
 
-        /* Buttons */
         .btn-pay {
             width: 100%;
             padding: 16px;
@@ -330,7 +394,6 @@
             text-decoration: underline;
         }
 
-        /* Feedback banners */
         .form-banner {
             padding: 18px;
             border-radius: 10px;
@@ -356,7 +419,6 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* Loading spinner */
         .btn-loading { position: relative; pointer-events: none; }
         .btn-loading .btn-text { visibility: hidden; }
         .btn-loading::after {
@@ -372,7 +434,6 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* Trust badges */
         .trust-row {
             display: flex;
             justify-content: center;
@@ -391,7 +452,6 @@
         }
         .trust-row i { color: var(--mbi-yellow); }
 
-        /* ---------- FINAL CTA ---------- */
         .final-cta {
             padding: 70px 20px;
             text-align: center;
@@ -421,7 +481,6 @@
         }
         .final-cta a:hover { background: var(--mbi-green-dark); }
 
-        /* ---------- RESPONSIVE ---------- */
         @media (max-width: 900px) {
             .donate-grid { grid-template-columns: 1fr; }
             .donate-info, .donate-form-panel { padding: 28px; }
@@ -443,9 +502,9 @@
                 <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
             </div>
             <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </div>
     </div>
@@ -454,7 +513,7 @@
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand">
-                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="Mercy Bridge Initiative logo" width="60" height="60">
                 <div class="nav-brand-text">
                     <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
                     <p>Let Mercy Speak</p>
@@ -474,7 +533,7 @@
     <header class="donate-hero">
         <div class="container">
             <div class="badge"><i class="fas fa-shield-alt"></i> Secure Donation</div>
-            <h1>Your Generosity Changes Lives</h1>
+            <h1>Your Generosity Changes Lives in Uganda</h1>
             <p>Support our mission with a one-time or monthly gift. Give in UGX, USD or GBP — via Mobile Money, card, or bank transfer.</p>
         </div>
     </header>
@@ -483,28 +542,28 @@
     <section class="why-give">
         <div class="container">
             <h2>Your Donation Makes a Difference</h2>
-            <p class="subtitle">Every shilling, dollar, and pound directly funds our programs on the ground.</p>
+            <p class="subtitle">Every shilling, dollar, and pound directly funds our programs for children, women, and families across Uganda.</p>
 
             <div class="impact-grid">
                 <div class="impact-card">
                     <i class="fas fa-graduation-cap"></i>
                     <h3>Education</h3>
-                    <p>School fees, supplies, and uniforms for children who would otherwise drop out.</p>
+                    <p>School fees, supplies, and uniforms for children in Uganda who would otherwise drop out.</p>
                 </div>
                 <div class="impact-card">
                     <i class="fas fa-bowl-food"></i>
                     <h3>Food & Nutrition</h3>
-                    <p>Daily meals and nutritional support for vulnerable families and orphans.</p>
+                    <p>Daily meals and nutritional support for vulnerable families and orphans in Kiryandongo.</p>
                 </div>
                 <div class="impact-card">
                     <i class="fas fa-stethoscope"></i>
                     <h3>Health & Wellness</h3>
-                    <p>Medical outreach, hygiene kits, and awareness campaigns in rural communities.</p>
+                    <p>Medical outreach, hygiene kits, and awareness campaigns in rural Ugandan communities.</p>
                 </div>
                 <div class="impact-card">
                     <i class="fas fa-seedling"></i>
                     <h3>Livelihoods</h3>
-                    <p>Skills training and seed capital for widows, youth, and single mothers.</p>
+                    <p>Skills training and seed capital for widows, youth, and single mothers across Uganda.</p>
                 </div>
             </div>
         </div>
@@ -560,15 +619,13 @@
                 <div class="donate-form-panel">
                     <h3>Make a Donation</h3>
 
-                    <!-- Success -->
-                    <div id="successBanner" class="form-banner success" style="display:none;">
+                    <div id="successBanner" class="form-banner success" style="display:none;" role="status" aria-live="polite">
                         <i class="fas fa-check-circle"></i>
                         <h4>Thank You for Your Generosity!</h4>
                         <p id="successText">Your donation was received. A receipt has been sent to your email.</p>
                     </div>
 
-                    <!-- Error -->
-                    <div id="errorBanner" class="form-banner error" style="display:none;">
+                    <div id="errorBanner" class="form-banner error" style="display:none;" role="alert" aria-live="assertive">
                         <i class="fas fa-exclamation-circle"></i>
                         <h4>Payment Not Completed</h4>
                         <p id="errorText">Something went wrong. Please try again or email info@mercybridgeinitiative.org.</p>
@@ -576,7 +633,6 @@
 
                     <form id="donationForm" novalidate>
 
-                        <!-- Currency + Amount -->
                         <div class="form-group">
                             <label for="amountInput">Donation Amount *</label>
                             <div class="currency-amount-row">
@@ -591,7 +647,6 @@
                             <span class="helper" id="amountHelper">Minimum: UGX 1,000</span>
                         </div>
 
-                        <!-- Frequency -->
                         <div class="form-group">
                             <label>Frequency</label>
                             <div class="frequency-toggle">
@@ -603,41 +658,37 @@
                             </div>
                         </div>
 
-                        <!-- Donor info -->
                         <div class="form-row-2">
                             <div class="form-group">
                                 <label for="donorName">Full Name *</label>
-                                <input type="text" id="donorName" required placeholder="Your full name" minlength="2">
+                                <input type="text" id="donorName" required placeholder="Your full name" minlength="2" autocomplete="name">
                             </div>
                             <div class="form-group">
                                 <label for="donorEmail">Email *</label>
-                                <input type="email" id="donorEmail" required placeholder="you@example.com">
+                                <input type="email" id="donorEmail" required placeholder="you@example.com" autocomplete="email">
                             </div>
                         </div>
 
                         <div class="form-row-2">
                             <div class="form-group">
                                 <label for="donorPhone">Phone / WhatsApp *</label>
-                                <input type="tel" id="donorPhone" required placeholder="+256 7XX XXX XXX">
+                                <input type="tel" id="donorPhone" required placeholder="+256 7XX XXX XXX" autocomplete="tel">
                             </div>
                             <div class="form-group">
                                 <label for="donorCountry">Country / City</label>
-                                <input type="text" id="donorCountry" placeholder="e.g. Kampala, Uganda">
+                                <input type="text" id="donorCountry" placeholder="e.g. Kampala, Uganda" autocomplete="address-level2">
                             </div>
                         </div>
 
-                        <!-- Optional message -->
                         <div class="form-group">
                             <label for="donorMessage">Message (optional)</label>
                             <textarea id="donorMessage" placeholder="Designate your gift, or ask a question..."></textarea>
                         </div>
 
-                        <!-- Pay button -->
                         <button type="submit" id="payBtn" class="btn-pay">
                             <span class="btn-text"><i class="fas fa-lock"></i> Donate Securely</span>
                         </button>
 
-                        <!-- Fallback -->
                         <button type="button" id="contactFallback" class="btn-secondary-link">
                             Prefer to be contacted first? Send an expression of interest →
                         </button>
@@ -652,7 +703,7 @@
     <section class="final-cta">
         <div class="container">
             <h2>Have Questions About Giving?</h2>
-            <p>Our team is happy to help you find the best way to support the mission.</p>
+            <p>Our team is happy to help you find the best way to support the mission in Uganda.</p>
             <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
         </div>
     </section>
@@ -678,51 +729,48 @@
         /* =========================================================
            CONFIG — REPLACE THESE WITH YOUR OWN VALUES
            ========================================================= */
-        const CONFIG = {
-            FLW_PUBLIC_KEY: 'FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxxxxx-X', // ← your Flutterwave public key
+        var CONFIG = {
+            FLW_PUBLIC_KEY: 'FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxxxxx-X', // ← Replace with your Flutterwave public key
             FALLBACK_EMAIL: 'info@mercybridgeinitiative.org',
-            FORM_ENDPOINT: 'https://formsubmit.co/info@mercybridgeinitiative.org',
+            FORM_ENDPOINT: 'https://api.web3forms.com/submit',  // Web3Forms
+            ACCESS_KEY: 'e9b2f323-61f0-477b-a1b4-505ebd2d871c', // Web3Forms public key
             ORG_NAME: 'Mercy Bridge Initiative'
         };
 
-        /* Preset chips per currency */
-        const PRESETS = {
+        var PRESETS = {
             UGX: [5000, 20000, 50000, 100000, 250000],
             USD: [5, 20, 50, 100, 250],
             GBP: [5, 20, 50, 100, 250]
         };
-        const MINIMUMS = { UGX: 1000, USD: 1, GBP: 1 };
-        const RATES_NOTE = { UGX: 'UGX', USD: 'USD', GBP: 'GBP' };
+        var MINIMUMS = { UGX: 1000, USD: 1, GBP: 1 };
 
-        /* ---------- DOM ---------- */
-        const form         = document.getElementById('donationForm');
-        const amountInput  = document.getElementById('amountInput');
-        const currencySel  = document.getElementById('currencySelect');
-        const chipsWrap    = document.getElementById('amountChips');
-        const helper       = document.getElementById('amountHelper');
-        const payBtn       = document.getElementById('payBtn');
-        const successBanner= document.getElementById('successBanner');
-        const errorBanner  = document.getElementById('errorBanner');
-        const successText  = document.getElementById('successText');
-        const errorText    = document.getElementById('errorText');
-        const fallbackBtn  = document.getElementById('contactFallback');
+        var form         = document.getElementById('donationForm');
+        var amountInput  = document.getElementById('amountInput');
+        var currencySel  = document.getElementById('currencySelect');
+        var chipsWrap    = document.getElementById('amountChips');
+        var helper       = document.getElementById('amountHelper');
+        var payBtn       = document.getElementById('payBtn');
+        var successBanner= document.getElementById('successBanner');
+        var errorBanner  = document.getElementById('errorBanner');
+        var successText  = document.getElementById('successText');
+        var errorText    = document.getElementById('errorText');
+        var fallbackBtn  = document.getElementById('contactFallback');
 
-        let activeChip = null;
+        var activeChip = null;
 
-        /* ---------- 1. Render amount chips for current currency ---------- */
         function renderChips() {
-            const cur = currencySel.value;
+            var cur = currencySel.value;
             chipsWrap.innerHTML = '';
             activeChip = null;
 
             PRESETS[cur].forEach(function (val) {
-                const btn = document.createElement('button');
+                var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.textContent = val.toLocaleString();
                 btn.dataset.amount = val;
                 btn.addEventListener('click', function () {
                     amountInput.value = val;
-                    chipsWrap.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    chipsWrap.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
                     btn.classList.add('active');
                     activeChip = btn;
                 });
@@ -739,7 +787,6 @@
             renderChips();
         });
 
-        // Clear active chip if user types a different amount
         amountInput.addEventListener('input', function () {
             if (activeChip && Number(activeChip.dataset.amount) !== Number(amountInput.value)) {
                 activeChip.classList.remove('active');
@@ -749,13 +796,12 @@
 
         renderChips();
 
-        /* ---------- 2. Validate form ---------- */
         function validate() {
-            const cur = currencySel.value;
-            const amount = parseFloat(amountInput.value);
-            const name = document.getElementById('donorName').value.trim();
-            const email = document.getElementById('donorEmail').value.trim();
-            const phone = document.getElementById('donorPhone').value.trim();
+            var cur = currencySel.value;
+            var amount = parseFloat(amountInput.value);
+            var name = document.getElementById('donorName').value.trim();
+            var email = document.getElementById('donorEmail').value.trim();
+            var phone = document.getElementById('donorPhone').value.trim();
 
             if (!amount || amount < MINIMUMS[cur]) {
                 return 'Please enter a valid amount (minimum ' + cur + ' ' + MINIMUMS[cur].toLocaleString() + ').';
@@ -766,7 +812,6 @@
             return null;
         }
 
-        /* ---------- 3. Show banners ---------- */
         function showError(msg) {
             errorText.textContent = msg || 'Something went wrong. Please try again.';
             errorBanner.style.display = 'block';
@@ -781,31 +826,28 @@
             successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        /* ---------- 4. Submit → Flutterwave checkout ---------- */
+        /* ---------- Submit → Flutterwave checkout ---------- */
         form.addEventListener('submit', function (e) {
             e.preventDefault();
 
-            const err = validate();
+            var err = validate();
             if (err) return showError(err);
 
-            const currency = currencySel.value;
-            const amount   = parseFloat(amountInput.value);
-            const name     = document.getElementById('donorName').value.trim();
-            const email    = document.getElementById('donorEmail').value.trim();
-            const phone    = document.getElementById('donorPhone').value.trim();
-            const country  = document.getElementById('donorCountry').value.trim();
-            const message  = document.getElementById('donorMessage').value.trim();
-            const freq     = document.querySelector('input[name="frequency"]:checked').value;
+            var currency = currencySel.value;
+            var amount   = parseFloat(amountInput.value);
+            var name     = document.getElementById('donorName').value.trim();
+            var email    = document.getElementById('donorEmail').value.trim();
+            var phone    = document.getElementById('donorPhone').value.trim();
+            var country  = document.getElementById('donorCountry').value.trim();
+            var message  = document.getElementById('donorMessage').value.trim();
+            var freq     = document.querySelector('input[name="frequency"]:checked').value;
 
-            // Build a unique transaction reference
-            const txRef = 'MBI-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            var txRef = 'MBI-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
 
-            // Show loading
             payBtn.classList.add('btn-loading');
             payBtn.disabled = true;
             errorBanner.style.display = 'none';
 
-            // If Flutterwave key is not set, skip to fallback
             if (CONFIG.FLW_PUBLIC_KEY.indexOf('xxxx') !== -1) {
                 payBtn.classList.remove('btn-loading');
                 payBtn.disabled = false;
@@ -813,7 +855,6 @@
                 return;
             }
 
-            // Open Flutterwave checkout
             try {
                 FlutterwaveCheckout({
                     public_key: CONFIG.FLW_PUBLIC_KEY,
@@ -823,23 +864,14 @@
                     country: 'UG',
                     payment_options: 'card,mobilemoneyuganda,banktransfer,ussd',
                     redirect_url: window.location.origin + window.location.pathname + '?flw=1',
-                    customer: {
-                        email: email,
-                        phone_number: phone,
-                        name: name
-                    },
+                    customer: { email: email, phone_number: phone, name: name },
                     customizations: {
                         title: CONFIG.ORG_NAME,
                         description: (freq === 'monthly' ? 'Monthly' : 'One-time') + ' donation',
                         logo: 'Mercy Bridge Initiative Logo.JPG'
                     },
-                    meta: {
-                        frequency: freq,
-                        message: message,
-                        country_city: country
-                    },
+                    meta: { frequency: freq, message: message, country_city: country },
                     callback: function (response) {
-                        // Called when payment succeeds (before redirect)
                         console.log('Flutterwave callback:', response);
                         handleFlwSuccess(response, { name, email, phone, country, message, freq, amount, currency, txRef });
                     },
@@ -856,15 +888,12 @@
             }
         });
 
-        /* ---------- 5. Handle Flutterwave success ---------- */
+        /* ---------- Handle Flutterwave success → Web3Forms receipt ---------- */
         function handleFlwSuccess(flwResponse, donor) {
-            // Send receipt + notification to MBI inbox via FormSubmit
-            const payload = {
-                _subject: 'New Donation Received — ' + donor.currency + ' ' + donor.amount + ' (' + donor.freq + ')',
-                _template: 'table',
-                _captcha: 'false',
-                _autoresponse: 'Thank you for donating to Mercy Bridge Initiative! We received your gift of ' +
-                               donor.currency + ' ' + donor.amount + '. A team member will reach out shortly. God bless you!',
+            var payload = {
+                access_key: CONFIG.ACCESS_KEY,
+                subject: 'New Donation Received — ' + donor.currency + ' ' + donor.amount + ' (' + donor.freq + ')',
+                from_name: CONFIG.ORG_NAME,
                 donor_name: donor.name,
                 donor_email: donor.email,
                 donor_phone: donor.phone,
@@ -887,15 +916,14 @@
                         donor.amount + ' was received. A confirmation email is on its way.');
         }
 
-        /* ---------- 6. On redirect back from Flutterwave (?flw=1) ---------- */
+        /* ---------- On redirect back from Flutterwave (?flw=1) ---------- */
         (function handleFlwReturn() {
-            const params = new URLSearchParams(window.location.search);
+            var params = new URLSearchParams(window.location.search);
             if (params.get('flw') !== '1') return;
 
-            const status = params.get('status');
-            const txRef  = params.get('tx_ref');
+            var status = params.get('status');
+            var txRef  = params.get('tx_ref');
 
-            // Clean URL immediately
             window.history.replaceState({}, document.title, window.location.pathname);
 
             if (status === 'successful' || status === 'completed') {
@@ -911,28 +939,27 @@
             }
         })();
 
-        /* ---------- 7. Fallback: send expression of interest to MBI inbox ---------- */
+        /* ---------- Fallback: expression of interest → Web3Forms ---------- */
         fallbackBtn.addEventListener('click', function () {
-            const err = validate();
+            var err = validate();
             if (err) return showError(err);
 
-            const currency = currencySel.value;
-            const amount   = parseFloat(amountInput.value);
-            const name     = document.getElementById('donorName').value.trim();
-            const email    = document.getElementById('donorEmail').value.trim();
-            const phone    = document.getElementById('donorPhone').value.trim();
-            const country  = document.getElementById('donorCountry').value.trim();
-            const message  = document.getElementById('donorMessage').value.trim();
-            const freq     = document.querySelector('input[name="frequency"]:checked').value;
+            var currency = currencySel.value;
+            var amount   = parseFloat(amountInput.value);
+            var name     = document.getElementById('donorName').value.trim();
+            var email    = document.getElementById('donorEmail').value.trim();
+            var phone    = document.getElementById('donorPhone').value.trim();
+            var country  = document.getElementById('donorCountry').value.trim();
+            var message  = document.getElementById('donorMessage').value.trim();
+            var freq     = document.querySelector('input[name="frequency"]:checked').value;
 
             fallbackBtn.disabled = true;
             fallbackBtn.textContent = 'Sending your interest...';
 
-            const payload = {
-                _subject: 'Donation Expression of Interest — ' + currency + ' ' + amount,
-                _template: 'table',
-                _captcha: 'false',
-                _autoresponse: 'Thank you for your interest in supporting Mercy Bridge Initiative. A team member will contact you within 24-48 hours with payment instructions.',
+            var payload = {
+                access_key: CONFIG.ACCESS_KEY,
+                subject: 'Donation Expression of Interest — ' + currency + ' ' + amount,
+                from_name: CONFIG.ORG_NAME,
                 donor_name: name,
                 donor_email: email,
                 donor_phone: phone,
@@ -947,12 +974,15 @@
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(payload)
             }).then(function (r) {
-                if (r.ok) {
-                    showSuccess('Thank you, ' + name + '! Your donation interest has been received. Our team will contact you shortly at ' + email + '.');
-                } else {
-                    throw new Error('Network response not ok');
-                }
-            }).catch(function () {
+                return r.json().then(function(data) {
+                    if (r.ok && data && data.success !== false) {
+                        showSuccess('Thank you, ' + name + '! Your donation interest has been received. Our team will contact you shortly at ' + email + '.');
+                    } else {
+                        throw new Error((data && data.message) || 'Submission failed');
+                    }
+                });
+            }).catch(function (e) {
+                console.warn('Fallback submission failed:', e);
                 fallbackBtn.disabled = false;
                 fallbackBtn.textContent = 'Prefer to be contacted first? Send an expression of interest →';
                 showError('Could not send your interest. Please email ' + CONFIG.FALLBACK_EMAIL + ' directly.');
