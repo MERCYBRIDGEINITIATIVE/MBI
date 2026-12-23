@@ -10,105 +10,41 @@
     <link rel="stylesheet" href="styles.css">
     <style>
         .involve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .involve-card {
-            background: var(--white); border-radius: 16px; padding: 40px 30px; text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s;
-            border-top: 5px solid var(--primary-green);
-        }
+        .involve-card { background: var(--white); border-radius: 16px; padding: 40px 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s; border-top: 5px solid var(--primary-green); }
         .involve-card:hover { transform: translateY(-10px); }
         .involve-card i { font-size: 3rem; color: var(--accent-yellow); margin-bottom: 20px; }
         .involve-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
         .involve-card p { color: var(--text-light); margin-bottom: 25px; font-size: 0.95rem; }
 
-        /* Why partner list */
-        .why-partner-list {
-            max-width: 820px; margin: 30px auto 0;
-            background: var(--white); border-radius: 14px; padding: 30px 32px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-        }
+        .why-partner-list { max-width: 820px; margin: 30px auto 0; background: var(--white); border-radius: 14px; padding: 30px 32px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
         .why-partner-list ul { list-style: none; padding: 0; margin: 0; }
-        .why-partner-list li {
-            display: flex; gap: 12px; align-items: flex-start;
-            padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05);
-            font-size: 0.95rem; color: var(--text-light);
-        }
+        .why-partner-list li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.95rem; color: var(--text-light); }
         .why-partner-list li:last-child { border-bottom: none; }
-        .why-partner-list li i {
-            color: var(--primary-green); font-size: 0.9rem; margin-top: 4px; flex-shrink: 0;
-        }
+        .why-partner-list li i { color: var(--primary-green); font-size: 0.9rem; margin-top: 4px; flex-shrink: 0; }
 
-        /* Ways to partner */
-        .ways-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 22px; margin-top: 36px;
-        }
-        .way-card {
-            background: var(--white); padding: 26px; border-radius: 14px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-            border-left: 4px solid var(--accent-yellow);
-        }
-        .way-card h4 {
-            color: var(--primary-green); font-family: 'Merriweather', serif;
-            font-size: 1.05rem; margin-bottom: 10px;
-        }
+        .ways-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 36px; }
+        .way-card { background: var(--white); padding: 26px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-left: 4px solid var(--accent-yellow); }
+        .way-card h4 { color: var(--primary-green); font-family: 'Merriweather', serif; font-size: 1.05rem; margin-bottom: 10px; }
         .way-card p { color: var(--text-light); font-size: 0.93rem; line-height: 1.65; margin: 0; }
 
-        /* Other ways list */
-        .other-ways {
-            max-width: 820px; margin: 36px auto 0;
-            background: var(--white); border-radius: 14px; padding: 28px 32px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-            border-left: 5px solid var(--accent-red);
-        }
-        .other-ways h4 {
-            color: var(--primary-green); font-family: 'Merriweather', serif;
-            margin-bottom: 12px; font-size: 1.15rem;
-        }
+        .other-ways { max-width: 820px; margin: 36px auto 0; background: var(--white); border-radius: 14px; padding: 28px 32px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-left: 5px solid var(--accent-red); }
+        .other-ways h4 { color: var(--primary-green); font-family: 'Merriweather', serif; margin-bottom: 12px; font-size: 1.15rem; }
         .other-ways ul { list-style: none; padding: 0; margin: 0; }
-        .other-ways li {
-            padding: 6px 0; font-size: 0.95rem; color: var(--text-light);
-            display: flex; gap: 10px; align-items: flex-start;
-        }
+        .other-ways li { padding: 6px 0; font-size: 0.95rem; color: var(--text-light); display: flex; gap: 10px; align-items: flex-start; }
         .other-ways li i { color: var(--accent-yellow); margin-top: 4px; font-size: 0.8rem; }
 
-        /* Partner commitment */
-        .partner-commitment {
-            max-width: 820px; margin: 0 auto;
-            background: var(--white); border-radius: 14px; padding: 32px 36px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-            border-left: 5px solid var(--primary-green);
-        }
-        .partner-commitment p {
-            font-size: 1rem; line-height: 1.75; color: var(--text-light); margin-bottom: 14px;
-        }
+        .partner-commitment { max-width: 820px; margin: 0 auto; background: var(--white); border-radius: 14px; padding: 32px 36px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-left: 5px solid var(--primary-green); }
+        .partner-commitment p { font-size: 1rem; line-height: 1.75; color: var(--text-light); margin-bottom: 14px; }
         .partner-commitment p:last-child { margin-bottom: 0; }
 
-        /* Closing CTA */
-        .closing-cta {
-            background: var(--primary-green); color: #fff;
-            padding: 70px 20px; text-align: center;
-        }
-        .closing-cta h2 {
-            color: #fff; font-family: 'Merriweather', serif;
-            font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 14px;
-        }
-        .closing-cta p {
-            max-width: 700px; margin: 0 auto 26px;
-            line-height: 1.75; opacity: 0.95;
-        }
-        .closing-cta .actions {
-            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-        }
-        .closing-cta .actions a {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 13px 28px; border-radius: 8px; text-decoration: none;
-            font-weight: 600; transition: all 0.25s;
-        }
+        .closing-cta { background: var(--primary-green); color: #fff; padding: 70px 20px; text-align: center; }
+        .closing-cta h2 { color: #fff; font-family: 'Merriweather', serif; font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 14px; }
+        .closing-cta p { max-width: 700px; margin: 0 auto 26px; line-height: 1.75; opacity: 0.95; }
+        .closing-cta .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .closing-cta .actions a { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.25s; }
         .closing-cta .actions a.primary { background: var(--accent-yellow); color: var(--primary-green); }
         .closing-cta .actions a.primary:hover { background: #fff; }
-        .closing-cta .actions a.secondary {
-            background: transparent; color: #fff; border: 2px solid #fff;
-        }
+        .closing-cta .actions a.secondary { background: transparent; color: #fff; border: 2px solid #fff; }
         .closing-cta .actions a.secondary:hover { background: #fff; color: var(--primary-green); }
     </style>
 </head>
@@ -134,6 +70,10 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
             <div class="nav-brand">
                 <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
                 <div class="nav-brand-text">
@@ -146,7 +86,17 @@
                 <a href="about.html">About Us</a>
                 <a href="programs.html">Our Programs</a>
                 <a href="impact.html">Our Impact</a>
-                <a href="get-involved.html" class="active">Get Involved</a>
+                <div class="dropdown">
+                    <a href="get-involved.html" class="active">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
                 <a href="resources.html">Resources</a>
                 <a href="contact.html">Contact Us</a>
                 <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
@@ -155,10 +105,10 @@
     </nav>
 
     <!-- Page Hero -->
-    <header class="page-hero" style="background: var(--accent-yellow); border-bottom: 5px solid var(--primary-green);">
+    <header class="page-hero yellow-bg">
         <div class="container">
-            <h1 style="color: var(--primary-green-dark);">Partner With Us</h1>
-            <p style="color: var(--primary-green-dark);">Together, we can build a stronger bridge of hope.</p>
+            <h1>Partner With Us</h1>
+            <p>Together, we can build a stronger bridge of hope.</p>
         </div>
     </header>
 
@@ -175,10 +125,7 @@
                 </p>
             </div>
 
-            <!-- Ways to get involved (original cards) -->
             <div class="involve-grid" style="margin-top: 40px;">
-
-                <!-- Donate -->
                 <div class="involve-card">
                     <i class="fas fa-hand-holding-heart"></i>
                     <h3>Donate</h3>
@@ -186,30 +133,26 @@
                     <a href="donate.html" class="btn btn-primary">Donate Now <i class="fas fa-arrow-right"></i></a>
                 </div>
 
-                <!-- Volunteer -->
-                <div class="involve-card" style="border-top-color: var(--accent-red);">
+                <div class="involve-card" id="volunteer" style="border-top-color: var(--accent-red);">
                     <i class="fas fa-users" style="color: var(--accent-red);"></i>
                     <h3>Volunteer</h3>
                     <p>Offer your time, skills and experience. We value professional volunteers like teachers, nurses, accountants, and lawyers.</p>
                     <a href="contact.html" class="btn btn-green">Apply to Volunteer <i class="fas fa-arrow-right"></i></a>
                 </div>
 
-                <!-- Partner -->
-                <div class="involve-card" style="border-top-color: #b58d18;">
+                <div class="involve-card" id="partner" style="border-top-color: #b58d18;">
                     <i class="fas fa-handshake" style="color: #b58d18;"></i>
                     <h3>Partner with Us</h3>
                     <p>Work with us to create greater impact. We seek corporate partners, churches, and institutional donors.</p>
                     <a href="contact.html" class="btn btn-primary" style="background: #b58d18; color: white;">Partner with MBI <i class="fas fa-arrow-right"></i></a>
                 </div>
 
-                <!-- Sponsor -->
                 <div class="involve-card" style="border-top-color: var(--primary-green);">
                     <i class="fas fa-child" style="color: var(--primary-green);"></i>
                     <h3>Sponsor a Child</h3>
                     <p>Sponsor a child's education and future. Join our "Mercy Partners" sponsorship programme.</p>
                     <a href="mercy-partners.html" class="btn btn-green">Sponsor a Child <i class="fas fa-arrow-right"></i></a>
                 </div>
-
             </div>
         </div>
     </section>
@@ -266,7 +209,6 @@
                 </div>
             </div>
 
-            <!-- Other ways -->
             <div class="other-ways">
                 <h4><i class="fas fa-star"></i> Other Ways to Get Involved</h4>
                 <ul>
@@ -286,17 +228,13 @@
                 <h2>Our Commitment to Partners</h2>
             </div>
             <div class="partner-commitment">
-                <p>
-                    Partnerships require trust. We are prepared to share our available governance documents, approved programme proposals, budgets, financial controls and reports.
-                </p>
-                <p>
-                    We will explain our current capacity honestly and identify which programmes are ready for support. Designated partnership funds will be managed according to the agreed written purpose. <strong>We welcome due diligence and constructive engagement.</strong>
-                </p>
+                <p>Partnerships require trust. We are prepared to share our available governance documents, approved programme proposals, budgets, financial controls and reports.</p>
+                <p>We will explain our current capacity honestly and identify which programmes are ready for support. Designated partnership funds will be managed according to the agreed written purpose. <strong>We welcome due diligence and constructive engagement.</strong></p>
             </div>
         </div>
     </section>
 
-    <!-- Our Commitment to You (original section preserved) -->
+    <!-- Our Commitment to You -->
     <section class="section" style="background: var(--primary-green); color: var(--white); text-align: center;">
         <div class="container">
             <h2 style="color: var(--white); margin-bottom: 20px;">Our Commitment to You</h2>
@@ -310,9 +248,7 @@
     <section class="closing-cta">
         <div class="container">
             <h2>Let Us Begin a Conversation</h2>
-            <p>
-                Whether you represent a church, charity, business or foundation, we would be delighted to discuss how we might work together. The journey of Mercy Bridge Initiative is just beginning. You could help shape what comes next.
-            </p>
+            <p>Whether you represent a church, charity, business or foundation, we would be delighted to discuss how we might work together. The journey of Mercy Bridge Initiative is just beginning. You could help shape what comes next.</p>
             <div class="actions">
                 <a href="contact.html" class="primary"><i class="fas fa-envelope"></i> Discuss a Partnership</a>
                 <a href="contact.html" class="secondary"><i class="fas fa-file-alt"></i> Request Our Partner Information Pack</a>
