@@ -1,9 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // NOTE: The mobile hamburger is now handled purely by CSS
+    // NOTE: The mobile hamburger is handled purely by CSS
     // (see .nav-toggle / .nav-toggle-label in styles.css).
     // The old JS-created hamburger has been removed to avoid duplicates.
-    // The CSS hamburger works with or without JavaScript.
 
     // =========================================================
     // GLASSMORPHISM SCROLL EFFECT ON NAVBAR
@@ -22,13 +21,71 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================
+    // FIX: HIDE ANY LEFTOVER HAMBURGER BUTTON ON DESKTOP
+    // (in case an old menu button is still being injected)
+    // =========================================================
+    const strayMenuBtns = document.querySelectorAll('.navbar .container > div[style*="cursor"]');
+    strayMenuBtns.forEach(btn => {
+        if (!btn.classList.contains('nav-brand') && !btn.classList.contains('nav-links')) {
+            btn.style.display = 'none';
+        }
+    });
+
+    // =========================================================
+    // FIX: FORCE-HIDE DROPDOWN MENU ON DESKTOP UNLESS HOVERED
+    // (prevents the menu items from rendering inline in the navbar)
+    // =========================================================
+    const dropdowns = document.querySelectorAll('.nav-links .dropdown');
+    const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+
+    dropdowns.forEach(dropdown => {
+        const menu = dropdown.querySelector('.dropdown-menu');
+        const trigger = dropdown.querySelector('a');
+
+        if (!menu || !trigger) return;
+
+        // Ensure menu starts hidden on desktop
+        if (!isMobile()) {
+            menu.style.display = '';
+        }
+
+        // Toggle on click (works for keyboard/touch, doesn't interfere with hover)
+        trigger.addEventListener('click', function (e) {
+            if (isMobile()) {
+                // On mobile, dropdown items are always shown inline — let the link navigate
+                return;
+            }
+            // On desktop, allow navigation OR toggle — only prevent if menu closed
+            // Hover already opens it, so click just navigates normally.
+        });
+    });
+
+    // Close desktop dropdown when clicking outside
+    document.addEventListener('click', function (e) {
+        if (isMobile()) return;
+        dropdowns.forEach(dropdown => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    });
+
+    // Close dropdown on Escape
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            dropdowns.forEach(dropdown => dropdown.classList.remove('open'));
+            const navToggle = document.getElementById('nav-toggle');
+            if (navToggle) navToggle.checked = false;
+        }
+    });
+
+    // =========================================================
     // SCROLL REVEAL ANIMATION
     // =========================================================
     const revealElements = document.querySelectorAll(
         '.pillar-card, .section-header, .grid-2, .pillar-vision-card'
     );
 
-    // Skip reveal if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReducedMotion && revealElements.length) {
@@ -49,13 +106,11 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll(); // Trigger once on load
+        revealOnScroll();
     }
 
     // =========================================================
     // SMOOTH SCROLL FOR IN-PAGE ANCHOR LINKS
-    // (already handled by CSS `scroll-behavior: smooth`,
-    //  but this helps older browsers.)
     // =========================================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -65,7 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (target) {
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                // Close mobile menu after clicking a nav link
                 const navToggle = document.getElementById('nav-toggle');
                 if (navToggle) navToggle.checked = false;
             }
@@ -79,12 +133,34 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navToggle) {
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
-                // Only close if the link is not the dropdown parent
                 if (!link.parentElement.classList.contains('dropdown')) {
                     navToggle.checked = false;
                 }
             });
         });
     }
+
+    // =========================================================
+    // CLOSE MOBILE MENU WHEN CLICKING OUTSIDE THE NAVBAR
+    // =========================================================
+    if (navToggle) {
+        document.addEventListener('click', function (e) {
+            const navbar = document.querySelector('.navbar');
+            if (!navbar) return;
+            if (!navbar.contains(e.target)) {
+                navToggle.checked = false;
+            }
+        });
+    }
+
+    // =========================================================
+    // RESET MOBILE MENU STATE ON RESIZE TO DESKTOP
+    // =========================================================
+    window.addEventListener('resize', () => {
+        if (!isMobile()) {
+            const navToggle = document.getElementById('nav-toggle');
+            if (navToggle) navToggle.checked = false;
+        }
+    });
 
 });
