@@ -3,175 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stories & Testimonies | Mercy Bridge Initiative</title>
-    <meta name="description" content="Hear the stories behind our mission — from the children, families and communities we serve in Kiryandongo and beyond.">
+    <title>Our Story — A Message from Our Founder | Mercy Bridge Initiative</title>
+    <meta name="description" content="Read a personal message from MBI's founder about why Mercy Bridge Initiative began and how you can be part of its foundation.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <style>
-        .stories-wrap { max-width: 1080px; margin: 0 auto; }
-        .stories-intro {
-            max-width: 780px; margin: 0 auto 40px; text-align: center;
-            color: var(--text-light); line-height: 1.75;
-        }
-
-        /* Featured story */
-        .featured-story {
-            background: linear-gradient(135deg, #fff9e0 0%, #fffdf5 100%);
-            border: 1px solid rgba(244, 196, 48, 0.4);
-            border-radius: 18px;
-            padding: 36px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            align-items: center;
-            margin-bottom: 50px;
-            box-shadow: 0 8px 24px rgba(10, 92, 54, 0.08);
-        }
-        .featured-video {
+        .story-wrap { max-width: 780px; margin: 0 auto; }
+        .story-video {
             background: linear-gradient(135deg, var(--primary-green), #0e7a48);
-            height: 260px;
-            border-radius: 14px;
+            height: 280px;
+            border-radius: 16px;
             display: flex; align-items: center; justify-content: center;
+            margin-bottom: 40px;
             position: relative;
+            box-shadow: 0 8px 24px rgba(10, 92, 54, 0.25);
             cursor: pointer;
             transition: transform 0.25s;
-            box-shadow: 0 6px 20px rgba(10, 92, 54, 0.25);
         }
-        .featured-video:hover { transform: translateY(-4px); }
-        .featured-video .play {
-            width: 76px; height: 76px; border-radius: 50%;
+        .story-video:hover { transform: translateY(-4px); }
+        .story-video .play {
+            width: 80px; height: 80px; border-radius: 50%;
             background: rgba(255,255,255,0.2); border: 3px solid #fff;
             display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 1.9rem;
+            color: #fff; font-size: 2rem;
             transition: transform 0.25s, background 0.25s;
         }
-        .featured-video:hover .play { transform: scale(1.1); background: rgba(255,255,255,0.3); }
-        .featured-info .kicker {
-            font-size: 0.8rem; font-weight: 700; letter-spacing: 0.6px;
-            text-transform: uppercase; color: var(--accent-red);
-            margin-bottom: 8px;
-        }
-        .featured-info h3 {
-            font-family: 'Merriweather', serif;
-            color: var(--primary-green);
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-            line-height: 1.3;
-        }
-        .featured-info p {
-            color: var(--text-light);
-            line-height: 1.75;
-            margin-bottom: 16px;
-            font-size: 0.97rem;
+        .story-video:hover .play { transform: scale(1.1); background: rgba(255,255,255,0.3); }
+        .story-video .caption {
+            position: absolute; bottom: 20px; left: 0; right: 0; text-align: center;
+            color: #fff; font-size: 0.95rem; opacity: 0.95;
         }
 
-        /* Video grid */
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .video-card {
-            background: #fff;
-            border-radius: 14px;
-            overflow: hidden;
+        .story-letter {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
             box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-            transition: transform 0.25s, box-shadow 0.25s;
-            cursor: pointer;
-        }
-        .video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.10); }
-        .video-thumb {
-            background: linear-gradient(135deg, var(--primary-green), #0e7a48);
-            height: 170px;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; position: relative;
-        }
-        .video-thumb .play-overlay {
-            position: absolute;
-            width: 60px; height: 60px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.2);
-            border: 2px solid #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.4rem;
-            transition: transform 0.25s, background 0.25s;
-        }
-        .video-card:hover .play-overlay { transform: scale(1.1); background: rgba(255,255,255,0.3); }
-        .video-meta { padding: 18px 20px; }
-        .video-meta h5 {
-            font-family: 'Merriweather', serif;
-            color: var(--primary-green);
+            border-left: 5px solid var(--primary-green);
             font-size: 1.05rem;
-            margin-bottom: 6px;
+            line-height: 1.85;
+            color: #333;
         }
-        .video-meta p {
-            font-size: 0.88rem;
+        .story-letter p { margin-bottom: 20px; }
+        .story-letter p:last-of-type { margin-bottom: 0; }
+        .story-letter .signature {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 2px solid rgba(10, 92, 54, 0.15);
+            font-family: 'Merriweather', serif;
+        }
+        .story-letter .signature strong {
+            color: var(--primary-green);
+            font-size: 1.15rem;
+            display: block;
+        }
+        .story-letter .signature span {
             color: var(--text-light);
-            line-height: 1.55;
-            margin: 0;
+            font-size: 0.95rem;
         }
-
-        /* Placeholder card */
-        .video-card.placeholder {
-            border: 2px dashed #ddd;
-            box-shadow: none;
-            cursor: default;
-        }
-        .video-card.placeholder .video-thumb {
-            background: #f5f5f5;
-            color: #bbb;
-        }
-        .video-card.placeholder .play-overlay {
-            border-color: #ddd;
-            background: rgba(255,255,255,0.5);
-            color: #ccc;
-        }
-        .video-card.placeholder:hover { transform: none; box-shadow: none; }
-        .video-card.placeholder .video-meta h5 { color: #999; }
-
-        /* Safeguarding note */
-        .safeguarding-note {
-            max-width: 780px;
-            margin: 40px auto 0;
-            background: rgba(10, 92, 54, 0.06);
-            border-left: 4px solid var(--primary-green);
-            padding: 18px 22px;
-            border-radius: 10px;
-            font-size: 0.93rem;
-            color: var(--text-light);
-            line-height: 1.7;
+        .story-letter .question {
+            font-family: 'Merriweather', serif;
             font-style: italic;
+            font-size: 1.15rem;
+            color: var(--primary-green);
+            text-align: center;
+            margin: 30px 0 20px;
+            font-weight: 700;
         }
 
-        /* Share your story CTA */
-        .share-story-cta {
-            background: var(--primary-green);
-            color: #fff;
-            padding: 60px 20px;
-            text-align: center;
-            margin-top: 60px;
+        .story-cta {
+            background: var(--primary-green); color: #fff;
+            padding: 70px 20px; text-align: center; margin-top: 60px;
         }
-        .share-story-cta h2 {
+        .story-cta h2 {
             color: #fff; font-family: 'Merriweather', serif;
-            font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 14px;
+            font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 14px;
         }
-        .share-story-cta p {
+        .story-cta p {
             max-width: 700px; margin: 0 auto 26px;
             opacity: 0.95; line-height: 1.75;
         }
-        .share-story-cta a {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 13px 28px; border-radius: 8px;
-            background: var(--accent-yellow); color: var(--primary-green);
-            text-decoration: none; font-weight: 700;
-            transition: all 0.25s;
+        .story-cta .actions {
+            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
         }
-        .share-story-cta a:hover { background: #fff; }
+        .story-cta a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px; border-radius: 8px; text-decoration: none;
+            font-weight: 700; transition: all 0.25s;
+        }
+        .story-cta a.primary { background: var(--accent-yellow); color: var(--primary-green); }
+        .story-cta a.primary:hover { background: #fff; }
+        .story-cta a.secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+        .story-cta a.secondary:hover { background: #fff; color: var(--primary-green); }
 
-        @media (max-width: 800px) {
-            .featured-story { grid-template-columns: 1fr; padding: 24px; }
-            .featured-video { height: 200px; }
+        @media (max-width: 600px) {
+            .story-letter { padding: 28px 22px; }
+            .story-video { height: 200px; }
         }
     </style>
 </head>
@@ -219,7 +147,7 @@
                         <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
                         <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
                         <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
-                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-story.html" style="color: var(--primary-green); font-weight: 700;"><i class="fas fa-book-open"></i> Our Story</a>
                         <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
                         <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
                     </div>
@@ -234,111 +162,58 @@
     <!-- Hero -->
     <header class="mbi-page-hero">
         <div class="container">
-            <h1>Stories &amp; Testimonies</h1>
-            <p>The people behind our mission — from the children, families and communities we serve.</p>
+            <h1>Our Story</h1>
+            <p>A personal message from our founder.</p>
         </div>
     </header>
 
-    <!-- Main -->
     <section class="section" style="background: var(--bg-light);">
+        <div class="story-wrap">
+
+            <div class="story-video">
+                <div class="play"><i class="fas fa-play"></i></div>
+                <div class="caption">Founder's video — a personal message</div>
+            </div>
+
+            <div class="story-letter">
+                <p>Dear Friend,</p>
+                <p>Greetings in the wonderful name of our Lord Jesus Christ.</p>
+                <p>Thank you for taking a moment to discover Mercy Bridge Initiative.</p>
+                <p>I believe that every child deserves an opportunity to grow, learn and become everything God created them to be. Yet, in our communities, many children face challenges that make even the simplest opportunities difficult to access.</p>
+                <p>Some children want to go to school but lack the resources. Some families struggle to meet basic needs. Others simply need someone to recognise their circumstances and extend a helping hand.</p>
+                <p>These realities have deeply inspired the establishment of Mercy Bridge Initiative.</p>
+                <p>Our vision is to build a bridge between people who have resources and people who need support. We want generosity to become practical help, and compassion to become lasting change.</p>
+                <p>We are a young organisation. We are not going to pretend that we have already achieved everything we dream of doing. We are starting from the foundation.</p>
+                <p>We are building the structures, relationships, programmes and accountability systems needed to serve communities responsibly. That is why your support at this stage is especially important.</p>
+                <p>The people who stand with us now will help establish the foundation upon which future programmes can grow. Your contribution could help a child receive educational support, strengthen a priority programme or establish the organisational capacity needed to reach more vulnerable families.</p>
+                <p>I want you to know that we take your trust seriously. If you designate your gift to a particular programme, we will respect that instruction. We will keep records, follow our financial procedures and communicate honestly about the progress we make.</p>
+                <p>Our Christian faith calls us to serve with love, humility and integrity. We want these values to be visible not only in what we say but in how we manage the organisation and treat the people we serve.</p>
+                <p>I invite you to become part of this journey. You may not see the full results of what we are building today, but you can help lay the foundation for something that will make a difference tomorrow.</p>
+                <p>Thank you for believing that mercy can change lives.</p>
+
+                <p class="question">Would you cross the bridge with us?</p>
+
+                <div class="signature">
+                    <p>In Christ's service,</p>
+                    <strong>SEBANDEKE DENIS</strong>
+                    <span>Founder / Director<br>Mercy Bridge Initiative</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="story-cta">
         <div class="container">
-            <div class="stories-wrap">
-
-                <p class="stories-intro">
-                    Sometimes the best way to understand why an organisation exists is to listen to the people whose needs inspired it. These are the stories behind our commitment to serving vulnerable children and families in Kiryandongo District and beyond.
-                </p>
-
-                <!-- Featured story -->
-                <div class="featured-story">
-                    <div class="featured-video">
-                        <div class="play"><i class="fas fa-play"></i></div>
-                    </div>
-                    <div class="featured-info">
-                        <div class="kicker">Featured Video</div>
-                        <h3>Why Mercy Bridge Initiative Began</h3>
-                        <p>Our founder shares the personal experiences that shaped MBI — and the vision to connect generosity with real need in Uganda.</p>
-                        <p style="font-size: 0.85rem; font-style: italic; margin: 0;">
-                            Where children are featured, their identities and dignity are protected through appropriate consent and safeguarding procedures.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Video grid -->
-                <div class="video-grid">
-
-                    <div class="video-card">
-                        <div class="video-thumb"><div class="play-overlay"><i class="fas fa-play"></i></div></div>
-                        <div class="video-meta">
-                            <h5>Our Mission</h5>
-                            <p>Founder explains the mission</p>
-                        </div>
-                    </div>
-
-                    <div class="video-card">
-                        <div class="video-thumb"><div class="play-overlay"><i class="fas fa-play"></i></div></div>
-                        <div class="video-meta">
-                            <h5>Learning</h5>
-                            <p>Children and their educational needs</p>
-                        </div>
-                    </div>
-
-                    <div class="video-card">
-                        <div class="video-thumb"><div class="play-overlay"><i class="fas fa-play"></i></div></div>
-                        <div class="video-meta">
-                            <h5>Community</h5>
-                            <p>Community life in Kiryandongo</p>
-                        </div>
-                    </div>
-
-                    <!-- Placeholders for upcoming stories -->
-                    <div class="video-card placeholder">
-                        <div class="video-thumb"><div class="play-overlay"><i class="fas fa-plus"></i></div></div>
-                        <div class="video-meta">
-                            <h5>Upcoming Story</h5>
-                            <p>More stories coming soon</p>
-                        </div>
-                    </div>
-
-                    <div class="video-card placeholder">
-                        <div class="video-thumb"><div class="play-overlay"><i class="fas fa-plus"></i></div></div>
-                        <div class="video-meta">
-                            <h5>Upcoming Story</h5>
-                            <p>More stories coming soon</p>
-                        </div>
-                    </div>
-
-                    <div class="video-card placeholder">
-                        <div class="video-thumb"><div class="play-overlay"><i class="fas fa-plus"></i></div></div>
-                        <div class="video-meta">
-                            <h5>Upcoming Story</h5>
-                            <p>More stories coming soon</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Safeguarding note -->
-                <p class="safeguarding-note">
-                    <i class="fas fa-shield-alt" style="color: var(--primary-green);"></i>
-                    <strong>Note on dignity and consent:</strong> Where children are featured, their identities and dignity are protected through appropriate consent and safeguarding procedures. Children are never used as fundraising objects — their safety and wellbeing come first. Read our <a href="child-safeguarding.html" style="color: var(--primary-green); font-weight: 600;">Child Safeguarding commitments</a>.
-                </p>
-
+            <h2>Cross the Bridge With Us</h2>
+            <p>Every gift matters — and every person who joins us now is part of building the foundation for what comes next.</p>
+            <div class="actions">
+                <a href="donate.html" class="primary"><i class="fas fa-heart"></i> Give Now</a>
+                <a href="our-people.html" class="secondary"><i class="fas fa-user-tie"></i> Meet Our Leadership</a>
             </div>
         </div>
     </section>
 
-    <!-- Share Your Story CTA -->
-    <section class="share-story-cta">
-        <div class="container">
-            <h2>Share Your Story</h2>
-            <p>
-                Have you been touched by MBI's work, or do you have a story of mercy to share? We would love to hear from you.
-            </p>
-            <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us About Sharing a Story</a>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
