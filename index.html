@@ -31,6 +31,10 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
             <div class="nav-brand">
                 <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
                 <div class="nav-brand-text">
@@ -43,7 +47,17 @@
                 <a href="about.html">About Us</a>
                 <a href="programs.html">Our Programs</a>
                 <a href="impact.html">Our Impact</a>
-                <a href="get-involved.html">Get Involved</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
                 <a href="resources.html">Resources</a>
                 <a href="contact.html">Contact Us</a>
                 <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
@@ -80,8 +94,8 @@
             </p>
             <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
                 <a href="donate.html" class="btn btn-primary">Give Now</a>
-                <a href="mercy-partners.html" class="btn btn-outline">Sponsor a Child</a>
-                <a href="get-involved.html" class="btn btn-outline">Partner With Us</a>
+                <a href="mercy-partners.html" class="btn btn-outline-dark">Sponsor a Child</a>
+                <a href="get-involved.html" class="btn btn-outline-dark">Partner With Us</a>
             </div>
         </div>
     </section>
@@ -113,7 +127,7 @@
                 <h2>Where We Begin</h2>
                 <p>Our long-term vision has five programme areas. We start with two priorities and grow as resources, staff and capacity allow.</p>
             </div>
-            <div class="grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto;">
                 <div class="pillar-card">
                     <div class="pillar-icon" style="background: rgba(10, 92, 54, 0.1); color: var(--primary-green);"><i class="fas fa-graduation-cap"></i></div>
                     <h3>Child Welfare, Protection and Education</h3>
@@ -130,7 +144,7 @@
         </div>
     </section>
 
-    <!-- Programme Pillars (NOTE: reconcile names with Programs page — see strategic plan) -->
+    <!-- Programme Pillars -->
     <section class="section" style="background: var(--bg-light);">
         <div class="container">
             <div class="section-header">
@@ -138,35 +152,30 @@
             </div>
 
             <div class="grid-5">
-                <!-- Pillar 1 -->
                 <div class="pillar-card">
                     <div class="pillar-icon" style="background: rgba(10, 92, 54, 0.1); color: var(--primary-green);"><i class="fas fa-graduation-cap"></i></div>
                     <h3>Child Welfare, Protection &amp; Education</h3>
                     <p>Protecting, supporting and empowering children through care, education and mentorship.</p>
                     <a href="programs.html" style="font-weight: 600; color: var(--primary-green); font-size: 0.9rem;">Learn More <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <!-- Pillar 2 -->
                 <div class="pillar-card">
                     <div class="pillar-icon" style="background: rgba(211, 47, 47, 0.1); color: var(--accent-red);"><i class="fas fa-female"></i></div>
                     <h3>Women, Widows &amp; Family Economic Empowerment</h3>
                     <p>Building resilient families through skills, livelihoods and economic opportunities.</p>
                     <a href="programs.html" style="font-weight: 600; color: var(--accent-red); font-size: 0.9rem;">Learn More <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <!-- Pillar 3 -->
                 <div class="pillar-card">
                     <div class="pillar-icon" style="background: rgba(244, 196, 48, 0.2); color: #b58d18;"><i class="fas fa-heartbeat"></i></div>
                     <h3>Community Health &amp; Humanitarian Relief</h3>
                     <p>Improving community health and providing timely relief during emergencies.</p>
                     <a href="programs.html" style="font-weight: 600; color: #b58d18; font-size: 0.9rem;">Learn More <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <!-- Pillar 4 -->
                 <div class="pillar-card">
                     <div class="pillar-icon" style="background: rgba(10, 92, 54, 0.1); color: var(--primary-green);"><i class="fas fa-users"></i></div>
                     <h3>Refugee Support, Disability Inclusion &amp; Community Development</h3>
                     <p>Supporting refugees, promoting disability inclusion and strengthening communities.</p>
                     <a href="programs.html" style="font-weight: 600; color: var(--primary-green); font-size: 0.9rem;">Learn More <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <!-- Pillar 5 -->
                 <div class="pillar-card">
                     <div class="pillar-icon" style="background: rgba(211, 47, 47, 0.1); color: var(--accent-red);"><i class="fas fa-bible"></i></div>
                     <h3>Christian Ministry, Spiritual Care &amp; Community Transformation</h3>
@@ -185,14 +194,13 @@
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; max-width: 1000px; margin: 0 auto; align-items: center;">
                 <div style="background: var(--bg-light); padding: 30px; border-radius: 10px; text-align: center;">
-                    <!-- Founder’s video or photo placeholder -->
                     <i class="fas fa-video" style="font-size: 3rem; color: var(--primary-green); margin-bottom: 15px;"></i>
-                    <p style="font-style: italic;">Founder’s video or photo</p>
-                    <a href="our-story.html" class="btn btn-primary" style="margin-top: 15px;">Watch Our Founder’s Message</a>
+                    <p style="font-style: italic;">Founder's video or photo</p>
+                    <a href="our-story.html" class="btn btn-primary" style="margin-top: 15px;">Watch Our Founder's Message</a>
                 </div>
                 <div>
                     <p>A child who wants to learn. A family hoping for another chance. A young person who needs encouragement. Hear our founder explain why MBI began.</p>
-                    <a href="stories.html" class="btn btn-outline" style="margin-top: 10px;">Meet the Children</a>
+                    <a href="stories.html" class="btn btn-outline-dark" style="margin-top: 10px;">Meet the Children</a>
                 </div>
             </div>
         </div>
@@ -224,7 +232,7 @@
                 </div>
             </div>
             <div style="text-align: center; margin-top: 30px;">
-                <a href="impact.html" class="btn btn-outline">See Our Progress <i class="fas fa-arrow-right"></i></a>
+                <a href="impact.html" class="btn btn-outline-dark">See Our Progress <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -279,8 +287,8 @@
             </p>
             <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
                 <a href="donate.html" class="btn btn-primary">Make Your First Gift</a>
-                <a href="donate.html" class="btn btn-outline" style="border-color: #fff; color: #fff;">Become a Founding Supporter</a>
-                <a href="get-involved.html" class="btn btn-outline" style="border-color: #fff; color: #fff;">Become a Partner</a>
+                <a href="donate.html" class="btn btn-outline">Become a Founding Supporter</a>
+                <a href="get-involved.html" class="btn btn-outline">Become a Partner</a>
             </div>
         </div>
     </section>
@@ -310,6 +318,8 @@
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="programs.html">Our Programs</a></li>
                         <li><a href="impact.html">Our Impact</a></li>
+                        <li><a href="our-story.html">Our Story</a></li>
+                        <li><a href="our-people.html">Our People</a></li>
                         <li><a href="resources.html">Resources</a></li>
                     </ul>
                 </div>
@@ -317,9 +327,10 @@
                     <h4>Get Involved</h4>
                     <ul>
                         <li><a href="donate.html">Donate</a></li>
-                        <li><a href="get-involved.html">Volunteer</a></li>
-                        <li><a href="get-involved.html">Partner with Us</a></li>
+                        <li><a href="get-involved.html#volunteer">Volunteer</a></li>
+                        <li><a href="get-involved.html#partner">Partner with Us</a></li>
                         <li><a href="mercy-partners.html">Sponsor a Child</a></li>
+                        <li><a href="stories.html">Stories</a></li>
                     </ul>
                 </div>
                 <div>
@@ -328,6 +339,9 @@
                         <li><i class="fas fa-map-marker-alt"></i> Bweyale Town, Uganda</li>
                         <li><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</li>
                         <li><i class="fas fa-phone"></i> +256 774 294 002</li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="child-safeguarding.html">Child Safeguarding</a></li>
+                        <li><a href="financial-accountability.html">Financial Accountability</a></li>
                     </ul>
                 </div>
             </div>
