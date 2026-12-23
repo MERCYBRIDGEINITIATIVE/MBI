@@ -140,6 +140,37 @@
             line-height: 1.75;
         }
 
+        /* Table of contents */
+        .program-toc {
+            max-width: 1080px;
+            margin: 30px auto 0;
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 26px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        }
+        .program-toc h4 {
+            font-family: 'Merriweather', serif;
+            color: var(--mbi-green);
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        .program-toc ol {
+            margin: 0;
+            padding-left: 20px;
+            columns: 2;
+            column-gap: 30px;
+        }
+        .program-toc ol li { margin-bottom: 6px; }
+        .program-toc ol a {
+            color: var(--mbi-ink);
+            text-decoration: none;
+            font-size: 0.93rem;
+            transition: color 0.2s;
+        }
+        .program-toc ol a:hover { color: var(--mbi-green); }
+        @media (max-width: 700px) { .program-toc ol { columns: 1; } }
+
         .programs-section {
             padding: 40px 20px 80px;
             background: var(--mbi-cream);
@@ -260,6 +291,66 @@
             font-size: 0.95rem;
             color: var(--mbi-green);
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* ============ SENIOR ACADEMY EMBED ============ */
+        .academy-embed {
+            margin-top: 8px;
+            background: linear-gradient(135deg, #fff9e0 0%, #fffdf5 100%);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 12px;
+            padding: 22px 24px;
+        }
+        .academy-embed .academy-title {
+            font-family: 'Merriweather', serif;
+            color: var(--mbi-green);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .academy-embed .academy-title i { color: var(--mbi-yellow); }
+        .academy-embed .motto {
+            display: inline-block;
+            background: var(--mbi-green);
+            color: #fff;
+            font-style: italic;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+        .academy-embed h4 {
+            font-family: 'Merriweather', serif;
+            color: var(--mbi-green);
+            font-size: 0.95rem;
+            margin: 14px 0 6px;
+        }
+        .academy-embed p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--mbi-muted);
+            margin-bottom: 8px;
+        }
+        .academy-embed .now-line {
+            background: rgba(211, 47, 47, 0.08);
+            border-left: 3px solid var(--mbi-red);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: #7d1c1c;
+            margin: 12px 0;
+        }
+        .academy-embed .need-line {
+            background: rgba(10, 92, 54, 0.08);
+            border-left: 3px solid var(--mbi-green);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--mbi-green);
+            font-weight: 600;
+            margin: 12px 0;
         }
 
         /* Phased approach note */
@@ -477,12 +568,24 @@
         </div>
     </section>
 
+    <!-- Table of Contents -->
+    <div class="program-toc">
+        <h4><i class="fas fa-list"></i> On this page</h4>
+        <ol>
+            <li><a href="#children-welfare">Children's Welfare and Ministry</a></li>
+            <li><a href="#senior-academy">Mercy Bridge Senior Academy</a></li>
+            <li><a href="#family-support">Family and Community Support</a></li>
+            <li><a href="#community-development">Community Development and Livelihoods</a></li>
+            <li><a href="#other-initiatives">Other Community Support Initiatives</a></li>
+        </ol>
+    </div>
+
     <!-- Program List -->
     <section class="programs-section">
         <div class="programs-wrap">
 
             <!-- PROGRAMME 1 — CHILDREN'S WELFARE -->
-            <div class="program-block">
+            <div class="program-block" id="children-welfare">
                 <div class="program-content">
                     <span class="status-badge status-planned">Planned</span>
                     <h3>1. Children's Welfare and Ministry</h3>
@@ -530,22 +633,53 @@
                 </div>
             </div>
 
-            <!-- PROGRAMME 2 — MERCY BRIDGE SENIOR ACADEMY -->
-            <div class="program-block" style="border-left-color: var(--mbi-yellow);">
+            <!-- PROGRAMME 2 — MERCY BRIDGE SENIOR ACADEMY (School Project embedded) -->
+            <div class="program-block" id="senior-academy" style="border-left-color: var(--mbi-yellow);">
                 <div class="program-content">
-                    <span class="status-badge status-longterm">Long-term</span>
+                    <span class="status-badge status-longterm">Long-term · School Construction Project</span>
                     <h3>2. Mercy Bridge Senior Academy</h3>
                     <p>
                         Education can open doors that poverty might otherwise keep closed. The academy is our long-term commitment to expanding educational opportunities for children and young people. The name <em>Mercy Bridge</em> reflects our belief that education can become a bridge from limited opportunities to a brighter future.
                     </p>
-                    <p style="font-size: 0.93rem;">
-                        <strong>Vision:</strong> A learning environment where academic excellence, discipline, Christian values, creativity and personal development work together.<br>
-                        <strong>Mission:</strong> To provide quality education and nurture responsible, confident and purposeful young people who can contribute positively to society.
-                    </p>
-                    <p style="font-size: 0.87rem; font-style: italic;">
-                        The academy's current development stage — including land, buildings, staffing and licensing — will be published accurately as each milestone is achieved.
-                    </p>
-                    <a href="school-project.html" class="program-cta">Visit the School Project <i class="fas fa-arrow-right"></i></a>
+
+                    <div class="academy-embed">
+                        <div class="academy-title"><i class="fas fa-school"></i> What the Academy Will Become</div>
+                        <span class="motto"><i class="fas fa-star"></i> Motto: Crossing Over to Excellence</span>
+
+                        <h4>Vision</h4>
+                        <p>A learning environment where academic excellence, discipline, Christian values, creativity and personal development work together.</p>
+
+                        <h4>Mission</h4>
+                        <p>To provide quality education and nurture responsible, confident and purposeful young people who can contribute positively to society.</p>
+
+                        <div class="now-line">
+                            <strong><i class="fas fa-info-circle"></i> Where we are now:</strong> The academy is <strong>not yet operating</strong>. We will report each milestone only when it has been achieved.
+                        </div>
+
+                        <div class="need-line">
+                            <strong><i class="fas fa-flag"></i> What we need next:</strong> Our next step is to <strong>buy land</strong> for the school construction project.
+                        </div>
+
+                        <h4>What your gift can help build</h4>
+                        <ul class="program-list" style="margin: 8px 0 12px;">
+                            <li><i class="fas fa-circle"></i><span>Buying land for the school construction project</span></li>
+                            <li><i class="fas fa-circle"></i><span>Classroom construction</span></li>
+                            <li><i class="fas fa-circle"></i><span>Desks and classroom furniture</span></li>
+                            <li><i class="fas fa-circle"></i><span>Learning materials</span></li>
+                            <li><i class="fas fa-circle"></i><span>Educational equipment</span></li>
+                            <li><i class="fas fa-circle"></i><span>Scholarships for vulnerable children</span></li>
+                            <li><i class="fas fa-circle"></i><span>Other approved school-development needs</span></li>
+                        </ul>
+
+                        <p style="font-size: 0.85rem; font-style: italic; margin-top: 10px;">
+                            A gift you designate for the School Project will be used only for this purpose, as per now.
+                        </p>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;">
+                        <a href="donate.html" class="program-cta">Help Build the Academy <i class="fas fa-arrow-right"></i></a>
+                        <a href="contact.html" class="program-cta" style="background: transparent; color: var(--mbi-green); border: 2px solid var(--mbi-green);">Talk to Us About the School</a>
+                    </div>
                 </div>
 
                 <div class="program-visual">
@@ -574,7 +708,7 @@
             </div>
 
             <!-- PROGRAMME 3 — FAMILY & COMMUNITY SUPPORT -->
-            <div class="program-block" style="border-left-color: var(--mbi-red);">
+            <div class="program-block" id="family-support" style="border-left-color: var(--mbi-red);">
                 <div class="program-content">
                     <span class="status-badge status-longterm">Long-term</span>
                     <h3>3. Family and Community Support</h3>
@@ -607,7 +741,7 @@
             </div>
 
             <!-- PROGRAMME 4 — COMMUNITY DEVELOPMENT & LIVELIHOODS -->
-            <div class="program-block">
+            <div class="program-block" id="community-development">
                 <div class="program-content">
                     <span class="status-badge status-future">Future Plan</span>
                     <h3>4. Community Development and Livelihoods</h3>
@@ -629,13 +763,11 @@
                         <rect width="400" height="220" fill="url(#livelihoodBg)"/>
                         <circle cx="330" cy="50" r="22" fill="#ffd700" opacity="0.85"/>
                         <path d="M0,180 Q100,150 200,180 T400,180 L400,220 L0,220 Z" fill="#084a2b"/>
-                        <!-- Growing plant -->
                         <line x1="200" y1="180" x2="200" y2="110" stroke="#c9a000" stroke-width="4"/>
                         <ellipse cx="180" cy="120" rx="22" ry="10" fill="#ffd700" transform="rotate(-30 180 120)"/>
                         <ellipse cx="220" cy="120" rx="22" ry="10" fill="#ffd700" transform="rotate(30 220 120)"/>
                         <ellipse cx="175" cy="150" rx="24" ry="11" fill="#ffd700" transform="rotate(-30 175 150)"/>
                         <ellipse cx="225" cy="150" rx="24" ry="11" fill="#ffd700" transform="rotate(30 225 150)"/>
-                        <!-- Water/sun rays -->
                         <line x1="300" y1="30" x2="300" y2="70" stroke="#fff" stroke-width="2" opacity="0.4"/>
                         <line x1="280" y1="40" x2="270" y2="60" stroke="#fff" stroke-width="2" opacity="0.4"/>
                         <line x1="320" y1="40" x2="330" y2="60" stroke="#fff" stroke-width="2" opacity="0.4"/>
@@ -644,7 +776,7 @@
             </div>
 
             <!-- PROGRAMME 5 — OTHER COMMUNITY SUPPORT INITIATIVES -->
-            <div class="program-block" style="border-left-color: var(--mbi-red);">
+            <div class="program-block" id="other-initiatives" style="border-left-color: var(--mbi-red);">
                 <div class="program-content">
                     <span class="status-badge status-future">Future Plan</span>
                     <h3>5. Other Community Support Initiatives</h3>
@@ -708,7 +840,6 @@
     </section>
 
     <!-- Long-Term Vision — Five Pillars -->
-    <!-- NOTE: This is the strategic-plan 5-pillar vision from the original site. -->
     <section class="pillars-vision">
         <div class="wrap">
             <h2>Our Long-Term Vision — Five Pillars</h2>
