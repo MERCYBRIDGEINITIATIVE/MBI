@@ -459,3 +459,171 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   FIX — HARMONIZE DROPDOWN + HAMBURGER
+   ========================================================= */
+
+/* 1. Hide hamburger completely on desktop */
+.nav-toggle,
+.nav-toggle-label {
+    display: none;
+}
+
+/* 2. Make sure dropdown menu is hidden by default */
+.nav-links .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 220px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0;
+    z-index: 1001;
+    flex-direction: column;
+}
+
+/* 3. Show only on hover/focus */
+.nav-links .dropdown:hover .dropdown-menu,
+.nav-links .dropdown:focus-within .dropdown-menu {
+    display: flex;
+}
+
+/* 4. Prevent dropdown items from being treated as navbar flex items */
+.nav-links .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    color: #222;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+    width: 100%;
+}
+
+.nav-links .dropdown-menu a:hover {
+    background: rgba(10, 92, 54, 0.08);
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+.nav-links .dropdown-menu a i {
+    width: 18px;
+    text-align: center;
+    color: var(--primary-green);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* 5. Force Font Awesome icon font on dropdown icons — prevents emoji fallback */
+.nav-links .dropdown-menu a i::before {
+    font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands', 'Font Awesome 5 Free';
+    font-weight: 900;
+}
+
+/* 6. Navbar layout: keep everything on one line on desktop */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* 7. Prevent brand text from wrapping awkwardly */
+.nav-brand-text h1 {
+    font-size: 1.05rem;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+.nav-brand-text p {
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* 8. Shrink nav spacing on medium screens to fit */
+@media (max-width: 1200px) {
+    .nav-links {
+        gap: 14px;
+    }
+    .nav-links a {
+        font-size: 0.88rem;
+    }
+    .nav-brand-text h1 {
+        font-size: 0.95rem;
+    }
+
+/* 9. MOBILE — show hamburger, hide flat nav by default, dropdown inline */
+@media (max-width: 900px) {
+    .nav-toggle-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        font-size: 1.4rem;
+        cursor: pointer;
+        border-radius: 8px;
+        color: var(--primary-green);
+        border: 2px solid var(--primary-green);
+        margin-right: 10px;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #fff;
+        padding: 12px 20px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+        border-top: 1px solid rgba(0,0,0,0.05);
+        max-height: 75vh;
+        overflow-y: auto;
+        white-space: normal;
+    }
+
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-links > a,
+    .nav-links .dropdown > a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        font-size: 1rem;
+    }
+
+    .nav-links .dropdown {
+        width: 100%;
+    }
+
+    .nav-links .dropdown > a::after {
+        float: right;
+    }
+
+    /* Dropdown inside mobile is always expanded inline */
+    .nav-links .dropdown-menu {
+        display: flex;
+        position: static;
+        box-shadow: none;
+        background: rgba(10, 92, 54, 0.04);
+        border-radius: 8px;
+        padding: 4px 0 4px 12px;
+        margin: 6px 0 10px;
+        min-width: 0;
+    }
+
+    .nav-links .dropdown-menu a {
+        padding: 10px 12px;
+        font-size: 0.92rem;
+    }
+}
