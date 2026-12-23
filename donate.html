@@ -6,8 +6,8 @@
 
     <!-- ============ PRIMARY SEO ============ -->
     <title>Donate to Mercy Bridge Initiative | Support Children & Families in Uganda</title>
-    <meta name="description" content="Donate securely to Mercy Bridge Initiative in Uganda. Give in UGX, USD or GBP via Mobile Money (MTN/Airtel), Visa, Mastercard, or bank transfer. Support children's education, women's empowerment, community health, and refugee programs.">
-    <meta name="keywords" content="donate Uganda, donate to charity Uganda, sponsor a child Uganda, Uganda NGO donation, mobile money donation Uganda, MTN MoMo donation, Airtel Money donation, donate to children Uganda, women empowerment donation, refugee support donation">
+    <meta name="description" content="Your generosity can build something that lasts. Donate securely to Mercy Bridge Initiative in Uganda — one-time or monthly, in UGX, USD or GBP. Support vulnerable children and families.">
+    <meta name="keywords" content="donate Uganda, donate to charity Uganda, sponsor a child Uganda, Uganda NGO donation, mobile money donation Uganda, MTN MoMo donation, Airtel Money donation, donate to children Uganda">
     <meta name="author" content="Mercy Bridge Initiative">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://www.mercybridgeinitiative.org/donate.html">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mercy Bridge Initiative">
     <meta property="og:title" content="Donate to Mercy Bridge Initiative — Support Children & Families in Uganda">
-    <meta property="og:description" content="Your gift in UGX, USD or GBP changes real lives in Uganda. Support children's education, women's empowerment, community health, and refugee programs. Secure payments via Mobile Money, card, or bank transfer.">
+    <meta property="og:description" content="Your generosity can build something that lasts. Be among the first to build a bridge of mercy in Uganda.">
     <meta property="og:url" content="https://www.mercybridgeinitiative.org/donate.html">
     <meta property="og:image" content="https://www.mercybridgeinitiative.org/images/og-donate.jpg">
     <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
     <!-- ============ TWITTER CARD ============ -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Donate to Mercy Bridge Initiative — Uganda NGO">
-    <meta name="twitter:description" content="Support children, women, and refugees in Uganda. Give securely in UGX, USD or GBP via Mobile Money or card.">
+    <meta name="twitter:description" content="Be among the first to build a bridge of mercy. One-time or monthly gifts in UGX, USD or GBP.">
     <meta name="twitter:image" content="https://www.mercybridgeinitiative.org/images/og-donate.jpg">
 
     <!-- ============ THEME & FAVICON ============ -->
@@ -49,7 +49,7 @@
       "@type": "WebPage",
       "url": "https://www.mercybridgeinitiative.org/donate.html",
       "name": "Donate to Mercy Bridge Initiative",
-      "description": "Donate securely to Mercy Bridge Initiative in Uganda. Support children's education, women's empowerment, community health, and refugee programs. Give in UGX, USD or GBP via Mobile Money, card, or bank transfer.",
+      "description": "Donate securely to Mercy Bridge Initiative in Uganda. Support vulnerable children and families. One-time or monthly, in UGX, USD or GBP.",
       "potentialAction": {
         "@type": "DonateAction",
         "name": "Donate to Mercy Bridge Initiative",
@@ -73,9 +73,6 @@
     }
     </script>
 
-    <!-- ============ GOOGLE SEARCH CONSOLE VERIFICATION ============ -->
-    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE"> -->
-
     <style>
         :root {
             --mbi-green: #0a5c36;
@@ -84,7 +81,6 @@
             --mbi-cream: #f8f9f5;
         }
 
-        /* HERO */
         .donate-hero {
             background: linear-gradient(rgba(10, 92, 54, 0.88), rgba(8, 74, 43, 0.92)),
                         url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop') center/cover;
@@ -112,147 +108,213 @@
         }
         .donate-hero p {
             font-size: 1.12rem;
-            max-width: 680px;
+            max-width: 700px;
             margin: 0 auto;
             opacity: 0.95;
             line-height: 1.7;
         }
 
-        /* WHY GIVE */
+        /* HONEST INTRO */
+        .honest-intro {
+            padding: 60px 20px;
+            background: var(--mbi-cream);
+            text-align: center;
+        }
+        .honest-intro h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--mbi-green);
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            margin-bottom: 14px;
+        }
+        .honest-intro p {
+            max-width: 780px; margin: 0 auto 12px;
+            color: #555; line-height: 1.75; font-size: 1.02rem;
+        }
+        .honest-intro .kicker {
+            font-weight: 700; color: var(--mbi-green);
+            margin-top: 18px; font-size: 1.05rem;
+        }
+
+        /* WHERE YOUR GIFT GOES */
+        .where-gift { padding: 70px 20px; background: #fff; }
+        .where-gift .wrap { max-width: 1080px; margin: 0 auto; }
+        .where-gift h2 {
+            text-align: center; font-family: 'Merriweather', serif;
+            color: var(--mbi-green); font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 12px;
+        }
+        .where-gift .subtitle {
+            text-align: center; color: #555; max-width: 740px;
+            margin: 0 auto 40px; line-height: 1.7;
+        }
+        .gift-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+        .gift-card {
+            background: var(--mbi-cream); padding: 26px; border-radius: 14px;
+            border-top: 4px solid var(--mbi-green);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .gift-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(10, 92, 54, 0.12); }
+        .gift-card .icon {
+            width: 46px; height: 46px; border-radius: 50%;
+            background: rgba(10, 92, 54, 0.1); color: var(--mbi-green);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem; margin-bottom: 12px;
+        }
+        .gift-card h3 {
+            font-family: 'Merriweather', serif; color: var(--mbi-green);
+            font-size: 1.08rem; margin-bottom: 8px; line-height: 1.3;
+        }
+        .gift-card p { color: #555; font-size: 0.92rem; line-height: 1.65; margin: 0; }
+        .disclosure-note {
+            max-width: 900px; margin: 30px auto 0;
+            background: rgba(244, 196, 48, 0.12);
+            border-left: 4px solid var(--mbi-yellow);
+            padding: 14px 20px; border-radius: 8px;
+            font-size: 0.92rem; color: #5a4700; line-height: 1.65;
+        }
+
+        /* IMPACT GRID (original preserved, subtitle softened) */
         .why-give { padding: 80px 0; background: var(--mbi-cream); }
         .why-give h2 {
-            text-align: center;
-            font-family: var(--font-heading, 'Merriweather', serif);
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-            color: var(--mbi-green);
+            text-align: center; font-family: var(--font-heading, 'Merriweather', serif);
+            font-size: 2.2rem; margin-bottom: 15px; color: var(--mbi-green);
         }
         .why-give .subtitle {
-            text-align: center;
-            color: #555;
-            max-width: 700px;
-            margin: 0 auto 50px;
-            line-height: 1.6;
+            text-align: center; color: #555; max-width: 720px;
+            margin: 0 auto 50px; line-height: 1.6;
         }
         .impact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 25px;
         }
         .impact-card {
-            background: #fff;
-            border-radius: 16px;
-            padding: 30px 22px;
-            text-align: center;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            background: #fff; border-radius: 16px; padding: 30px 22px;
+            text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
             transition: transform 0.3s, box-shadow 0.3s;
             border-top: 4px solid var(--mbi-yellow);
         }
-        .impact-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-        }
-        .impact-card i {
-            font-size: 2.2rem;
-            color: var(--mbi-green);
-            margin-bottom: 15px;
-        }
+        .impact-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); }
+        .impact-card i { font-size: 2.2rem; color: var(--mbi-green); margin-bottom: 15px; }
         .impact-card h3 {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-            color: #222;
+            font-family: 'Inter', sans-serif; font-size: 1.1rem;
+            margin-bottom: 10px; color: #222;
         }
-        .impact-card p {
-            font-size: 0.9rem;
-            color: #666;
-            line-height: 1.5;
+        .impact-card p { font-size: 0.9rem; color: #666; line-height: 1.5; }
+
+        /* FOUNDING SUPPORTER */
+        .founding-supporter {
+            padding: 70px 20px; background: #fff;
+        }
+        .founding-supporter .wrap { max-width: 900px; margin: 0 auto; }
+        .founding-supporter h2 {
+            font-family: 'Merriweather', serif; color: var(--mbi-green);
+            font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 14px; text-align: center;
+        }
+        .founding-supporter .lead {
+            text-align: center; color: #555; line-height: 1.75;
+            max-width: 780px; margin: 0 auto 30px;
+        }
+        .founding-list {
+            background: var(--mbi-cream); padding: 30px 36px; border-radius: 14px;
+            border-left: 5px solid var(--mbi-green);
+        }
+        .founding-list ul { list-style: none; padding: 0; margin: 0; }
+        .founding-list li {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 9px 0; font-size: 0.95rem; color: #444;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .founding-list li:last-child { border-bottom: none; }
+        .founding-list li i { color: var(--mbi-yellow); margin-top: 4px; font-size: 0.78rem; flex-shrink: 0; }
+        .founding-list .closing {
+            margin-top: 18px; font-size: 0.95rem; color: var(--mbi-green);
+            font-weight: 600;
         }
 
-        /* DONATION PANEL */
+        /* PROMISE */
+        .promise-section {
+            padding: 70px 20px; background: var(--mbi-green); color: #fff;
+        }
+        .promise-section .wrap { max-width: 900px; margin: 0 auto; }
+        .promise-section h2 {
+            font-family: 'Merriweather', serif; color: var(--mbi-yellow);
+            font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 14px; text-align: center;
+        }
+        .promise-section .lead {
+            text-align: center; line-height: 1.75;
+            margin: 0 auto 30px; max-width: 740px; opacity: 0.95;
+        }
+        .promise-list {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px; padding: 28px 32px;
+        }
+        .promise-list ul { list-style: none; padding: 0; margin: 0; }
+        .promise-list li {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 9px 0; font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .promise-list li:last-child { border-bottom: none; }
+        .promise-list li i { color: var(--mbi-yellow); margin-top: 4px; font-size: 0.85rem; flex-shrink: 0; }
+        .promise-section .closing {
+            text-align: center; margin-top: 26px;
+            font-size: 1rem; font-weight: 600; font-style: italic;
+            color: var(--mbi-yellow);
+        }
+
+        /* DONATION PANEL (original preserved) */
         .donate-section {
             padding: 80px 0;
             background: linear-gradient(135deg, var(--mbi-green) 0%, var(--mbi-green-dark) 100%);
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
         }
         .donate-section::before {
-            content: '';
-            position: absolute;
-            top: -150px; right: -150px;
+            content: ''; position: absolute; top: -150px; right: -150px;
             width: 450px; height: 450px;
             background: radial-gradient(circle, rgba(255,215,0,0.12) 0%, transparent 70%);
             border-radius: 50%;
         }
         .donate-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 35px;
-            position: relative;
-            z-index: 1;
+            display: grid; grid-template-columns: 1fr 1.5fr; gap: 35px;
+            position: relative; z-index: 1;
         }
         .donate-info, .donate-form-panel {
             background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 38px;
-            border-radius: 20px;
-            color: #fff;
+            padding: 38px; border-radius: 20px; color: #fff;
         }
         .donate-info h3, .donate-form-panel h3 {
             font-family: var(--font-heading, 'Merriweather', serif);
-            font-size: 1.55rem;
-            margin-bottom: 20px;
-            color: var(--mbi-yellow);
+            font-size: 1.55rem; margin-bottom: 20px; color: var(--mbi-yellow);
         }
         .donate-info > p {
-            font-size: 0.95rem;
-            line-height: 1.7;
-            opacity: 0.95;
-            margin-bottom: 20px;
+            font-size: 0.95rem; line-height: 1.7; opacity: 0.95; margin-bottom: 20px;
         }
         .method-item {
-            display: flex;
-            gap: 14px;
-            align-items: flex-start;
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex; gap: 14px; align-items: flex-start;
+            padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
         .method-item:last-child { border-bottom: none; }
         .method-item i {
-            color: var(--mbi-yellow);
-            font-size: 1.3rem;
-            margin-top: 4px;
-            flex-shrink: 0;
-            width: 24px;
-            text-align: center;
+            color: var(--mbi-yellow); font-size: 1.3rem; margin-top: 4px;
+            flex-shrink: 0; width: 24px; text-align: center;
         }
         .method-item h4 {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            margin-bottom: 3px;
+            font-family: 'Inter', sans-serif; font-size: 0.95rem; margin-bottom: 3px;
         }
-        .method-item p {
-            font-size: 0.82rem;
-            opacity: 0.85;
-            margin: 0;
-        }
+        .method-item p { font-size: 0.82rem; opacity: 0.85; margin: 0; }
 
-        /* Form controls */
         .donate-form-panel .form-group { margin-bottom: 18px; }
         .donate-form-panel label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: 500;
-            font-size: 0.87rem;
-            color: #fff;
+            display: block; margin-bottom: 7px;
+            font-weight: 500; font-size: 0.87rem; color: #fff;
         }
         .donate-form-panel .helper {
-            font-size: 0.78rem;
-            opacity: 0.75;
-            margin-top: 5px;
-            display: block;
+            font-size: 0.78rem; opacity: 0.75; margin-top: 5px; display: block;
         }
         .donate-form-panel input[type="text"],
         .donate-form-panel input[type="email"],
@@ -260,116 +322,70 @@
         .donate-form-panel input[type="number"],
         .donate-form-panel select,
         .donate-form-panel textarea {
-            width: 100%;
-            padding: 12px 14px;
+            width: 100%; padding: 12px 14px;
             border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.95);
-            font-family: 'Inter', sans-serif;
-            color: #222;
-            font-size: 0.92rem;
+            border-radius: 8px; background: rgba(255, 255, 255, 0.95);
+            font-family: 'Inter', sans-serif; color: #222; font-size: 0.92rem;
             transition: border 0.25s, box-shadow 0.25s;
         }
         .donate-form-panel input:focus,
         .donate-form-panel select:focus,
         .donate-form-panel textarea:focus {
-            outline: none;
-            border-color: var(--mbi-yellow);
+            outline: none; border-color: var(--mbi-yellow);
             box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
         }
         .donate-form-panel textarea { height: 85px; resize: vertical; }
 
         .currency-amount-row {
-            display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 10px;
-            align-items: end;
+            display: grid; grid-template-columns: 120px 1fr;
+            gap: 10px; align-items: end;
         }
         .currency-select {
-            font-weight: 600;
-            font-size: 1rem !important;
-            padding: 12px 10px !important;
+            font-weight: 600; font-size: 1rem !important; padding: 12px 10px !important;
         }
 
-        .amount-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
-        }
+        .amount-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .amount-chips button {
-            flex: 1 1 auto;
-            min-width: 70px;
-            padding: 9px 12px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
+            flex: 1 1 auto; min-width: 70px; padding: 9px 12px;
+            background: rgba(255, 255, 255, 0.12); color: #fff;
             border: 1.5px solid rgba(255, 255, 255, 0.25);
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
+            border-radius: 8px; cursor: pointer;
+            font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85rem;
             transition: all 0.2s;
         }
         .amount-chips button:hover {
-            background: rgba(255, 215, 0, 0.2);
-            border-color: var(--mbi-yellow);
+            background: rgba(255, 215, 0, 0.2); border-color: var(--mbi-yellow);
         }
         .amount-chips button.active {
-            background: var(--mbi-yellow);
-            color: var(--mbi-green);
+            background: var(--mbi-yellow); color: var(--mbi-green);
             border-color: var(--mbi-yellow);
         }
 
         .frequency-toggle {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            background: rgba(0, 0, 0, 0.15);
-            padding: 5px;
-            border-radius: 10px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            background: rgba(0, 0, 0, 0.15); padding: 5px; border-radius: 10px;
         }
         .frequency-toggle input[type="radio"] { display: none; }
         .frequency-toggle label {
-            text-align: center;
-            padding: 11px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin: 0;
-            transition: all 0.2s;
-            color: rgba(255, 255, 255, 0.8);
+            text-align: center; padding: 11px; border-radius: 7px;
+            cursor: pointer; font-weight: 600; font-size: 0.9rem;
+            margin: 0; transition: all 0.2s; color: rgba(255, 255, 255, 0.8);
         }
         .frequency-toggle input[type="radio"]:checked + label {
-            background: var(--mbi-yellow);
-            color: var(--mbi-green);
+            background: var(--mbi-yellow); color: var(--mbi-green);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
 
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
         .btn-pay {
-            width: 100%;
-            padding: 16px;
-            background: var(--mbi-yellow);
-            color: var(--mbi-green);
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 1.05rem;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
+            width: 100%; padding: 16px;
+            background: var(--mbi-yellow); color: var(--mbi-green);
+            font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.05rem;
+            border: none; border-radius: 10px; cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
             margin-top: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
         }
         .btn-pay:hover {
             transform: translateY(-2px);
@@ -378,41 +394,29 @@
         .btn-pay:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
         .btn-secondary-link {
-            display: block;
-            text-align: center;
-            margin-top: 15px;
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.85rem;
-            text-decoration: none;
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-family: inherit;
+            display: block; text-align: center; margin-top: 15px;
+            color: rgba(255, 255, 255, 0.85); font-size: 0.85rem;
+            text-decoration: none; border: none; background: none;
+            cursor: pointer; font-family: inherit;
         }
         .btn-secondary-link:hover {
-            color: var(--mbi-yellow);
-            text-decoration: underline;
+            color: var(--mbi-yellow); text-decoration: underline;
         }
 
         .form-banner {
-            padding: 18px;
-            border-radius: 10px;
-            text-align: center;
-            margin-bottom: 20px;
-            animation: fadeInUp 0.4s ease;
+            padding: 18px; border-radius: 10px; text-align: center;
+            margin-bottom: 20px; animation: fadeInUp 0.4s ease;
         }
         .form-banner i { font-size: 1.9rem; margin-bottom: 8px; display: block; }
         .form-banner h4 { margin: 0 0 5px; font-family: 'Inter', sans-serif; font-size: 1.1rem; }
         .form-banner p { font-size: 0.88rem; margin: 0; opacity: 0.95; }
         .form-banner.success {
             background: rgba(46, 204, 113, 0.22);
-            border: 1px solid #2ecc71;
-            color: #eafff2;
+            border: 1px solid #2ecc71; color: #eafff2;
         }
         .form-banner.error {
             background: rgba(231, 76, 60, 0.22);
-            border: 1px solid #e74c3c;
-            color: #ffe6e3;
+            border: 1px solid #e74c3c; color: #ffe6e3;
         }
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(10px); }
@@ -422,64 +426,80 @@
         .btn-loading { position: relative; pointer-events: none; }
         .btn-loading .btn-text { visibility: hidden; }
         .btn-loading::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 22px; height: 22px;
+            content: ''; position: absolute;
+            top: 50%; left: 50%; width: 22px; height: 22px;
             margin: -11px 0 0 -11px;
             border: 3px solid rgba(10, 92, 54, 0.3);
-            border-top-color: var(--mbi-green);
-            border-radius: 50%;
+            border-top-color: var(--mbi-green); border-radius: 50%;
             animation: spin 0.7s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         .trust-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            margin-top: 25px;
-            flex-wrap: wrap;
-            opacity: 0.8;
+            display: flex; justify-content: center; align-items: center;
+            gap: 20px; margin-top: 25px; flex-wrap: wrap; opacity: 0.8;
         }
         .trust-row span {
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.9);
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            font-size: 0.75rem; color: rgba(255, 255, 255, 0.9);
+            display: flex; align-items: center; gap: 6px;
         }
         .trust-row i { color: var(--mbi-yellow); }
 
-        .final-cta {
-            padding: 70px 20px;
-            text-align: center;
+        /* FIRST SUPPORTERS CLOSING */
+        .first-supporters {
+            padding: 80px 20px; text-align: center;
             background: #fff;
         }
-        .final-cta h2 {
-            font-family: var(--font-heading, 'Merriweather', serif);
-            font-size: 2rem;
-            color: var(--mbi-green);
-            margin-bottom: 12px;
+        .first-supporters h2 {
+            font-family: 'Merriweather', serif; font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+            color: var(--mbi-green); margin-bottom: 16px;
         }
-        .final-cta p {
-            max-width: 600px;
-            margin: 0 auto 25px;
-            color: #666;
-            line-height: 1.6;
+        .first-supporters .quote {
+            font-family: 'Merriweather', serif; font-style: italic;
+            font-size: 1.1rem; color: var(--mbi-green);
+            max-width: 720px; margin: 0 auto 24px; line-height: 1.7;
         }
-        .final-cta a {
-            display: inline-block;
-            padding: 13px 30px;
-            background: var(--mbi-green);
-            color: #fff;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.3s;
+        .first-supporters p {
+            max-width: 700px; margin: 0 auto 24px;
+            color: #555; line-height: 1.7;
         }
-        .final-cta a:hover { background: var(--mbi-green-dark); }
+        .first-supporters .actions {
+            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+        }
+        .first-supporters .actions a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; transition: all 0.25s;
+        }
+        .first-supporters .actions a.primary {
+            background: var(--mbi-green); color: #fff;
+        }
+        .first-supporters .actions a.primary:hover { background: var(--mbi-green-dark); }
+        .first-supporters .actions a.secondary {
+            background: transparent; color: var(--mbi-green);
+            border: 2px solid var(--mbi-green);
+        }
+        .first-supporters .actions a.secondary:hover {
+            background: var(--mbi-green); color: #fff;
+        }
+
+        /* THANK YOU */
+        .thank-you {
+            padding: 40px 20px 60px; text-align: center;
+            background: var(--mbi-cream);
+        }
+        .thank-you h3 {
+            font-family: 'Merriweather', serif; color: var(--mbi-green);
+            font-size: 1.3rem; margin-bottom: 12px;
+        }
+        .thank-you p {
+            max-width: 700px; margin: 0 auto 10px;
+            color: #555; line-height: 1.75;
+        }
+        .thank-you .final {
+            font-weight: 600; color: var(--mbi-green);
+            margin-top: 14px; font-size: 1.05rem;
+        }
 
         @media (max-width: 900px) {
             .donate-grid { grid-template-columns: 1fr; }
@@ -499,12 +519,15 @@
     <div class="top-bar">
         <div class="container">
             <div class="contact-info">
-                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
             </div>
             <div class="social-icons">
                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </div>
@@ -523,6 +546,9 @@
                 <a href="index.html">Home</a>
                 <a href="about.html">About Us</a>
                 <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <a href="get-involved.html">Get Involved</a>
+                <a href="resources.html">Resources</a>
                 <a href="contact.html">Contact Us</a>
                 <a href="donate.html" class="btn btn-primary donate-btn active">Donate <i class="far fa-heart"></i></a>
             </div>
@@ -533,16 +559,67 @@
     <header class="donate-hero">
         <div class="container">
             <div class="badge"><i class="fas fa-shield-alt"></i> Secure Donation</div>
-            <h1>Your Generosity Changes Lives in Uganda</h1>
-            <p>Support our mission with a one-time or monthly gift. Give in UGX, USD or GBP — via Mobile Money, card, or bank transfer.</p>
+            <h1>Your Generosity Can Build Something That Lasts.</h1>
+            <p>Be among the first to build a bridge of mercy. One-time or monthly gifts, in UGX, USD or GBP — via Mobile Money, card, or bank transfer.</p>
         </div>
     </header>
 
-    <!-- Why Give -->
+    <!-- Help Us Begin (honest intro) -->
+    <section class="honest-intro">
+        <div class="container">
+            <h2>Help Us Begin</h2>
+            <p>
+                Every great mission needs people who believe in it before its full potential becomes visible. Mercy Bridge Initiative is at the beginning of its journey.
+            </p>
+            <p>
+                We are establishing the foundations of an organisation dedicated to supporting vulnerable children, strengthening families and creating educational opportunities in Uganda. Your gift can help turn this vision into practical action.
+            </p>
+            <p class="kicker">You do not need to wait until we are established on a large scale. You can help establish us.</p>
+        </div>
+    </section>
+
+    <!-- Where Your Gift Goes -->
+    <section class="where-gift">
+        <div class="wrap">
+            <h2>Where Your Gift Goes</h2>
+            <p class="subtitle">
+                Donations are recorded and allocated according to donor instructions and our approved financial policies. You can choose to support:
+            </p>
+            <div class="gift-grid">
+                <div class="gift-card">
+                    <div class="icon"><i class="fas fa-star"></i></div>
+                    <h3>Where It Is Needed Most</h3>
+                    <p>The greatest needs among our approved priority programmes and their necessary administration, within the approved budget.</p>
+                </div>
+                <div class="gift-card">
+                    <div class="icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>A Specific Programme</h3>
+                    <p>We record designated gifts separately and use them only for the purpose specified.</p>
+                </div>
+                <div class="gift-card">
+                    <div class="icon"><i class="fas fa-child"></i></div>
+                    <h3>Child Sponsorship</h3>
+                    <p>Support a vulnerable child through our Mercy Partners programme once the sponsorship and child-protection arrangements are operational.</p>
+                </div>
+                <div class="gift-card">
+                    <div class="icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Foundational Support</h3>
+                    <p>Help establish the essential systems, facilities and capacity that make MBI effective and sustainable.</p>
+                </div>
+            </div>
+            <div class="disclosure-note">
+                <strong><i class="fas fa-info-circle"></i> Transparency:</strong> We will clearly distinguish programme expenditure from administration and reserves. Our annual financial summary will show the actual proportions allocated to each.
+            </div>
+        </div>
+    </section>
+
+    <!-- Your Donation Makes a Difference (original preserved, subtitle softened) -->
     <section class="why-give">
         <div class="container">
             <h2>Your Donation Makes a Difference</h2>
-            <p class="subtitle">Every shilling, dollar, and pound directly funds our programs for children, women, and families across Uganda.</p>
+            <p class="subtitle">
+                Every gift helps establish our priority programmes and the systems needed to serve vulnerable children and families across Uganda.
+            </p>
 
             <div class="impact-grid">
                 <div class="impact-card">
@@ -552,12 +629,12 @@
                 </div>
                 <div class="impact-card">
                     <i class="fas fa-bowl-food"></i>
-                    <h3>Food & Nutrition</h3>
+                    <h3>Food &amp; Nutrition</h3>
                     <p>Daily meals and nutritional support for vulnerable families and orphans in Kiryandongo.</p>
                 </div>
                 <div class="impact-card">
                     <i class="fas fa-stethoscope"></i>
-                    <h3>Health & Wellness</h3>
+                    <h3>Health &amp; Wellness</h3>
                     <p>Medical outreach, hygiene kits, and awareness campaigns in rural Ugandan communities.</p>
                 </div>
                 <div class="impact-card">
@@ -569,7 +646,51 @@
         </div>
     </section>
 
-    <!-- Donation Section -->
+    <!-- Become a Founding Supporter -->
+    <section class="founding-supporter">
+        <div class="wrap">
+            <h2>Become a Founding Supporter</h2>
+            <p class="lead">
+                The first supporters of MBI help lay the foundations of a long-term charitable mission. Your contribution may support:
+            </p>
+            <div class="founding-list">
+                <ul>
+                    <li><i class="fas fa-circle"></i><span>Establishing and equipping priority programmes</span></li>
+                    <li><i class="fas fa-circle"></i><span>Educational assistance for vulnerable children</span></li>
+                    <li><i class="fas fa-circle"></i><span>Systems for responsible programme delivery</span></li>
+                    <li><i class="fas fa-circle"></i><span>Partnerships with churches and charitable organisations</span></li>
+                    <li><i class="fas fa-circle"></i><span>Stronger accountability and financial management</span></li>
+                    <li><i class="fas fa-circle"></i><span>Preparing future programmes</span></li>
+                </ul>
+                <p class="closing">
+                    Every size of gift is welcome. A small gift given faithfully can help build something meaningful.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Promise to You -->
+    <section class="promise-section">
+        <div class="wrap">
+            <h2>Our Promise to You</h2>
+            <p class="lead">Giving is an act of trust, and we take it seriously.</p>
+            <div class="promise-list">
+                <ul>
+                    <li><i class="fas fa-check"></i><span>Your designated gift will be used for the programme you select.</span></li>
+                    <li><i class="fas fa-check"></i><span>Your donation will be recorded.</span></li>
+                    <li><i class="fas fa-check"></i><span>Expenditure will follow our approval procedures.</span></li>
+                    <li><i class="fas fa-check"></i><span>We will keep financial records.</span></li>
+                    <li><i class="fas fa-check"></i><span>We will report on programme progress.</span></li>
+                    <li><i class="fas fa-check"></i><span>We will communicate honestly about challenges and achievements.</span></li>
+                </ul>
+            </div>
+            <p class="closing">
+                We do not promise what we cannot deliver. We promise to work faithfully with the resources entrusted to us.
+            </p>
+        </div>
+    </section>
+
+    <!-- Donation Section (form preserved, info panel updated) -->
     <section class="donate-section">
         <div class="container">
             <div class="donate-grid">
@@ -577,34 +698,43 @@
                 <!-- Info panel -->
                 <aside class="donate-info">
                     <h3><i class="fas fa-heart"></i> Ways to Give</h3>
-                    <p>Choose the method that works best for you. All payments are processed securely by Flutterwave.</p>
+                    <p>One-time donation, monthly donation, bank transfer, mobile money and approved in-kind contributions. Choose what works best for you.</p>
 
                     <div class="method-item">
                         <i class="fas fa-mobile-screen-button"></i>
                         <div>
                             <h4>Mobile Money (Uganda)</h4>
-                            <p>MTN MoMo & Airtel Money — instant, in UGX.</p>
+                            <p>MTN MoMo &amp; Airtel Money — instant, in UGX.<br>
+                            <em>[NUMBER AND REGISTERED NAME]</em></p>
                         </div>
                     </div>
                     <div class="method-item">
                         <i class="fas fa-credit-card"></i>
                         <div>
                             <h4>Card Payment</h4>
-                            <p>Visa, Mastercard, Verve — in UGX, USD or GBP.</p>
+                            <p>Visa, Mastercard, Verve — in UGX, USD or GBP.<br>
+                            Processed securely by Flutterwave.</p>
                         </div>
                     </div>
                     <div class="method-item">
                         <i class="fas fa-building-columns"></i>
                         <div>
                             <h4>Bank Transfer</h4>
-                            <p>Local and international wire options.</p>
+                            <p>
+                                Account name: <em>Mercy Bridge Initiative (MBI) Limited</em><br>
+                                Bank: <em>[BANK NAME]</em><br>
+                                Account number: <em>[ACCOUNT NUMBER]</em><br>
+                                SWIFT code: <em>[SWIFT CODE]</em><br>
+                                Currency: <em>[CURRENCY]</em>
+                            </p>
                         </div>
                     </div>
                     <div class="method-item">
                         <i class="fas fa-hand-holding-heart"></i>
                         <div>
                             <h4>In-Kind Donations</h4>
-                            <p>Clothing, books, food, and school supplies are welcome.</p>
+                            <p>Clothing, books, food, and school supplies are welcome.<br>
+                            For other giving arrangements, please <a href="contact.html" style="color: var(--mbi-yellow);">contact us</a>.</p>
                         </div>
                     </div>
 
@@ -699,12 +829,33 @@
         </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="final-cta">
+    <!-- To Our First Supporters (closing) -->
+    <section class="first-supporters">
         <div class="container">
-            <h2>Have Questions About Giving?</h2>
-            <p>Our team is happy to help you find the best way to support the mission in Uganda.</p>
-            <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <h2>To Our First Supporters</h2>
+            <p class="quote">
+                "I was there when Mercy Bridge Initiative was just beginning. I helped build the foundation."
+            </p>
+            <p>
+                Your support can help turn a vision into a working organisation, a programme into practical service and a child's hope into an opportunity. Do not underestimate what your generosity can begin.
+            </p>
+            <div class="actions">
+                <a href="#donationForm" class="primary"><i class="fas fa-heart"></i> Make a Donation</a>
+                <a href="contact.html" class="secondary"><i class="fas fa-envelope"></i> Contact Us About Partnership</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thank You -->
+    <section class="thank-you">
+        <div class="container">
+            <h3>Thank You</h3>
+            <p>
+                Every gift is an expression of trust. We will acknowledge every donation and provide a receipt within seven days, subject to having your contact information and confirmation of payment.
+            </p>
+            <p class="final">
+                Thank you for believing that mercy can change lives.
+            </p>
         </div>
     </section>
 
@@ -728,12 +879,13 @@
 
         /* =========================================================
            CONFIG — REPLACE THESE WITH YOUR OWN VALUES
+           ⚠️ SECURITY: Rotate your Web3Forms key after deploying.
            ========================================================= */
         var CONFIG = {
-            FLW_PUBLIC_KEY: 'FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxxxxx-X', // ← Replace with your Flutterwave public key
+            FLW_PUBLIC_KEY: 'FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxxxxx-X',
             FALLBACK_EMAIL: 'info@mercybridgeinitiative.org',
-            FORM_ENDPOINT: 'https://api.web3forms.com/submit',  // Web3Forms
-            ACCESS_KEY: 'e9b2f323-61f0-477b-a1b4-505ebd2d871c', // Web3Forms public key
+            FORM_ENDPOINT: 'https://api.web3forms.com/submit',
+            ACCESS_KEY: 'e9b2f323-61f0-477b-a1b4-505ebd2d871c',
             ORG_NAME: 'Mercy Bridge Initiative'
         };
 
@@ -826,7 +978,6 @@
             successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        /* ---------- Submit → Flutterwave checkout ---------- */
         form.addEventListener('submit', function (e) {
             e.preventDefault();
 
@@ -888,7 +1039,6 @@
             }
         });
 
-        /* ---------- Handle Flutterwave success → Web3Forms receipt ---------- */
         function handleFlwSuccess(flwResponse, donor) {
             var payload = {
                 access_key: CONFIG.ACCESS_KEY,
@@ -916,7 +1066,6 @@
                         donor.amount + ' was received. A confirmation email is on its way.');
         }
 
-        /* ---------- On redirect back from Flutterwave (?flw=1) ---------- */
         (function handleFlwReturn() {
             var params = new URLSearchParams(window.location.search);
             if (params.get('flw') !== '1') return;
@@ -939,7 +1088,6 @@
             }
         })();
 
-        /* ---------- Fallback: expression of interest → Web3Forms ---------- */
         fallbackBtn.addEventListener('click', function () {
             var err = validate();
             if (err) return showError(err);
