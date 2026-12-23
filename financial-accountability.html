@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Accountability | Mercy Bridge Initiative</title>
+    <meta name="description" content="Your trust deserves accountability. See how MBI records, authorises and reports on every donation.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .fin-wrap { max-width: 900px; margin: 0 auto; }
+        .fin-wrap h2 {
+            font-family: 'Merriweather', serif; color: var(--primary-green);
+            font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 18px;
+        }
+        .fin-wrap p { color: var(--text-light); line-height: 1.8; margin-bottom: 14px; }
+
+        .fin-list {
+            background: var(--white);
+            padding: 30px 36px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-left: 5px solid var(--primary-green);
+            margin: 20px 0 30px;
+        }
+        .fin-list ul { list-style: none; padding: 0; margin: 0; }
+        .fin-list li {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 10px 0; font-size: 0.97rem; color: var(--text-light);
+            border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.65;
+        }
+        .fin-list li:last-child { border-bottom: none; }
+        .fin-list li i { color: var(--accent-yellow); margin-top: 4px; font-size: 0.85rem; flex-shrink: 0; }
+
+        .report-list {
+            background: rgba(244, 196, 48, 0.1);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 24px 30px;
+            border-radius: 10px;
+            margin: 20px 0 30px;
+        }
+        .report-list h3 {
+            font-family: 'Merriweather', serif; color: var(--primary-green);
+            font-size: 1.05rem; margin-bottom: 12px;
+        }
+        .report-list ul { list-style: none; padding: 0; margin: 0; }
+        .report-list li {
+            padding: 6px 0; font-size: 0.95rem; color: #5a4700;
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .report-list li i { color: #b58d18; margin-top: 4px; font-size: 0.75rem; flex-shrink: 0; }
+
+        .fin-callout {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-left: 5px solid var(--accent-red);
+            margin: 30px 0;
+        }
+        .fin-callout p { margin: 0; font-weight: 600; color: var(--primary-green); font-size: 1.05rem; }
+
+        .fin-cta {
+            background: var(--primary-green);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .fin-cta h2 {
+            color: #fff; font-family: 'Merriweather', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 14px;
+        }
+        .fin-cta p {
+            max-width: 700px; margin: 0 auto 26px;
+            opacity: 0.95; line-height: 1.75;
+        }
+        .fin-cta a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px; border-radius: 8px;
+            background: var(--accent-yellow); color: var(--primary-green);
+            text-decoration: none; font-weight: 700;
+            transition: background 0.25s;
+        }
+        .fin-cta a:hover { background: #fff; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
+                <a href="resources.html">Resources</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="mbi-page-hero">
+        <div class="container">
+            <h1>Financial Accountability</h1>
+            <p>Your trust deserves accountability.</p>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="fin-wrap">
+
+                <h2>Why It Matters</h2>
+                <p>
+                    At Mercy Bridge Initiative, we believe that every donation represents someone's generosity, sacrifice and hope.
+                </p>
+                <p>
+                    We therefore consider financial accountability a <strong>Christian responsibility</strong> and an essential part of our charitable mission. We are committed to ensuring that every shilling and every dollar entrusted to us is properly recorded, authorised and accounted for.
+                </p>
+
+                <h2 style="margin-top: 50px;">How We Manage Donations</h2>
+                <div class="fin-list">
+                    <ul>
+                        <li><i class="fas fa-check"></i><span>Every donation is recorded.</span></li>
+                        <li><i class="fas fa-check"></i><span>Designated gifts are identified and recorded separately according to the programme selected by the donor.</span></li>
+                        <li><i class="fas fa-check"></i><span>Expenditure is supported by appropriate documentation, including receipts and invoices.</span></li>
+                        <li><i class="fas fa-check"></i><span>Purchases and spending follow our committee approval procedures.</span></li>
+                        <li><i class="fas fa-check"></i><span>Bank transactions require authorised signatories.</span></li>
+                        <li><i class="fas fa-check"></i><span>Financial records are maintained for accountability and reporting.</span></li>
+                    </ul>
+                </div>
+
+                <h2 style="margin-top: 50px;">Our Financial Reporting</h2>
+                <p>We intend to publish:</p>
+                <div class="report-list">
+                    <h3><i class="fas fa-file-alt" style="color: var(--primary-green);"></i> Documents We Will Publish</h3>
+                    <ul>
+                        <li><i class="fas fa-circle"></i><span>Approved annual budgets</span></li>
+                        <li><i class="fas fa-circle"></i><span>Six-monthly financial summaries</span></li>
+                        <li><i class="fas fa-circle"></i><span>Annual financial reports</span></li>
+                        <li><i class="fas fa-circle"></i><span>Programme-specific reports</span></li>
+                        <li><i class="fas fa-circle"></i><span>Independent financial examination or audit when applicable and available</span></li>
+                    </ul>
+                </div>
+                <p>
+                    As a developing organisation, we will publish financial information as reporting periods are completed. <strong>We will never publish figures suggesting that funds have been received or spent when this has not happened.</strong>
+                </p>
+
+                <h2 style="margin-top: 50px;">How Donors Can Receive Reports</h2>
+                <p>
+                    If you support a designated programme, you can request information about how your gift has been used. We will provide available programme updates and financial information in a clear and understandable format.
+                </p>
+
+                <h2 style="margin-top: 50px;">Our Commitment to Stewardship</h2>
+                <p>
+                    We do not believe that transparency weakens a charitable organisation. <strong>We believe it strengthens it.</strong>
+                </p>
+                <p>
+                    We welcome questions from donors, churches, partners and members of the public. If you would like clarification about a donation or our financial procedures, please contact us.
+                </p>
+
+                <div class="fin-callout">
+                    <p>
+                        Your generosity matters. We are committed to treating it with the respect it deserves.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="fin-cta">
+        <div class="container">
+            <h2>Questions About Our Finances?</h2>
+            <p>We welcome questions from donors, partners and the public. Get in touch with our team.</p>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
