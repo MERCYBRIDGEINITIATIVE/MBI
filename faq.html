@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions | Mercy Bridge Initiative</title>
+    <meta name="description" content="Answers about MBI's work, donations, child sponsorship, registration and partnerships in Uganda.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .faq-list { max-width: 850px; margin: 0 auto; }
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary-green);
+            overflow: hidden;
+        }
+        .faq-item summary {
+            padding: 22px 26px;
+            cursor: pointer;
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            color: var(--primary-green);
+            font-weight: 700;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            transition: background 0.2s;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: '\f067';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--accent-yellow);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: transform 0.25s;
+        }
+        .faq-item[open] summary::after {
+            content: '\f068';
+        }
+        .faq-item summary:hover { background: rgba(10, 92, 54, 0.04); }
+        .faq-item .faq-answer {
+            padding: 0 26px 22px;
+            color: var(--text-light);
+            line-height: 1.75;
+            font-size: 0.97rem;
+        }
+        .faq-item .faq-answer p { margin-bottom: 10px; }
+        .faq-item .faq-answer p:last-child { margin-bottom: 0; }
+
+        .faq-cta {
+            max-width: 850px;
+            margin: 50px auto 0;
+            background: var(--primary-green);
+            color: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .faq-cta h3 {
+            color: #fff;
+            font-family: 'Merriweather', serif;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        .faq-cta p {
+            max-width: 600px;
+            margin: 0 auto 20px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+        .faq-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            background: var(--accent-yellow);
+            color: var(--primary-green);
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .faq-cta a:hover { background: #fff; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
+                <a href="resources.html">Resources</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <header class="page-hero">
+        <div class="container">
+            <h1>Frequently Asked Questions</h1>
+            <p>Answers about MBI's work, donations, child sponsorship and partnerships.</p>
+        </div>
+    </header>
+
+    <!-- FAQ -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>Is Mercy Bridge Initiative a Christian organisation?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. MBI is founded on Christian principles, and our faith motivates our commitment to compassion and service. However, assistance is available to everyone who qualifies for our programmes, regardless of religious belief.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is MBI already fully operational?</summary>
+                    <div class="faq-answer">
+                        <p>MBI is in its foundation-building stage. We are establishing our governance structures, preparing priority programmes and mobilising resources. We will clearly identify which activities are operational and which are planned.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Why should I donate to a new organisation?</summary>
+                    <div class="faq-answer">
+                        <p>Every established organisation once had a beginning. Supporting MBI now gives you an opportunity to help establish a charitable organisation with a long-term commitment to serving vulnerable children and families. We recognise that trust must be earned. That is why we emphasise transparent financial management, accountable leadership and honest reporting.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I choose where my donation goes?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. You can designate your gift to an approved programme. Designated contributions are recorded and used only for their intended purpose.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What happens if the programme I support is fully funded?</summary>
+                    <div class="faq-answer">
+                        <p>We will contact you and ask whether you would prefer your contribution to be redirected, held or returned, in accordance with our approved policy.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Does MBI use donations for administration?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. Responsible administration is necessary to operate programmes effectively. We keep operating costs as low as reasonably possible and disclose our actual financial allocations in our financial reports.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Will I receive a report?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. We are committed to providing donors with programme updates and financial summaries. Donors supporting designated programmes will receive relevant reports.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I sponsor a child?</summary>
+                    <div class="faq-answer">
+                        <p>We are developing Mercy Partners, our child sponsorship programme. Sponsorship will begin once the required safeguarding and programme-management procedures are in place.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is MBI legally registered?</summary>
+                    <div class="faq-answer">
+                        <!-- ⚠️ RECONCILE THIS ANSWER BEFORE PUBLISHING. Currently contradicts impact.html (says Completed) -->
+                        <p>MBI is a company limited by guarantee without share capital, registered with the Uganda Registration Services Bureau (URSB). We will publish the incorporation certificate and registration details on our Resources page once finalised.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Are donations tax-deductible?</summary>
+                    <div class="faq-answer">
+                        <p>This depends on the applicable tax laws and MBI's confirmed tax status. Please contact us for clarification before claiming a tax deduction.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can churches and international organisations partner with MBI?</summary>
+                    <div class="faq-answer">
+                        <p>Absolutely. We welcome conversations with churches, charities, businesses and other organisations interested in supporting our mission.</p>
+                    </div>
+                </details>
+
+            </div>
+
+            <div class="faq-cta">
+                <h3>Have Another Question?</h3>
+                <p>If you couldn't find what you were looking for, send us a message and we'll get back to you.</p>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Ask Us Another Question</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
