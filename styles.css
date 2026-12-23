@@ -486,6 +486,43 @@ textarea:focus-visible {
     justify-content: center;
   }
 
+  /* Container layout: logo left, hamburger right */
+  .navbar .container {
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Brand stays first (left) */
+  .nav-brand {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  /* Hamburger moves to right */
+  .nav-toggle-label {
+    order: 2;
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Slightly smaller brand so it fits beside hamburger */
+  .nav-brand img {
+    height: 46px;
+    width: 46px;
+    object-fit: contain;
+  }
+  .nav-brand-text h1 {
+    font-size: 0.95rem;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  .nav-brand-text p {
+    font-size: 0.72rem;
+  }
+
   /* Hide the desktop nav-links by default */
   .nav-links {
     display: none;
@@ -504,6 +541,7 @@ textarea:focus-visible {
     overflow-y: auto;
     white-space: normal;
     z-index: 999;
+    order: 3;
   }
 
   /* Show when checkbox checked */
@@ -547,12 +585,6 @@ textarea:focus-visible {
     text-align: center;
     width: 100%;
   }
-
-  .navbar .container {
-    justify-content: flex-start;
-    gap: 10px;
-  }
-  .nav-brand { flex-grow: 1; }
 
   /* Other mobile tweaks */
   .top-bar .contact-info { display: none; }
