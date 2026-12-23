@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resources | Mercy Bridge Initiative</title>
+    <meta name="description" content="Key documents, reports and learning materials about Mercy Bridge Initiative — Strategic Plan, policies, partnership documents and more.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -16,14 +17,20 @@
             transition: transform 0.2s;
         }
         .resource-item:hover { transform: translateX(5px); }
+        .resource-item.coming-soon { border-left-color: #bbb; opacity: 0.85; }
         .resource-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
         .resource-info p { color: var(--text-light); font-size: 0.9rem; }
         .resource-download {
             background: rgba(10, 92, 54, 0.1); color: var(--primary-green);
             padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
             display: flex; align-items: center; gap: 8px; transition: all 0.3s;
+            white-space: nowrap;
         }
         .resource-download:hover { background: var(--primary-green); color: var(--white); }
+        .resource-download.coming {
+            background: rgba(0,0,0,0.06); color: #777; cursor: default;
+        }
+        .resource-download.coming:hover { background: rgba(0,0,0,0.06); color: #777; }
         @media (max-width: 768px) {
             .resource-item { flex-direction: column; align-items: flex-start; gap: 15px; }
         }
@@ -35,13 +42,15 @@
     <div class="top-bar">
         <div class="container">
             <div class="contact-info">
-                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
                 <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
             </div>
             <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </div>
@@ -49,6 +58,10 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
             <div class="nav-brand">
                 <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
                 <div class="nav-brand-text">
@@ -61,7 +74,17 @@
                 <a href="about.html">About Us</a>
                 <a href="programs.html">Our Programs</a>
                 <a href="impact.html">Our Impact</a>
-                <a href="get-involved.html">Get Involved</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
                 <a href="resources.html" class="active">Resources</a>
                 <a href="contact.html">Contact Us</a>
                 <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
@@ -107,7 +130,7 @@
                 <!-- Doc 3 -->
                 <div class="resource-item">
                     <div class="resource-info">
-                        <h3>Policies & Guidelines</h3>
+                        <h3>Policies &amp; Guidelines</h3>
                         <p>Governance framework, Beneficiary Selection Policy, and Integrity Safeguards.</p>
                     </div>
                     <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> View Documents</a>
@@ -116,7 +139,7 @@
                 <!-- Doc 4 -->
                 <div class="resource-item">
                     <div class="resource-info">
-                        <h3>Research & Publications</h3>
+                        <h3>Research &amp; Publications</h3>
                         <p>Community needs assessment reports for Kiryandongo District (Coming 2027).</p>
                     </div>
                     <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> View Documents</a>
@@ -129,6 +152,24 @@
                         <p>MoU templates, partnership guidelines, and donor readiness checklists.</p>
                     </div>
                     <a href="#" class="resource-download"><i class="fas fa-file-pdf"></i> Download PDF</a>
+                </div>
+
+                <!-- Doc 6 — Child Safeguarding (link out) -->
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h3>Child Safeguarding</h3>
+                        <p>Our safeguarding commitments, code of conduct and how to report a concern.</p>
+                    </div>
+                    <a href="child-safeguarding.html" class="resource-download"><i class="fas fa-shield-alt"></i> Read Policy</a>
+                </div>
+
+                <!-- Doc 7 — Financial Accountability (link out) -->
+                <div class="resource-item">
+                    <div class="resource-info">
+                        <h3>Financial Accountability</h3>
+                        <p>How we manage donations, our reporting commitments and transparency practices.</p>
+                    </div>
+                    <a href="financial-accountability.html" class="resource-download"><i class="fas fa-file-invoice-dollar"></i> Read More</a>
                 </div>
             </div>
         </div>
