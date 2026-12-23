@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercy Partners — Child Sponsorship | Mercy Bridge Initiative</title>
+    <meta name="description" content="One child. One opportunity. A future filled with hope. Learn about Mercy Partners, MBI's child sponsorship programme in Uganda.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .mp-hero {
+            background: linear-gradient(rgba(10, 92, 54, 0.9), rgba(10, 92, 54, 0.9)),
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop') center/cover;
+            padding: 90px 20px;
+            color: #fff;
+            text-align: center;
+        }
+        .mp-hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 14px; line-height: 1.2; }
+        .mp-hero .tagline {
+            font-family: 'Merriweather', serif; font-style: italic;
+            font-size: 1.15rem; opacity: 0.95; margin-top: 8px;
+        }
+
+        .mp-section { padding: 70px 20px; }
+        .mp-section.alt { background: var(--bg-light); }
+        .mp-wrap { max-width: 900px; margin: 0 auto; }
+        .mp-wrap h2 {
+            font-family: 'Merriweather', serif; color: var(--primary-green);
+            font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 18px;
+        }
+        .mp-wrap p { color: var(--text-light); line-height: 1.8; margin-bottom: 14px; }
+
+        .mp-list { list-style: none; padding: 0; margin: 16px 0; }
+        .mp-list li {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 8px 0; color: var(--text-light); line-height: 1.65;
+        }
+        .mp-list li i { color: var(--accent-yellow); margin-top: 4px; font-size: 0.8rem; flex-shrink: 0; }
+
+        .mp-callout {
+            background: var(--white); padding: 24px 28px;
+            border-radius: 12px; border-left: 5px solid var(--primary-green);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            margin: 20px 0;
+        }
+        .mp-callout p { margin: 0; color: var(--text-light); font-style: italic; }
+
+        .mp-commit {
+            background: rgba(244, 196, 48, 0.15);
+            border-left: 5px solid var(--accent-yellow);
+            padding: 22px 26px; border-radius: 12px; margin-top: 24px;
+        }
+        .mp-commit p { margin: 0; font-weight: 600; color: var(--primary-green); }
+
+        .mp-actions {
+            display: flex; gap: 14px; flex-wrap: wrap;
+            justify-content: center; margin-top: 40px;
+        }
+        .mp-actions a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; transition: all 0.25s;
+        }
+        .mp-actions a.primary { background: var(--primary-green); color: #fff; }
+        .mp-actions a.primary:hover { background: var(--primary-green-dark); }
+        .mp-actions a.secondary {
+            background: transparent; color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+        .mp-actions a.secondary:hover { background: var(--primary-green); color: #fff; }
+
+        .mp-cta {
+            background: var(--primary-green); color: #fff;
+            padding: 70px 20px; text-align: center;
+        }
+        .mp-cta h2 {
+            color: #fff; font-family: 'Merriweather', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 14px;
+        }
+        .mp-cta p {
+            max-width: 700px; margin: 0 auto 26px;
+            color: #fff; opacity: 0.95; line-height: 1.75;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <a href="get-involved.html">Get Involved</a>
+                <a href="resources.html">Resources</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="mp-hero">
+        <div class="container">
+            <h1>Mercy Partners</h1>
+            <p class="tagline">One child. One opportunity. A future filled with hope.</p>
+            <p style="max-width: 700px; margin: 16px auto 0; opacity: 0.95; line-height: 1.7;">A child sponsorship programme.</p>
+        </div>
+    </header>
+
+    <!-- Why It Matters -->
+    <section class="mp-section">
+        <div class="mp-wrap">
+            <h2>Why It Matters</h2>
+            <p>Every child deserves an opportunity to learn, grow and discover their potential. But for many vulnerable children, financial difficulties can prevent them from receiving the education and support they need.</p>
+            <p>Through Mercy Partners, we hope to connect compassionate individuals, families, churches and organisations with children who need assistance. Our vision is for a child to receive consistent educational and welfare support through a committed sponsor.</p>
+        </div>
+    </section>
+
+    <!-- What Is Mercy Partners? -->
+    <section class="mp-section alt">
+        <div class="mp-wrap">
+            <h2>What Is Mercy Partners?</h2>
+            <p>Mercy Partners is our child sponsorship initiative. A sponsor contributes regularly towards the needs of an individual child or a group of children. Depending on the approved arrangement, support may cover:</p>
+            <ul class="mp-list">
+                <li><i class="fas fa-circle"></i><span>School fees</span></li>
+                <li><i class="fas fa-circle"></i><span>School materials and supplies</span></li>
+                <li><i class="fas fa-circle"></i><span>Educational requirements</span></li>
+                <li><i class="fas fa-circle"></i><span>Meals and welfare support</span></li>
+                <li><i class="fas fa-circle"></i><span>Other approved educational needs</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- How Children Are Selected -->
+    <section class="mp-section">
+        <div class="mp-wrap">
+            <h2>How Children Are Selected</h2>
+            <p>Children will be identified using transparent criteria that consider:</p>
+            <ul class="mp-list">
+                <li><i class="fas fa-circle"></i><span>Financial vulnerability</span></li>
+                <li><i class="fas fa-circle"></i><span>Educational need</span></li>
+                <li><i class="fas fa-circle"></i><span>Family circumstances</span></li>
+                <li><i class="fas fa-circle"></i><span>Willingness of the parent or guardian to participate</span></li>
+                <li><i class="fas fa-circle"></i><span>Other relevant safeguarding considerations</span></li>
+            </ul>
+            <p>Selection will be handled through an approved process involving MBI representatives and appropriate community stakeholders. <strong>No child will be selected through favouritism.</strong></p>
+        </div>
+    </section>
+
+    <!-- How Sponsors Receive Updates -->
+    <section class="mp-section alt">
+        <div class="mp-wrap">
+            <h2>How Sponsors Receive Updates</h2>
+            <ul class="mp-list">
+                <li><i class="fas fa-circle"></i><span>Termly educational updates</span></li>
+                <li><i class="fas fa-circle"></i><span>Attendance and academic progress where available</span></li>
+                <li><i class="fas fa-circle"></i><span>Photographs where appropriate consent has been obtained</span></li>
+                <li><i class="fas fa-circle"></i><span>An annual progress report</span></li>
+            </ul>
+            <p>Communication will be managed through MBI to protect children's privacy and safety. <strong>Sponsors will not contact children privately.</strong></p>
+        </div>
+    </section>
+
+    <!-- If Sponsorship Stops -->
+    <section class="mp-section">
+        <div class="mp-wrap">
+            <h2>If Sponsorship Stops</h2>
+            <p>We recognise that circumstances can change. Where a sponsor discontinues support, MBI will assess the child's immediate needs and explore available support arrangements. We will make reasonable efforts to avoid disruption to an ongoing school term, subject to available resources.</p>
+        </div>
+    </section>
+
+    <!-- Our Commitment to Every Child -->
+    <section class="mp-section alt">
+        <div class="mp-wrap">
+            <h2>Our Commitment to Every Child</h2>
+            <div class="mp-callout">
+                <p>We believe children must never become fundraising objects. Their dignity, safety, education and wellbeing come first. All sponsorship activities will operate under our child safeguarding procedures.</p>
+            </div>
+            <p style="text-align: center; margin-top: 20px;">
+                <a href="child-safeguarding.html" style="color: var(--primary-green); font-weight: 600;">
+                    Read our Child Safeguarding commitments <i class="fas fa-arrow-right"></i>
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Become a Mercy Partner -->
+    <section class="mp-cta">
+        <div class="container">
+            <h2>Become a Mercy Partner</h2>
+            <p>Your support could help a child continue their education and look towards a brighter future. Join us in building opportunities for children who need someone to believe in them.</p>
+            <div class="mp-actions">
+                <a href="contact.html" class="secondary" style="background: transparent; color: #fff; border-color: #fff;">
+                    <i class="fas fa-envelope"></i> Enquire About Child Sponsorship
+                </a>
+                <a href="donate.html" class="primary" style="background: var(--accent-yellow); color: var(--primary-green);">
+                    <i class="fas fa-heart"></i> Support Children's Education
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
