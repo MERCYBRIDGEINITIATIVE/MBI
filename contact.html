@@ -48,7 +48,7 @@
             align-items: flex-start;
         }
         .info-item i {
-            color: var(--accent-yellow, #ffd700);
+            color: var(--accent-yellow);
             font-size: 1.2rem;
             margin-top: 5px;
             flex-shrink: 0;
@@ -56,12 +56,12 @@
             text-align: center;
         }
         .info-item h4 {
-            font-family: var(--font-body, 'Inter', sans-serif);
+            font-family: var(--font-body);
             font-size: 1rem;
             margin-bottom: 5px;
         }
         .info-item p {
-            color: var(--text-light, rgba(255,255,255,0.85));
+            color: rgba(255,255,255,0.85);
             font-size: 0.9rem;
             line-height: 1.5;
             margin: 0;
@@ -72,7 +72,7 @@
             transition: color 0.2s;
         }
         .info-item p a:hover {
-            color: var(--accent-yellow, #ffd700);
+            color: var(--accent-yellow);
         }
 
         .form-group { margin-bottom: 20px; }
@@ -89,7 +89,7 @@
             padding: 12px 15px;
             border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: 8px;
-            font-family: var(--font-body, 'Inter', sans-serif);
+            font-family: var(--font-body);
             font-size: 0.95rem;
             background: rgba(255, 255, 255, 0.95);
             color: #222;
@@ -98,7 +98,7 @@
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: var(--accent-yellow, #ffd700);
+            border-color: var(--accent-yellow);
             box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
         }
         .form-group textarea {
@@ -106,7 +106,6 @@
             resize: vertical;
         }
 
-        /* ---------- Success & Error banners ---------- */
         .form-success, .form-error {
             padding: 20px;
             border-radius: 10px;
@@ -131,7 +130,7 @@
         }
         .form-success h4, .form-error h4 {
             margin-bottom: 5px;
-            font-family: var(--font-body, 'Inter', sans-serif);
+            font-family: var(--font-body);
             color: #fff;
         }
         .form-success p, .form-error p {
@@ -144,7 +143,6 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* ---------- Loading spinner on button ---------- */
         .btn-loading { position: relative; pointer-events: none; opacity: 0.85; }
         .btn-loading .btn-text { visibility: hidden; }
         .btn-loading::after {
@@ -168,23 +166,30 @@
 </head>
 <body>
 
-    <!-- ==================== TOP BAR ==================== -->
+    <!-- Top Bar -->
     <div class="top-bar">
         <div class="container">
             <div class="contact-info">
-                <span><i class="fas fa-map-marker-alt"></i> Bweyale Town, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
             </div>
             <div class="social-icons">
                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </div>
 
-    <!-- ==================== NAVBAR ==================== -->
+    <!-- Navbar -->
     <nav class="navbar">
         <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
             <div class="nav-brand">
                 <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
                 <div class="nav-brand-text">
@@ -196,13 +201,26 @@
                 <a href="index.html">Home</a>
                 <a href="about.html">About Us</a>
                 <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
+                <a href="resources.html">Resources</a>
                 <a href="contact.html" class="active">Contact Us</a>
                 <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
             </div>
         </div>
     </nav>
 
-    <!-- ==================== PAGE HERO ==================== -->
+    <!-- Page Hero -->
     <header class="page-hero">
         <div class="container">
             <h1>Contact Us</h1>
@@ -210,7 +228,7 @@
         </div>
     </header>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
+    <!-- Main Content -->
     <section class="section" style="background: var(--bg-light);">
         <div class="container">
             <div class="contact-wrapper">
@@ -250,32 +268,39 @@
                             <p>Mon – Fri: 8:00 AM – 5:00 PM</p>
                         </div>
                     </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Child Safeguarding Concerns</h4>
+                            <p>
+                                Name: <em>[SAFEGUARDING OFFICER NAME]</em><br>
+                                Email: <em>[OFFICIAL EMAIL]</em><br>
+                                Phone: <em>[OFFICIAL TELEPHONE]</em><br>
+                                <span style="display:block; margin-top:8px; font-size:0.8rem; opacity:0.8;">
+                                    If a child is in immediate danger, contact the police on <strong>999</strong> or <strong>112</strong>, or the Sauti child helpline on <strong>116</strong>.
+                                </span>
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Right Panel: Form -->
                 <div class="contact-form-panel">
                     <h3><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
 
-                    <!-- Success Banner -->
                     <div id="formSuccess" class="form-success" style="display:none;" role="status" aria-live="polite">
                         <i class="fas fa-check-circle"></i>
                         <h4>Message Sent Successfully!</h4>
                         <p>Thank you for reaching out. We'll get back to you shortly at the email you provided.</p>
                     </div>
 
-                    <!-- Error Banner -->
                     <div id="formError" class="form-error" style="display:none;" role="alert" aria-live="assertive">
                         <i class="fas fa-exclamation-circle"></i>
                         <h4>Message could not be sent</h4>
                         <p id="formErrorText">Your message could not be sent. Please try again or email us directly at info@mercybridgeinitiative.org.</p>
                     </div>
 
-                    <!--
-                        Web3Forms integration.
-                        - access_key is the public key (safe to expose)
-                        - redirect is where the user lands after a successful native submit
-                        - Web3Forms automatically sets Reply-To to the sender's email
-                    -->
                     <form id="contactForm"
                           action="https://api.web3forms.com/submit"
                           method="POST">
@@ -284,7 +309,6 @@
                         <input type="hidden" name="subject" value="New message from MBI website">
                         <input type="hidden" name="from_name" value="Mercy Bridge Initiative">
                         <input type="hidden" name="redirect" value="https://www.mercybridgeinitiative.org/contact.html?sent=1">
-                        <!-- Honeypot field: bots will fill this in, humans won't see it -->
                         <input type="checkbox" name="botcheck" class="hidden" style="display:none">
 
                         <div class="form-group">
@@ -313,7 +337,7 @@
         </div>
     </section>
 
-    <!-- ==================== FOOTER ==================== -->
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
@@ -324,25 +348,22 @@
 
     <script src="main.js"></script>
 
-    <!-- ==================== CONTACT FORM LOGIC (Web3Forms) ==================== -->
+    <!-- Contact form logic (Web3Forms) -->
     <script>
     (function () {
         'use strict';
 
-        /* ---------- CONFIG ---------- */
         var AJAX_ENDPOINT  = 'https://api.web3forms.com/submit';
         var ACCESS_KEY     = 'e9b2f323-61f0-477b-a1b4-505ebd2d871c';
         var FALLBACK_EMAIL = 'info@mercybridgeinitiative.org';
         var TIMEOUT_MS     = 10000;
 
-        /* ---------- DOM ---------- */
         var form      = document.getElementById('contactForm');
         var submitBtn = document.getElementById('submitBtn');
         var successEl = document.getElementById('formSuccess');
         var errorEl   = document.getElementById('formError');
         var errorText = document.getElementById('formErrorText');
 
-        /* ---------- Redirect-based success (?sent=1) ---------- */
         var params = new URLSearchParams(window.location.search);
         if (params.get('sent') === '1') {
             form.style.display = 'none';
@@ -351,7 +372,6 @@
             window.history.replaceState({}, document.title, window.location.pathname);
         }
 
-        /* ---------- Validation ---------- */
         function validate() {
             var name    = (document.getElementById('name').value || '').trim();
             var email   = (document.getElementById('email').value || '').trim();
@@ -363,7 +383,6 @@
             return null;
         }
 
-        /* ---------- Banners ---------- */
         function showError(msg) {
             errorText.textContent = msg;
             errorEl.style.display = 'block';
@@ -381,7 +400,6 @@
             submitBtn.disabled = false;
         }
 
-        /* ---------- Native fallback (bypasses CORS entirely) ---------- */
         var fallbackTriggered = false;
         function nativeSubmitFallback() {
             if (fallbackTriggered) return;
@@ -389,7 +407,6 @@
             form.submit();
         }
 
-        /* ---------- Submit via AJAX with timeout + fallback ---------- */
         form.addEventListener('submit', function (e) {
             if (fallbackTriggered) return;
             e.preventDefault();
@@ -447,7 +464,6 @@
                     showError('Your message was flagged as spam. Please try again or email ' + FALLBACK_EMAIL + '.');
                     return;
                 }
-                // Generic failure — try native fallback
                 console.warn('Web3Forms AJAX failed, using native fallback. Status:', result.status, 'Msg:', apiMsg);
                 nativeSubmitFallback();
             })
@@ -458,7 +474,6 @@
             });
         });
 
-        /* ---------- Auto-dismiss error when user types ---------- */
         form.addEventListener('input', function () {
             if (errorEl.style.display === 'block') {
                 errorEl.style.display = 'none';
