@@ -154,3 +154,47 @@ ul { list-style: none; }
   .hero-btns { justify-content: center; }
   .grid-3 { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   DROPDOWN NAV + NEW PAGE HELPERS
+   ========================================================= */
+.nav-links .dropdown { position: relative; display: inline-block; }
+.nav-links .dropdown > a { cursor: pointer; }
+.nav-links .dropdown > a::after {
+    content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+    margin-left: 6px; font-size: 0.7em; opacity: 0.8;
+}
+.nav-links .dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0;
+    min-width: 230px; background: #fff; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 8px 0; z-index: 999;
+}
+.nav-links .dropdown:hover .dropdown-menu,
+.nav-links .dropdown:focus-within .dropdown-menu { display: block; }
+.nav-links .dropdown-menu a {
+    display: block; padding: 10px 18px; color: #222;
+    font-size: 0.9rem; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+.nav-links .dropdown-menu a:hover {
+    background: rgba(10, 92, 54, 0.08); color: var(--primary-green);
+}
+.nav-links .dropdown-menu a i {
+    width: 18px; margin-right: 8px;
+    color: var(--primary-green); font-size: 0.85em;
+}
+@media (max-width: 900px) {
+    .nav-links .dropdown-menu {
+        position: static; box-shadow: none; background: transparent; padding: 0;
+    }
+    .nav-links .dropdown:hover .dropdown-menu { display: none; }
+}
+
+/* Small helper used across new pages */
+.mbi-page-hero {
+    background: linear-gradient(rgba(10, 92, 54, 0.9), rgba(10, 92, 54, 0.9)),
+                url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop') center/cover;
+    padding: 90px 20px; color: #fff; text-align: center;
+}
+.mbi-page-hero h1 { color: #fff; font-family: 'Merriweather', serif; font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 12px; }
+.mbi-page-hero p { max-width: 720px; margin: 0 auto; opacity: 0.95; line-height: 1.7; }
