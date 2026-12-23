@@ -21,7 +21,6 @@
             font-family: 'Merriweather', serif; font-style: italic;
             font-size: 1.15rem; opacity: 0.95; margin-top: 8px;
         }
-
         .mp-section { padding: 70px 20px; }
         .mp-section.alt { background: var(--bg-light); }
         .mp-wrap { max-width: 900px; margin: 0 auto; }
@@ -30,14 +29,12 @@
             font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 18px;
         }
         .mp-wrap p { color: var(--text-light); line-height: 1.8; margin-bottom: 14px; }
-
         .mp-list { list-style: none; padding: 0; margin: 16px 0; }
         .mp-list li {
             display: flex; gap: 12px; align-items: flex-start;
             padding: 8px 0; color: var(--text-light); line-height: 1.65;
         }
         .mp-list li i { color: var(--accent-yellow); margin-top: 4px; font-size: 0.8rem; flex-shrink: 0; }
-
         .mp-callout {
             background: var(--white); padding: 24px 28px;
             border-radius: 12px; border-left: 5px solid var(--primary-green);
@@ -45,14 +42,6 @@
             margin: 20px 0;
         }
         .mp-callout p { margin: 0; color: var(--text-light); font-style: italic; }
-
-        .mp-commit {
-            background: rgba(244, 196, 48, 0.15);
-            border-left: 5px solid var(--accent-yellow);
-            padding: 22px 26px; border-radius: 12px; margin-top: 24px;
-        }
-        .mp-commit p { margin: 0; font-weight: 600; color: var(--primary-green); }
-
         .mp-actions {
             display: flex; gap: 14px; flex-wrap: wrap;
             justify-content: center; margin-top: 40px;
@@ -69,7 +58,6 @@
             border: 2px solid var(--primary-green);
         }
         .mp-actions a.secondary:hover { background: var(--primary-green); color: #fff; }
-
         .mp-cta {
             background: var(--primary-green); color: #fff;
             padding: 70px 20px; text-align: center;
@@ -106,6 +94,10 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
             <div class="nav-brand">
                 <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
                 <div class="nav-brand-text">
@@ -118,7 +110,17 @@
                 <a href="about.html">About Us</a>
                 <a href="programs.html">Our Programs</a>
                 <a href="impact.html">Our Impact</a>
-                <a href="get-involved.html">Get Involved</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html" style="color: var(--primary-green); font-weight: 700;"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
                 <a href="resources.html">Resources</a>
                 <a href="contact.html">Contact Us</a>
                 <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
