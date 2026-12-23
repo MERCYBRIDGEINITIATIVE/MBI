@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story — A Message from Our Founder | Mercy Bridge Initiative</title>
+    <meta name="description" content="Read a personal message from MBI's founder about why Mercy Bridge Initiative began and how you can be part of its foundation.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .story-wrap { max-width: 780px; margin: 0 auto; }
+        .story-video {
+            background: linear-gradient(135deg, var(--primary-green), #0e7a48);
+            height: 280px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 40px;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(10, 92, 54, 0.25);
+            cursor: pointer;
+            transition: transform 0.25s;
+        }
+        .story-video:hover { transform: translateY(-4px); }
+        .story-video .play {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: rgba(255,255,255,0.2); border: 3px solid #fff;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 2rem;
+            transition: transform 0.25s, background 0.25s;
+        }
+        .story-video:hover .play { transform: scale(1.1); background: rgba(255,255,255,0.3); }
+        .story-video .caption {
+            position: absolute; bottom: 20px; left: 0; right: 0; text-align: center;
+            color: #fff; font-size: 0.95rem; opacity: 0.95;
+        }
+
+        .story-letter {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-left: 5px solid var(--primary-green);
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: #333;
+        }
+        .story-letter p { margin-bottom: 20px; }
+        .story-letter p:last-of-type { margin-bottom: 0; }
+        .story-letter .signature {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 2px solid rgba(10, 92, 54, 0.15);
+            font-family: 'Merriweather', serif;
+        }
+        .story-letter .signature strong {
+            color: var(--primary-green);
+            font-size: 1.15rem;
+            display: block;
+        }
+        .story-letter .signature span {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        .story-letter .question {
+            font-family: 'Merriweather', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--primary-green);
+            text-align: center;
+            margin: 30px 0 20px;
+            font-weight: 700;
+        }
+
+        .story-cta {
+            background: var(--primary-green); color: #fff;
+            padding: 70px 20px; text-align: center; margin-top: 60px;
+        }
+        .story-cta h2 {
+            color: #fff; font-family: 'Merriweather', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 14px;
+        }
+        .story-cta p {
+            max-width: 700px; margin: 0 auto 26px;
+            opacity: 0.95; line-height: 1.75;
+        }
+        .story-cta .actions {
+            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+        }
+        .story-cta a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px; border-radius: 8px; text-decoration: none;
+            font-weight: 700; transition: all 0.25s;
+        }
+        .story-cta a.primary { background: var(--accent-yellow); color: var(--primary-green); }
+        .story-cta a.primary:hover { background: #fff; }
+        .story-cta a.secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+        .story-cta a.secondary:hover { background: #fff; color: var(--primary-green); }
+
+        @media (max-width: 600px) {
+            .story-letter { padding: 28px 22px; }
+            .story-video { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html" style="color: var(--primary-green); font-weight: 700;"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
+                <a href="resources.html">Resources</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="mbi-page-hero">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>A personal message from our founder.</p>
+        </div>
+    </header>
+
+    <section class="section" style="background: var(--bg-light);">
+        <div class="story-wrap">
+
+            <!-- Video placeholder -->
+            <div class="story-video">
+                <div class="play"><i class="fas fa-play"></i></div>
+                <div class="caption">Founder's video — a personal message</div>
+            </div>
+
+            <!-- Letter -->
+            <div class="story-letter">
+                <p>Dear Friend,</p>
+                <p>Greetings in the wonderful name of our Lord Jesus Christ.</p>
+                <p>Thank you for taking a moment to discover Mercy Bridge Initiative.</p>
+                <p>I believe that every child deserves an opportunity to grow, learn and become everything God created them to be. Yet, in our communities, many children face challenges that make even the simplest opportunities difficult to access.</p>
+                <p>Some children want to go to school but lack the resources. Some families struggle to meet basic needs. Others simply need someone to recognise their circumstances and extend a helping hand.</p>
+                <p>These realities have deeply inspired the establishment of Mercy Bridge Initiative.</p>
+                <p>Our vision is to build a bridge between people who have resources and people who need support. We want generosity to become practical help, and compassion to become lasting change.</p>
+                <p>We are a young organisation. We are not going to pretend that we have already achieved everything we dream of doing. We are starting from the foundation.</p>
+                <p>We are building the structures, relationships, programmes and accountability systems needed to serve communities responsibly. That is why your support at this stage is especially important.</p>
+                <p>The people who stand with us now will help establish the foundation upon which future programmes can grow. Your contribution could help a child receive educational support, strengthen a priority programme or establish the organisational capacity needed to reach more vulnerable families.</p>
+                <p>I want you to know that we take your trust seriously. If you designate your gift to a particular programme, we will respect that instruction. We will keep records, follow our financial procedures and communicate honestly about the progress we make.</p>
+                <p>Our Christian faith calls us to serve with love, humility and integrity. We want these values to be visible not only in what we say but in how we manage the organisation and treat the people we serve.</p>
+                <p>I invite you to become part of this journey. You may not see the full results of what we are building today, but you can help lay the foundation for something that will make a difference tomorrow.</p>
+                <p>Thank you for believing that mercy can change lives.</p>
+
+                <p class="question">Would you cross the bridge with us?</p>
+
+                <div class="signature">
+                    <p>In Christ's service,</p>
+                    <strong>SEBANDEKE DENIS</strong>
+                    <span>Founder / Director<br>Mercy Bridge Initiative</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="story-cta">
+        <div class="container">
+            <h2>Cross the Bridge With Us</h2>
+            <p>Every gift matters — and every person who joins us now is part of building the foundation for what comes next.</p>
+            <div class="actions">
+                <a href="donate.html" class="primary"><i class="fas fa-heart"></i> Give Now</a>
+                <a href="our-people.html" class="secondary"><i class="fas fa-user-tie"></i> Meet Our Leadership</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
