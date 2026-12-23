@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Safeguarding | Mercy Bridge Initiative</title>
+    <meta name="description" content="Every child deserves to be safe, respected and protected. Read MBI's safeguarding commitments and how to report a concern.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .safe-wrap { max-width: 900px; margin: 0 auto; }
+        .safe-wrap h2 {
+            font-family: 'Merriweather', serif; color: var(--primary-green);
+            font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 18px;
+        }
+
+        .commitments-list {
+            background: var(--white);
+            padding: 30px 36px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border-left: 5px solid var(--primary-green);
+            margin: 20px 0 30px;
+        }
+        .commitments-list ul { list-style: none; padding: 0; margin: 0; }
+        .commitments-list li {
+            display: flex; gap: 14px; align-items: flex-start;
+            padding: 12px 0; font-size: 0.97rem; color: var(--text-light);
+            border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.65;
+        }
+        .commitments-list li:last-child { border-bottom: none; }
+        .commitments-list li i { color: var(--primary-green); margin-top: 4px; font-size: 0.95rem; flex-shrink: 0; }
+
+        .report-box {
+            background: rgba(211, 47, 47, 0.06);
+            border: 1px solid rgba(211, 47, 47, 0.3);
+            border-left: 5px solid var(--accent-red);
+            padding: 28px 32px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        .report-box h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--accent-red);
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .report-box .officer-info {
+            background: #fff;
+            padding: 20px 24px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+        .report-box .officer-info p {
+            margin: 0; color: var(--text-light); line-height: 1.85; font-size: 0.95rem;
+        }
+        .report-box .officer-info strong { color: var(--primary-green); }
+
+        .emergency {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+        .emergency strong { color: var(--accent-yellow); }
+        .emergency a { color: var(--accent-yellow); text-decoration: underline; font-weight: 600; }
+
+        .policy-download {
+            background: var(--white);
+            padding: 24px 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--accent-yellow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .policy-download p { margin: 0; color: var(--text-light); }
+        .policy-download a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary-green);
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.25s;
+        }
+        .policy-download a:hover { background: var(--primary-green-dark); }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Bweyale, Kiryandongo District, Uganda</span>
+                <span><i class="fas fa-envelope"></i> info@mercybridgeinitiative.org</span>
+                <span><i class="fas fa-phone"></i> +256 774 294 002</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="nav-brand">
+                <img src="Mercy Bridge Initiative Logo.JPG" alt="MBI Logo">
+                <div class="nav-brand-text">
+                    <h1>MERCY BRIDGE<br>INITIATIVE (MBI)</h1>
+                    <p>Let Mercy Speak</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Our Programs</a>
+                <a href="impact.html">Our Impact</a>
+                <div class="dropdown">
+                    <a href="get-involved.html">Get Involved</a>
+                    <div class="dropdown-menu">
+                        <a href="get-involved.html#volunteer"><i class="fas fa-users"></i> Volunteer</a>
+                        <a href="get-involved.html#partner"><i class="fas fa-handshake"></i> Partner With Us</a>
+                        <a href="mercy-partners.html"><i class="fas fa-child"></i> Sponsor a Child</a>
+                        <a href="our-story.html"><i class="fas fa-book-open"></i> Our Story</a>
+                        <a href="our-people.html"><i class="fas fa-user-tie"></i> Our People</a>
+                        <a href="donate.html"><i class="fas fa-heart"></i> Donate</a>
+                    </div>
+                </div>
+                <a href="resources.html">Resources</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="donate.html" class="btn btn-primary donate-btn">Donate <i class="far fa-heart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="mbi-page-hero">
+        <div class="container">
+            <h1>Child Safeguarding</h1>
+            <p>Every child deserves to be safe, respected and protected.</p>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="safe-wrap">
+
+                <h2>Our Commitments</h2>
+                <p style="color: var(--text-light); line-height: 1.75; margin-bottom: 20px;">
+                    Mercy Bridge Initiative is committed to safeguarding every child we serve. The following are our non-negotiable commitments:
+                </p>
+                <div class="commitments-list">
+                    <ul>
+                        <li><i class="fas fa-shield-alt"></i><span>Zero tolerance for child abuse, exploitation, neglect and inappropriate behaviour</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>Background checks for staff and volunteers where applicable</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>A written code of conduct</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>Appropriate supervision of visitors</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>No unauthorised photography or recording</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>No private, unsupervised contact between sponsors and children</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>Written parental or guardian consent for photographs and stories</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>Confidential reporting and complaints procedures</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>A designated Safeguarding Officer</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>Appropriate investigation and referral of safeguarding concerns</span></li>
+                    </ul>
+                </div>
+
+                <!-- Report a concern -->
+                <h2 style="margin-top: 50px;">Report a Safeguarding Concern</h2>
+                <div class="report-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Contact Our Safeguarding Officer</h3>
+                    <div class="officer-info">
+                        <p>
+                            <strong>Name:</strong> <em>[SAFEGUARDING OFFICER NAME]</em><br>
+                            <strong>Email:</strong> <em>[OFFICIAL EMAIL]</em><br>
+                            <strong>Telephone:</strong> <em>[OFFICIAL TELEPHONE]</em>
+                        </p>
+                    </div>
+                    <div class="emergency">
+                        <i class="fas fa-phone-alt"></i>
+                        <strong>If a child is in immediate danger</strong>, contact the police on <strong>999</strong> or <strong>112</strong>. In Uganda you can also call the Sauti child helpline on <strong>116</strong>.
+                    </div>
+                </div>
+
+                <!-- Policy -->
+                <h2 style="margin-top: 50px;">Our Safeguarding Policy</h2>
+                <p style="color: var(--text-light); line-height: 1.75;">
+                    The full safeguarding policy is available to download from our Resources page.
+                </p>
+                <div class="policy-download">
+                    <p><strong>Full Safeguarding Policy</strong> — available for download on the Resources page.</p>
+                    <a href="resources.html"><i class="fas fa-arrow-right"></i> Go to Resources</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mercy Bridge Initiative (MBI) Limited. All rights reserved. | Let Mercy Speak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
